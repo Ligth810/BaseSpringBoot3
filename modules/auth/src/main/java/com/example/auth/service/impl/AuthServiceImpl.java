@@ -2,11 +2,11 @@ package com.example.auth.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.example.auth.mapper.UserMapper;
-import com.example.auth.pojo.dto.user.PasswordLoginDto;
-import com.example.auth.utils.LoginUtil;
-import com.example.auth.pojo.Do.UserDo;
+import com.example.auth.dto.PasswordLoginDto;
 import com.example.auth.service.AuthService;
+import com.example.user.mapper.UserMapper;
+import com.example.user.pojo.Do.UserDo;
+import com.example.user.utils.LoginUtil;
 import com.example.common.domain.R;
 import com.example.common.enums.MsgEnum;
 import com.example.common.saToken.domain.LoginUserDo;

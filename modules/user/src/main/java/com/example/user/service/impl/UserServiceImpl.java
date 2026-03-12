@@ -3,17 +3,16 @@ package com.example.user.service.impl;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.example.auth.mapper.UserMapper;
-import com.example.auth.pojo.Do.UserDo;
 import com.example.common.domain.R;
 import com.example.common.domain.Result;
 import com.example.common.enums.MsgEnum;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.saToken.domain.LoginUserDo;
+import com.example.user.mapper.UserMapper;
+import com.example.user.pojo.Do.UserDo;
 import com.example.user.service.UserService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
-
 import java.util.Date;
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.example.user;
+package com.example.auth;
 
 import cn.dev33.satoken.SaManager;
 import org.mybatis.spring.annotation.MapperScan;

@@ -1,8 +1,8 @@
-package com.example.auth.mapper;
+package com.example.user.mapper;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.example.auth.pojo.Do.UserDo;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
+import com.example.user.pojo.Do.UserDo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 

@@ -1,6 +1,6 @@
 package com.example.auth.service;
 
-import com.example.auth.pojo.dto.user.PasswordLoginDto;
+import com.example.auth.dto.PasswordLoginDto;
 import com.example.common.domain.R;
 
 public interface AuthService {
