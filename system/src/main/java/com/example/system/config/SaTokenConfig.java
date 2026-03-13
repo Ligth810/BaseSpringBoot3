@@ -22,7 +22,8 @@ public class SaTokenConfig implements WebMvcConfigurer {
     public SaServletFilter saServletFilter() {
         return new SaServletFilter()
                 .addInclude("/**")
-                .addExclude("/auth/**",
+                .addExclude("/passwordLogin/**",
+                        "/smsLogin/**",
                         "/user/register",
                         "/circleCaptcha/*",
                         "/lineCaptcha/*",
