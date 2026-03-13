@@ -139,6 +139,10 @@ public class SmsLoginServiceImpl implements SmsLoginService {
         // 验证成功后删除验证码
         stringRedisTemplate.delete(key);
 
+        // 删除频率限制的key
+        String frequencyKey = PREFIX_VERIFICATION_CODE_FREQUENCY + dto.getPhone();
+        stringRedisTemplate.delete(frequencyKey);
+
         // 验证码正确，清除错误计数
         phoneLoginUtil.clearPhoneLoginFailureCount(dto.getPhone());
 
