@@ -54,11 +54,6 @@
             <artifactId>deepseek-spring-boot-starter</artifactId>
             <version>${deepseek.version}</version>
         </dependency>
-        <!-- WebFlux 支持流式响应 -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-webflux</artifactId>
-        </dependency>
         <!-- Spring Boot Starter Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
