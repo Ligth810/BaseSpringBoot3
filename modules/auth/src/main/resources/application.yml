@@ -11,8 +11,7 @@ spring:
     url: jdbc:mysql://localhost:3306/demo?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
-    #    password: root
-    password: 123456
+    password: root
 
   data:
     redis:
@@ -23,7 +22,7 @@ spring:
       # Redis服务器连接端口
       port: 6379
       # Redis服务器连接密码（默认为空）
-      password: 123456
+      password:
       # 连接超时时间
       timeout: 10s
       lettuce:
