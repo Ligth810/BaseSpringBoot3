@@ -37,6 +37,7 @@ public class SaTokenConfig implements WebMvcConfigurer {
                         "/v2/api-docs/**",
                         "/api/**",
                         "/email/**",
+                        "/deepseek/**",
                         "/favicon.ico",
                         "/index.html")
                 // 鉴权方法：每次访问进入

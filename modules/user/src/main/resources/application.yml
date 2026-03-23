@@ -151,3 +151,11 @@ mybatis-plus:
 aliyun:
   accessKeyId: LTAI5tNi2tPrECmZ9JRvBQHK
   accessKeySecret: zWFIZWeC5NTamXeBCKOX9H1nxIjhL5
+
+deepseek:
+  api-key: sk-211b96b42bb74392a17c9d506aac4480
+  base-url: https://api.deepseek.com/v1
+  model: deepseek-chat
+  chat-endpoint: /chat/completions
+  max-tokens: 2000
+  temperature: 0.7

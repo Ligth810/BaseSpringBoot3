@@ -43,10 +43,22 @@
         <kaptcha.version>2.3.2</kaptcha.version>
         <commons-io.version>2.15.1</commons-io.version>
         <sms.version>2.0.0</sms.version>
+        <deepseek.version>1.4.3</deepseek.version>
         <easyexcel.version>3.3.4</easyexcel.version>
     </properties>
 
     <dependencies>
+        <!-- deepseek 依赖 -->
+        <dependency>
+            <groupId>io.github.pig-mesh.ai</groupId>
+            <artifactId>deepseek-spring-boot-starter</artifactId>
+            <version>${deepseek.version}</version>
+        </dependency>
+        <!-- WebFlux 支持流式响应 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
         <!-- Spring Boot Starter Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
