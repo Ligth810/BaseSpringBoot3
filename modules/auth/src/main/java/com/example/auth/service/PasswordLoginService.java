@@ -3,7 +3,7 @@ package com.example.auth.service;
 import com.example.auth.dto.PasswordLoginDto;
 import com.example.common.domain.R;
 
-public interface AuthService {
+public interface PasswordLoginService {
 
     /**
      * @description 用户登录（带验证码）
@@ -11,7 +11,7 @@ public interface AuthService {
      * @date 2025/12/29 下午9:15
      * @param dto
      */
-    R<String> login(PasswordLoginDto dto);
+    R<String> passwordLogin(PasswordLoginDto dto);
 
     /**
      * @description 用户登录（简单模式，无验证码）

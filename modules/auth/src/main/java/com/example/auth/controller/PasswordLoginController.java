@@ -1,0 +1,46 @@
+package com.example.auth.controller;
+
+import com.example.api.captcha.service.LineCaptchaService;
+import com.example.auth.dto.PasswordLoginDto;
+import com.example.auth.service.PasswordLoginService;
+import com.example.common.domain.R;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+@Validated
+@RestController
+@RequestMapping("/passwordLogin")
+@Tag(name = "登录接口")
+public class PasswordLoginController {
+
+    @Autowired
+    private PasswordLoginService passwordLoginService;
+
+    @Autowired
+    private LineCaptchaService lineCaptchaService;
+
+     @PostMapping("/login")
+     @Operation(summary = "用户登录")
+     public R<String> passwordLogin(@Valid @RequestBody PasswordLoginDto dto) {
+         return passwordLoginService.passwordLogin(dto);
+     }
+
+    @PostMapping("/simpleLogin")
+    @Operation(summary = "用户登录（简单模式）")
+    public R<String> simpleLogin(
+            @RequestParam String username,
+            @RequestParam String password) {
+        return passwordLoginService.simpleLogin(username, password);
+    }
+
+    @PostMapping("/getLineCaptcha")
+    @Operation(summary = "获取线段干扰验证码（图片流方式）")
+    public void getLineCaptchaStream(HttpServletResponse response) {
+        lineCaptchaService.getLineCaptchaStream(response);
+    }
+}

@@ -3,7 +3,7 @@ package com.example.auth.service.impl;
 import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.auth.dto.PasswordLoginDto;
-import com.example.auth.service.AuthService;
+import com.example.auth.service.PasswordLoginService;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.utils.LoginUtil;
@@ -20,7 +20,7 @@ import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
 @Service
-public class AuthServiceImpl implements AuthService {
+public class PasswordLoginServiceImpl implements PasswordLoginService {
 
     @Resource
     private UserMapper userMapper;
@@ -71,7 +71,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public R<String> login(PasswordLoginDto dto) {
+    public R<String> passwordLogin(PasswordLoginDto dto) {
         // 1. 先检查是否被锁定
         String lockKey = "login:lock:" + dto.getUsername();
         ValueOperations<String, String> valueOperations = stringRedisTemplate.opsForValue();
