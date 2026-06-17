@@ -5,7 +5,6 @@ import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
 
 @Mapper
 public interface UserMapper extends BaseMapperPlus<UserMapper, UserDo> {
@@ -17,6 +16,5 @@ public interface UserMapper extends BaseMapperPlus<UserMapper, UserDo> {
     *@date 2026/3/10 10:41
     *@return
     */
-    @Select("SELECT * FROM user")
     Page<UserDo> selectUserList(Page<UserDo> page, SelectUserListDto dto);
 }

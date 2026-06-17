@@ -6,7 +6,7 @@ import com.example.auth.dto.PasswordLoginDto;
 import com.example.auth.service.PasswordLoginService;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
-import com.example.user.utils.LoginUtil;
+import com.example.user.utils.PasswordLoginUtil;
 import com.example.common.domain.R;
 import com.example.common.enums.MsgEnum;
 import com.example.common.saToken.domain.LoginUserDo;
@@ -29,7 +29,7 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
     private StringRedisTemplate stringRedisTemplate;
 
     @Resource
-    private LoginUtil loginUtil;
+    private PasswordLoginUtil passwordLoginUtil;
 
     @Override
     public R<String> simpleLogin(String username, String password) {
@@ -115,11 +115,11 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
 //            return loginUtil.handleFailedLogin(dto.getUsername());
 //        }
         if (!dto.getPassword().equals(user.getPassword())) {
-            return loginUtil.handleFailedLogin(dto.getUsername());
+            return passwordLoginUtil.handleFailedLogin(dto.getUsername());
         }
 
         // 5. 密码正确，清除错误计数
-        loginUtil.clearLoginFailureCount(dto.getUsername());
+        passwordLoginUtil.clearLoginFailureCount(dto.getUsername());
 
         // 6. 原有的登录成功逻辑
         StpUtil.login(user.getId());
