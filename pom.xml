@@ -42,8 +42,8 @@
         <knife4j.version>4.4.0</knife4j.version>
         <kaptcha.version>2.3.2</kaptcha.version>
         <commons-io.version>2.15.1</commons-io.version>
-        <sms.version>2.0.0</sms.version>
         <deepseek.version>1.4.3</deepseek.version>
+        <sms.version>2.0.0</sms.version>
         <easyexcel.version>3.3.4</easyexcel.version>
     </properties>
 
@@ -53,6 +53,11 @@
             <groupId>io.github.pig-mesh.ai</groupId>
             <artifactId>deepseek-spring-boot-starter</artifactId>
             <version>${deepseek.version}</version>
+        </dependency>
+        <!-- webflux -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
         </dependency>
         <!-- Spring Boot Starter Web -->
         <dependency>

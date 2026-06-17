@@ -25,6 +25,7 @@ public class SaTokenConfig implements WebMvcConfigurer {
                 .addExclude("/passwordLogin/**",
                         "/smsLogin/**",
                         "/user/register",
+                        "/user/**",
                         "/circleCaptcha/*",
                         "/lineCaptcha/*",
                         "/shearCaptcha/*",
