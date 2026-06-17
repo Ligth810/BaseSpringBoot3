@@ -10,6 +10,7 @@ import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.saToken.domain.LoginUserDo;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
+import com.example.user.pojo.dto.user.SelectUserListDto;
 import com.example.user.service.UserService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
@@ -87,13 +88,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Page<UserDo> selectUserList(PageParam pageParam) {
+    public Page<UserDo> selectUserList(PageParam pageParam, SelectUserListDto dto) {
         if(pageParam == null){
             List<UserDo> list = userMapper.selectList();
             Page<UserDo> page = new Page<>();
             page.setRecords(list);
             return page;
         }
-        return userMapper.selectUserList(pageParam.build());
+        return userMapper.selectUserList(pageParam.build(),dto);
     }
 }

@@ -3,6 +3,7 @@ package com.example.user.mapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
 import com.example.user.pojo.Do.UserDo;
+import com.example.user.pojo.dto.user.SelectUserListDto;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -17,5 +18,5 @@ public interface UserMapper extends BaseMapperPlus<UserMapper, UserDo> {
     *@return
     */
     @Select("SELECT * FROM user")
-    Page<UserDo> selectUserList(Page<UserDo> page);
+    Page<UserDo> selectUserList(Page<UserDo> page, SelectUserListDto dto);
 }

@@ -10,7 +10,9 @@ import com.example.common.domain.Result;
 import com.example.common.file.FileUtils;
 import com.example.common.file.ServletUtils;
 import com.example.common.mybatisPlus.page.PageParam;
+import com.example.common.utils.BeanCopyUtils;
 import com.example.user.pojo.Do.UserDo;
+import com.example.user.pojo.dto.user.SelectUserListDto;
 import com.example.user.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -64,15 +66,16 @@ public class UserController {
 
     @PostMapping("/list")
     @Operation(summary = "获取用户列表")
-    public R<Page<UserDo>> getUserList(@Valid @RequestBody PageParam pageParam) {
-        Page<UserDo> page = userService.selectUserList(pageParam);
+    public R<Page<UserDo>> getUserList(@Valid @RequestBody SelectUserListDto dto) {
+        PageParam pageParam = BeanCopyUtils.copy(dto,new PageParam());
+        Page<UserDo> page = userService.selectUserList(pageParam,dto);
         return R.ok(page);
     }
 
     @PostMapping("/exportList")
     @Operation(summary = "导出用户列表")
-    public void exportUserList() {
-        Page<UserDo> page = userService.selectUserList(null);
+    public void exportUserList(@Valid @RequestBody SelectUserListDto dto) {
+        Page<UserDo> page = userService.selectUserList(null,dto);
         List<UserDo> data = page.getRecords();
         try {
             final HttpServletResponse response = ServletUtils.getResponse();

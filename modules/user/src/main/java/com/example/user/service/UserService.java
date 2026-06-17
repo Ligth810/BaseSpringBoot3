@@ -5,6 +5,7 @@ import com.example.common.domain.R;
 import com.example.common.domain.Result;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.user.pojo.Do.UserDo;
+import com.example.user.pojo.dto.user.SelectUserListDto;
 
 public interface UserService {
 
@@ -40,5 +41,5 @@ public interface UserService {
      * @param
      * @return
      */
-     Page<UserDo> selectUserList(PageParam pageParam);
+     Page<UserDo> selectUserList(PageParam pageParam, SelectUserListDto dto);
 }
