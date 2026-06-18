@@ -1,5 +1,3 @@
----
-
 # SaTokenModules 项目脚手架介绍
 
 ## 📖 项目概述
@@ -269,8 +267,6 @@ deepseek:
 | AI 服务实现 | `user/service/impl/AIServiceImpl.java` |
 | 启动类 | `auth/SaTokenApplication.java` |
 | 主配置文件 | `auth/src/main/resources/application.yml` |
-
----
 
 > **说明**: 这是一个面向后端开发的模块化脚手架，适合作为毕业设计项目或中小型项目的基础框架。您可以根据实际业务需求，在 `modules/` 下继续添加新的业务模块（如 `order`、`product` 等），复用 `common` 中的公共能力即可快速开发。
         
