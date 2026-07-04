@@ -12,6 +12,7 @@ import com.example.common.enums.MsgEnum;
 import com.example.common.saToken.domain.LoginUserDo;
 import com.example.common.utils.BeanCopyUtils;
 import jakarta.annotation.Resource;
+import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
@@ -46,11 +47,15 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         if (user.getDisable() != 0) {
             return R.fail("您的账号存在异常，请联系管理员!");
         }
-        
-        // 3. 验证密码
-        if (!password.equals(user.getPassword())) {
+
+        if (!BCrypt.checkpw(password, user.getPassword())) {
             return R.fail("密码错误");
         }
+        
+        // 3. 验证密码
+//        if (!password.equals(user.getPassword())) {
+//            return R.fail("密码错误");
+//        }
         
         // 4. 登录成功，创建登录用户信息
         LoginUserDo loginUser = new LoginUserDo();
@@ -112,7 +117,7 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         }
         // 4. 验证密码
 //        if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
-//            return loginUtil.handleFailedLogin(dto.getUsername());
+//            return passwordLoginUtil.handleFailedLogin(dto.getUsername());
 //        }
         if (!dto.getPassword().equals(user.getPassword())) {
             return passwordLoginUtil.handleFailedLogin(dto.getUsername());
