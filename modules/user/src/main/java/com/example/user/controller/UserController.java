@@ -35,6 +35,12 @@ public class UserController {
     @Autowired
     private UserService userService;
 
+    @GetMapping("/test")
+    @Operation(summary = "测试ip")
+    public String test() {
+        return com.example.common.utils.ServletUtils.getClientIP();
+    }
+
     @PostMapping("/logout")
     @Operation(summary = "用户登出")
     @Parameters({
