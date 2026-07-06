@@ -1,7 +1,10 @@
 package com.example.common.saToken.config;
 
+import cn.dev33.satoken.dao.SaTokenDao;
+import cn.dev33.satoken.dao.SaTokenDaoForRedisson;
 import cn.dev33.satoken.jwt.StpLogicJwtForSimple;
 import cn.dev33.satoken.stp.StpLogic;
+import org.redisson.api.RedissonClient;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
 
@@ -16,5 +19,11 @@ public class SaTokenConfiguration {
     @Bean
     public StpLogic getStpLogicJwt() {
         return new StpLogicJwtForSimple();
+    }
+
+    // Sa-Token 整合 redisson
+    @Bean
+    public SaTokenDao getSaTokenDaoForRedisson(RedissonClient redissonClient) {
+        return new SaTokenDaoForRedisson(redissonClient);
     }
 }

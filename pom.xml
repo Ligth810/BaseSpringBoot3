@@ -17,7 +17,6 @@
         <module>modules/auth</module>
     </modules>
 
-    <!-- 使用 Spring Boot 3.x 以兼容 JDK 22 -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -27,6 +26,8 @@
 
     <properties>
         <java.version>21</java.version>
+        <redisson.version>3.50.0</redisson.version>
+        <lock4j.version>2.2.7</lock4j.version>
         <ip2region.version>2.7.0</ip2region.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -83,10 +84,34 @@
             <artifactId>mysql-connector-j</artifactId>
         </dependency>
         <!-- Sa-Token 整合 RedisTemplate -->
+        <!--<dependency>-->
+        <!--    <groupId>cn.dev33</groupId>-->
+        <!--    <artifactId>sa-token-redis-template</artifactId>-->
+        <!--    <version>${sa-token.version}</version>-->
+        <!--</dependency>-->
+
+        <!--redisson-->
+        <dependency>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson-spring-boot-starter</artifactId>
+            <version>${redisson.version}</version>
+        </dependency>
+        <!-- sa-token-redisson -->
         <dependency>
             <groupId>cn.dev33</groupId>
-            <artifactId>sa-token-redis-template</artifactId>
+            <artifactId>sa-token-redisson</artifactId>
             <version>${sa-token.version}</version>
+        </dependency>
+        <!-- lock4j 分布式锁 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>lock4j-redisson-spring-boot-starter</artifactId>
+            <version>${lock4j.version}</version>
+        </dependency>
+        <!-- caffeine 本地缓存处理器 -->
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
         </dependency>
         <!-- 提供 Redis 连接池 -->
         <dependency>
