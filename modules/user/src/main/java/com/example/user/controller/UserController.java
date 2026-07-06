@@ -11,6 +11,7 @@ import com.example.common.file.FileUtils;
 import com.example.common.file.ServletUtils;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.utils.BeanCopyUtils;
+import com.example.common.utils.ip.AddressUtils;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
 import com.example.user.service.UserService;
@@ -36,9 +37,11 @@ public class UserController {
     private UserService userService;
 
     @GetMapping("/test")
-    @Operation(summary = "测试ip")
+    @Operation(summary = "测试")
     public String test() {
-        return com.example.common.utils.ServletUtils.getClientIP();
+        String ip = com.example.common.utils.ServletUtils.getClientIP();
+        String address = AddressUtils.getRealAddressByIP(ip);
+        return "当前IP：" + ip + "，当前地址：" + address;
     }
 
     @PostMapping("/logout")
