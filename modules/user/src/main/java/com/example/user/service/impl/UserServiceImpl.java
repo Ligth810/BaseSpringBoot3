@@ -41,7 +41,7 @@ public class UserServiceImpl implements UserService {
             return R.fail(MsgEnum.NOLOGIN_ERROR.getMsg());
         }
 
-        Integer userId = Integer.valueOf(loginId.toString());
+        String userId = loginId.toString();
         UserDo user = userMapper.selectById(userId);
 
         // 清除敏感信息
