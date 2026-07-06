@@ -23,6 +23,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.List;
@@ -149,6 +151,11 @@ public class ServiceExceptionHandler {
     @ExceptionHandler({IllegalArgumentException.class, NullPointerException.class})
     public ResponseEntity<String> handleMultipleExceptions(Exception ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("错误: " + ex.getMessage());
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public <T> R<T> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException e) {
+        return R.fail("文件大小不能超过3MB");
     }
 
     /**
