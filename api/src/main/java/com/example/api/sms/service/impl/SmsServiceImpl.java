@@ -23,8 +23,8 @@ public class SmsServiceImpl implements SmsService {
     @Resource(name = "scheduledExecutorService")  //开启虚拟线程时使用
     private ScheduledExecutorService scheduledExecutorService;
 
-    @Resource(name = "taskExecutor")  //开启普通线程时使用
-    private ThreadPoolTaskExecutor threadPoolTaskExecutor;
+//    @Resource(name = "taskExecutor")  //开启普通线程时使用
+//    private ThreadPoolTaskExecutor threadPoolTaskExecutor;
 
     @Resource
     private AliyunSmsHelper aliyunSmsHelper;
@@ -66,7 +66,7 @@ public class SmsServiceImpl implements SmsService {
 //            return R.checkFail("短信发送失败，请稍后重试");
 //        }
         // 4. 异步发送短信
-        threadPoolTaskExecutor.submit(() -> {
+        scheduledExecutorService.submit(() -> {
             String signName = "速通互联验证码";
             String templateCode = "100001";
             String templateParam = String.format("{\"code\":\"%s\",\"min\":\"3\"}", verificationCode);

@@ -1,6 +1,5 @@
 package com.example.api.email.util;
 
-
 import com.example.common.email.constant.EmailBusinessType;
 
 public class EmailTemplateUtil {
