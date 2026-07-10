@@ -21,6 +21,7 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.Date;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
@@ -34,7 +35,10 @@ public class SmsLoginServiceImpl implements SmsLoginService {
     @Resource
     private StringRedisTemplate stringRedisTemplate;
 
-    @Resource
+    @Resource(name = "scheduledExecutorService")  //开启虚拟线程时使用
+    private ScheduledExecutorService scheduledExecutorService;
+
+    @Resource(name = "taskExecutor")  //开启普通线程时使用
     private ThreadPoolTaskExecutor threadPoolTaskExecutor;
 
     @Resource

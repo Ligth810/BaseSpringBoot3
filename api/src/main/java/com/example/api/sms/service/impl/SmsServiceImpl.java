@@ -9,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Service;
+
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
@@ -18,7 +20,10 @@ public class SmsServiceImpl implements SmsService {
     @Resource
     private StringRedisTemplate stringRedisTemplate;
 
-    @Resource(name = "taskExecutor")
+    @Resource(name = "scheduledExecutorService")  //开启虚拟线程时使用
+    private ScheduledExecutorService scheduledExecutorService;
+
+    @Resource(name = "taskExecutor")  //开启普通线程时使用
     private ThreadPoolTaskExecutor threadPoolTaskExecutor;
 
     @Resource
