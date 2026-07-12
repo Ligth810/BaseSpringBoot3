@@ -5,7 +5,6 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.redisson.api.*;
 import org.redisson.api.options.KeysScanOptions;
-
 import java.time.Duration;
 import java.util.Collection;
 import java.util.List;
@@ -233,7 +232,8 @@ public class RedisUtils {
      */
     public static <T> long getTimeToLive(final String key) {
         RBucket<T> rBucket = CLIENT.getBucket(key);
-        return rBucket.remainTimeToLive();
+        long ttl = rBucket.remainTimeToLive();
+        return ttl > 0 ? ttl / 1000 : ttl;
     }
 
     /**

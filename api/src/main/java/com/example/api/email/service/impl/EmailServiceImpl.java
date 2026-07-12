@@ -8,16 +8,13 @@ import com.example.api.email.util.EmailTemplateUtil;
 import com.example.common.domain.R;
 import com.example.common.email.constant.EmailBusinessType;
 import com.example.common.email.utils.MailUtils;
-import jakarta.annotation.Resource;
-import org.springframework.data.redis.core.RedisTemplate;
+import com.example.common.file.Constants;
+import com.example.common.redis.utils.RedisUtils;
 import org.springframework.stereotype.Service;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 @Service
 public class EmailServiceImpl implements EmailService {
-
-    @Resource
-    private RedisTemplate<String, String> redisTemplate;
 
     // Redis key 前缀
     private static final String REDIS_KEY_PREFIX = "email:code:";
@@ -28,9 +25,9 @@ public class EmailServiceImpl implements EmailService {
         String businessType = StrUtil.isNotBlank(dto.getBusinessType()) ? dto.getBusinessType() : EmailBusinessType.DEFAULT;
 
         String frequencyKey  = buildFrequencyKey(email);
-        Boolean hasFrequencyKey = redisTemplate.hasKey(frequencyKey);
+        Boolean hasFrequencyKey = RedisUtils.hasKey(frequencyKey);
         // 检查发送频率 - 如果需要保留，可以基于邮箱限制
-        if (hasFrequencyKey != null && hasFrequencyKey) {
+        if (hasFrequencyKey) {
             return R.fail("发送过于频繁，请稍后再试");
         }
         // 生成验证码
@@ -43,10 +40,10 @@ public class EmailServiceImpl implements EmailService {
         if (StrUtil.isNotBlank(messageId)) {
             // 保存验证码到Redis
             String redisKey = buildKey(email);
-            redisTemplate.opsForValue().set(redisKey, code, 5, TimeUnit.MINUTES);
+            RedisUtils.setCacheObject(redisKey, code, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
             // 设置发送频率限制
             String lockKey = buildFrequencyKey(email);
-            redisTemplate.opsForValue().set(lockKey, "1", 60, TimeUnit.SECONDS);
+            RedisUtils.setCacheObject(lockKey, "1", Duration.ofMinutes(Constants.CAPTCHA_SMSSENDINTERVAL));
             return R.ok("验证码发送成功", messageId);
         } else {
             return R.fail("验证码发送失败");
@@ -59,7 +56,7 @@ public class EmailServiceImpl implements EmailService {
             return R.fail("邮箱或验证码不能为空");
         }
         String redisKey = buildKey(email);
-        String storedCode = redisTemplate.opsForValue().get(redisKey);
+        String storedCode = RedisUtils.getCacheObject(redisKey);
         if (StrUtil.isBlank(storedCode)) {
             return R.fail("验证码已过期或不存在");
         }
@@ -67,14 +64,14 @@ public class EmailServiceImpl implements EmailService {
             return R.fail("验证码不正确");
         }
         // 验证成功后删除验证码（防止重复使用）
-        redisTemplate.delete(redisKey);
+        RedisUtils.deleteObject(redisKey);
         return R.ok("验证成功");
     }
 
     @Override
     public boolean checkCodeExists(String email, String businessType) {
         String redisKey = buildKey(email);
-        String storedCode = redisTemplate.opsForValue().get(redisKey);
+        String storedCode = RedisUtils.getCacheObject(redisKey);
         return StrUtil.isNotBlank(storedCode);
     }
 
