@@ -1,38 +1,35 @@
-package com.example.user.utils;
+package com.example.auth.utils;
 
 import com.example.common.domain.R;
-import jakarta.annotation.Resource;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.core.ValueOperations;
+import com.example.common.file.Constants;
+import com.example.common.redis.utils.RedisUtils;
 import org.springframework.stereotype.Component;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 @Component
 public class PasswordLoginUtil {
-
-    @Resource
-    private StringRedisTemplate stringRedisTemplate;
 
     /**
      * 处理登录失败
      */
     public R<String> handleFailedLogin(String username) {
         String failKey = "login:fail:" + username;
-        ValueOperations<String, String> valueOperations = stringRedisTemplate.opsForValue();
 
         // 获取当前失败次数
-        String failCountStr = valueOperations.get(failKey);
-        int failCount = failCountStr == null ? 0 : Integer.parseInt(failCountStr);
+        Integer failCount = RedisUtils.getCacheObject(failKey);
+        if (failCount == null) {
+            failCount = 0;
+        }
 
         // 失败次数加1
         failCount++;
-        valueOperations.set(failKey, String.valueOf(failCount), 24, TimeUnit.HOURS);
+        RedisUtils.setCacheObject(failKey, failCount, Duration.ofHours(Constants.LOGINFAIL_EXPIRATION));
 
         // 如果失败次数达到5次，锁定账号
         if (failCount >= 5) {
             String lockKey = "login:lock:" + username;
             // 锁定15分钟
-            valueOperations.set(lockKey, "locked", 15, TimeUnit.MINUTES);
+            RedisUtils.setCacheObject(lockKey, "locked", Duration.ofMinutes(Constants.LOGINFAIL_LOCKTIME));
             return R.fail("密码错误次数过多，账号已被锁定15分钟");
         }
 
@@ -52,10 +49,9 @@ public class PasswordLoginUtil {
      */
     public void clearLoginFailureCount(String username) {
         String failKey = "login:fail:" + username;
-        stringRedisTemplate.delete(failKey);
-
+        RedisUtils.deleteObject(failKey);
         // 同时清除锁定状态（如果存在）
         String lockKey = "login:lock:" + username;
-        stringRedisTemplate.delete(lockKey);
+        RedisUtils.deleteObject(lockKey);
     }
 }

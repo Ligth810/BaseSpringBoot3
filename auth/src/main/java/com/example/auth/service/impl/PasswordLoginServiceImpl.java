@@ -4,21 +4,19 @@ import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.auth.dto.PasswordLoginDto;
 import com.example.auth.service.PasswordLoginService;
+import com.example.common.redis.utils.RedisUtils;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
-import com.example.user.utils.PasswordLoginUtil;
+import com.example.auth.utils.PasswordLoginUtil;
 import com.example.common.domain.R;
 import com.example.common.enums.MsgEnum;
 import com.example.common.saToken.domain.LoginUserDo;
 import com.example.common.utils.BeanCopyUtils;
 import jakarta.annotation.Resource;
 import org.mindrot.jbcrypt.BCrypt;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import java.util.Date;
-import java.util.concurrent.TimeUnit;
 
 @Service
 public class PasswordLoginServiceImpl implements PasswordLoginService {
@@ -27,13 +25,20 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
     private UserMapper userMapper;
 
     @Resource
-    private StringRedisTemplate stringRedisTemplate;
-
-    @Resource
     private PasswordLoginUtil passwordLoginUtil;
 
     @Override
     public R<String> simpleLogin(String username, String password) {
+
+        // 检查是否被锁定
+        String lockKey = "login:lock:" + username;
+
+        // 检查用户是否被锁定
+        String lockValue = RedisUtils.getCacheObject(lockKey);
+        if (lockValue != null) {
+            long expireTime = RedisUtils.getTimeToLive(lockKey);
+            return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
+        }
         // 1. 查询用户
         QueryWrapper<UserDo> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("username", username);
@@ -49,12 +54,12 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         }
 
         if (!BCrypt.checkpw(password, user.getPassword())) {
-            return R.fail("密码错误");
+            return passwordLoginUtil.handleFailedLogin(username);
         }
         
         // 3. 验证密码
 //        if (!password.equals(user.getPassword())) {
-//            return R.fail("密码错误");
+//            return passwordLoginUtil.handleFailedLogin(username);
 //        }
         
         // 4. 登录成功，创建登录用户信息
@@ -79,12 +84,11 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
     public R<String> passwordLogin(PasswordLoginDto dto) {
         // 1. 先检查是否被锁定
         String lockKey = "login:lock:" + dto.getUsername();
-        ValueOperations<String, String> valueOperations = stringRedisTemplate.opsForValue();
 
         // 检查用户是否被锁定
-        String lockValue = valueOperations.get(lockKey);
+        String lockValue = RedisUtils.getCacheObject(lockKey);
         if (lockValue != null) {
-            Long expireTime = stringRedisTemplate.getExpire(lockKey, TimeUnit.SECONDS);
+            Long expireTime = RedisUtils.getTimeToLive(lockKey);
             return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
         }
 
@@ -93,14 +97,14 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
             return R.fail("请输入验证码");
         }
 
-        String storedCaptcha = valueOperations.get("captcha:" + dto.getCaptchaKey());
+        String storedCaptcha = RedisUtils.getCacheObject("captcha:" + dto.getCaptchaKey());
         if (storedCaptcha == null) {
             return R.fail("验证码已过期");
         }
         if (!dto.getCaptcha().equalsIgnoreCase(storedCaptcha)) {
             return R.fail("验证码错误");
         }
-        stringRedisTemplate.delete("captcha:" + dto.getCaptchaKey());
+        RedisUtils.deleteObject("captcha:" + dto.getCaptchaKey());
 
         // 3. 查询用户
         QueryWrapper<UserDo> queryWrapper = new QueryWrapper<>();
@@ -116,12 +120,12 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
             return R.fail("您的账号存在异常，请联系管理员!");
         }
         // 4. 验证密码
-//        if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
-//            return passwordLoginUtil.handleFailedLogin(dto.getUsername());
-//        }
-        if (!dto.getPassword().equals(user.getPassword())) {
+        if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
             return passwordLoginUtil.handleFailedLogin(dto.getUsername());
         }
+//        if (!dto.getPassword().equals(user.getPassword())) {
+//            return passwordLoginUtil.handleFailedLogin(dto.getUsername());
+//        }
 
         // 5. 密码正确，清除错误计数
         passwordLoginUtil.clearLoginFailureCount(dto.getUsername());
