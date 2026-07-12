@@ -6,15 +6,26 @@ import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 @Mapper
 public interface UserMapper extends BaseMapperPlus<UserMapper, UserDo> {
 
     /**
-    *@Description 查询用户列表
-    *@param
-    *@author 黄家力
-    *@date 2026/3/10 10:41
-    *@return
-    */
-    Page<UserDo> selectUserList(Page<UserDo> page, SelectUserListDto dto);
+     *@Description 查询用户列表
+     *@param
+     *@author 黄家力
+     *@date 2026/3/10 10:41
+     *@return
+     */
+    Page<UserDo> selectUserPageList(Page<UserDo> page, SelectUserListDto dto);
+
+    /**
+     *@Description 查询用户列表
+     *@param
+     *@author 黄家力
+     *@date 2026/3/10 10:41
+     *@return
+     */
+    List<UserDo> selectUserList(SelectUserListDto dto);
 }

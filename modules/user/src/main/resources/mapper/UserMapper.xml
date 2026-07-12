@@ -4,6 +4,16 @@
 
     <select id="selectUserList" resultType="com.example.user.pojo.Do.UserDo">
         SELECT * FROM user WHERE 1=1
+        <if test="keyword != null and keyword != ''">
+            and (presentation like concat('%', #{keyword}, '%')
+            or address like concat('%', #{keyword}, '%')
+            or username like concat('%', #{keyword}, '%')
+            or name like concat('%', #{keyword}, '%'))
+        </if>
+    </select>
+
+    <select id="selectUserPageList" resultType="com.example.user.pojo.Do.UserDo">
+        SELECT * FROM user WHERE 1=1
         <if test="dto.keyword != null and dto.keyword != ''">
             and (presentation like concat('%', #{dto.keyword}, '%')
             or address like concat('%', #{dto.keyword}, '%')

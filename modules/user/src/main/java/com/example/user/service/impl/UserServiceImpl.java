@@ -89,11 +89,11 @@ public class UserServiceImpl implements UserService {
     @Override
     public Page<UserDo> selectUserList(PageParam pageParam, SelectUserListDto dto) {
         if(pageParam == null){
-            List<UserDo> list = userMapper.selectList();
+            List<UserDo> list = userMapper.selectUserList(dto);
             Page<UserDo> page = new Page<>();
             page.setRecords(list);
             return page;
         }
-        return userMapper.selectUserList(pageParam.build(),dto);
+        return userMapper.selectUserPageList(pageParam.build(),dto);
     }
 }
