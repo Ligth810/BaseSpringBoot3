@@ -1,6 +1,7 @@
 package com.example.auth.controller;
 
 import com.example.api.sms.SmsDto.SendCodeDto;
+import com.example.api.sms.service.SmsService;
 import com.example.auth.dto.PhoneLoginDto;
 import com.example.auth.service.SmsLoginService;
 import com.example.common.domain.R;
@@ -21,12 +22,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class SmsLoginController {
 
     @Autowired
+    private SmsService smsService;
+
+    @Autowired
     private SmsLoginService smsLoginService;
 
     @PostMapping("/sendCode")
     @Operation(summary = "发送验证码")
     public R<String> sendVerificationCode(@Valid @RequestBody SendCodeDto dto) {
-        return smsLoginService.sendCode(dto.getPhone());
+        return smsService.sendCode(dto.getPhone());
     }
 
     @PostMapping("/login")
