@@ -1,6 +1,6 @@
 package com.example.api.captcha.service;
 
-import com.example.common.domain.Result;
+import com.example.common.domain.R;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.Map;
 
@@ -12,7 +12,7 @@ public interface LineCaptchaService {
      *@date 2025/12/30 11:11
      *@return 包含验证码key和Base64图片的Result
      */
-    Result<Map<String, String>> getLineCaptchaBase64();
+    R<Map<String, String>> getLineCaptchaBase64();
 
     /**
      *@Description 获取线段干扰的验证码（图片流方式）

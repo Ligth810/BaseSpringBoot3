@@ -2,7 +2,7 @@ package com.example.api.captcha.controller;
 
 import java.util.Map;
 import com.example.api.captcha.service.LineCaptchaService;
-import com.example.common.domain.Result;
+import com.example.common.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
@@ -21,7 +21,7 @@ public class LineCaptchaController {
 
     @PostMapping("/base64")
     @Operation(summary = "获取线段干扰验证码（Base64编码方式）")
-    public Result<Map<String, String>> getLineCaptchaBase64() {
+    public R<Map<String, String>> getLineCaptchaBase64() {
         return lineCaptchaService.getLineCaptchaBase64();
     }
 
