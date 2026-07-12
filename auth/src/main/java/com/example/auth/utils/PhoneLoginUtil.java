@@ -1,6 +1,7 @@
 package com.example.auth.utils;
 
 import com.example.common.domain.R;
+import com.example.common.enums.KeysEnum;
 import com.example.common.file.Constants;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.user.pojo.Do.UserDo;
@@ -14,7 +15,7 @@ public class PhoneLoginUtil {
      * 处理手机号登录失败
      */
     public R<String> handlePhoneLoginFailed(String phone, UserDo user) {
-        String failKey = "login:fail:phone:" + phone;
+        String failKey = KeysEnum.LOGIN_FAIL_PHONE_KEY.getKey() + phone;
 
         // 获取当前失败次数
         Integer failCount = RedisUtils.getCacheObject(failKey);
@@ -28,7 +29,7 @@ public class PhoneLoginUtil {
 
         // 如果失败次数达到5次，锁定账号
         if (failCount >= 5) {
-            String lockKey = "login:lock:" + phone;
+            String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + phone;
             // 锁定15分钟
             RedisUtils.setCacheObject(lockKey, "locked", Duration.ofMinutes(Constants.LOGINFAIL_LOCKTIME));
             return R.fail("验证码错误次数过多，账号已被锁定15分钟");
@@ -47,10 +48,10 @@ public class PhoneLoginUtil {
      * 清除手机号登录失败计数
      */
     public void clearPhoneLoginFailureCount(String phone) {
-        String failKey = "login:fail:phone:" + phone;
+        String failKey = KeysEnum.LOGIN_FAIL_PHONE_KEY.getKey() + phone;
         RedisUtils.deleteObject(failKey);
         // 同时清除锁定状态（如果存在）
-        String lockKey = "login:lock:" + phone;
+        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + phone;
         RedisUtils.deleteObject(lockKey);
     }
 }

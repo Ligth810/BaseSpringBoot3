@@ -3,6 +3,7 @@ package com.example.api.sms.service.impl;
 import cn.hutool.core.util.RandomUtil;
 import com.example.api.sms.service.SmsService;
 import com.example.common.domain.R;
+import com.example.common.enums.KeysEnum;
 import com.example.common.file.Constants;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.sms.AliyunSmsHelper;
@@ -26,14 +27,10 @@ public class SmsServiceImpl implements SmsService {
     @Resource
     private AliyunSmsHelper aliyunSmsHelper;
 
-    // 统一使用相同的前缀风格
-    private static final String PREFIX_VERIFICATION_CODE = "auth:verification:code:";      // 验证码存储
-    private static final String PREFIX_VERIFICATION_CODE_FREQUENCY = "auth:verification:freq:"; // 频率限制
-
     @Override
     public R<String> sendCode(String phone) {
         // 1. 检查是否频繁发送（1分钟内）
-        String frequencyKey = PREFIX_VERIFICATION_CODE_FREQUENCY + phone; // 用于频率限制的key
+        String frequencyKey = KeysEnum.PREFIX_VERIFICATION_CODE_FREQUENCY.getKey() + phone; // 用于频率限制的key
         boolean isFrequent = RedisUtils.hasKey(frequencyKey);
         if (isFrequent) {
             // 获取剩余时间
@@ -45,7 +42,7 @@ public class SmsServiceImpl implements SmsService {
         String verificationCode = RandomUtil.randomNumbers(6);
 
         // 3. 删除该手机号之前的所有验证码记录
-        String codeKey = PREFIX_VERIFICATION_CODE + phone;
+        String codeKey = KeysEnum.PREFIX_VERIFICATION_CODE.getKey() + phone;
         RedisUtils.deleteObject(codeKey);
 //        try {
 //            // 4. 同步发送短信

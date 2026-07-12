@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.auth.dto.PhoneLoginDto;
 import com.example.auth.service.SmsLoginService;
 import com.example.common.domain.R;
+import com.example.common.enums.KeysEnum;
 import com.example.common.enums.MsgEnum;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.saToken.domain.LoginUserDo;
@@ -28,10 +29,6 @@ public class SmsLoginServiceImpl implements SmsLoginService {
 
     @Resource
     private PhoneLoginUtil phoneLoginUtil;
-
-    // 统一使用相同的前缀风格
-    private static final String PREFIX_VERIFICATION_CODE = "auth:verification:code:";      // 验证码存储
-    private static final String PREFIX_VERIFICATION_CODE_FREQUENCY = "auth:verification:freq:"; // 频率限制
 
     @Override
     public R<String> login(PhoneLoginDto dto) {
@@ -60,7 +57,7 @@ public class SmsLoginServiceImpl implements SmsLoginService {
         }
 
         // 从Redis获取验证码
-        String key = PREFIX_VERIFICATION_CODE + dto.getPhone();
+        String key = KeysEnum.PREFIX_VERIFICATION_CODE.getKey() + dto.getPhone();
         String storedCode = RedisUtils.getCacheObject(key);
         if (storedCode == null) {
             return R.fail("验证码已过期");
@@ -73,7 +70,7 @@ public class SmsLoginServiceImpl implements SmsLoginService {
         RedisUtils.deleteObject(key);
 
         // 删除频率限制的key
-        String frequencyKey = PREFIX_VERIFICATION_CODE_FREQUENCY + dto.getPhone();
+        String frequencyKey = KeysEnum.PREFIX_VERIFICATION_CODE_FREQUENCY.getKey() + dto.getPhone();
         RedisUtils.deleteObject(frequencyKey);
 
         // 验证码正确，清除错误计数
@@ -92,3 +89,4 @@ public class SmsLoginServiceImpl implements SmsLoginService {
         return R.ok(MsgEnum.LOGIN_SUCCESS.getMsg(), StpUtil.getTokenInfo());
     }
 }
+

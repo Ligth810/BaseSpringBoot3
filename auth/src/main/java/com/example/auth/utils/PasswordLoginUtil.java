@@ -1,6 +1,7 @@
 package com.example.auth.utils;
 
 import com.example.common.domain.R;
+import com.example.common.enums.KeysEnum;
 import com.example.common.file.Constants;
 import com.example.common.redis.utils.RedisUtils;
 import org.springframework.stereotype.Component;
@@ -13,7 +14,7 @@ public class PasswordLoginUtil {
      * 处理登录失败
      */
     public R<String> handleFailedLogin(String username) {
-        String failKey = "login:fail:" + username;
+        String failKey = KeysEnum.LOGIN_FAIL_KEY.getKey() + username;
 
         // 获取当前失败次数
         Integer failCount = RedisUtils.getCacheObject(failKey);
@@ -27,7 +28,7 @@ public class PasswordLoginUtil {
 
         // 如果失败次数达到5次，锁定账号
         if (failCount >= 5) {
-            String lockKey = "login:lock:" + username;
+            String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + username;
             // 锁定15分钟
             RedisUtils.setCacheObject(lockKey, "locked", Duration.ofMinutes(Constants.LOGINFAIL_LOCKTIME));
             return R.fail("密码错误次数过多，账号已被锁定15分钟");
@@ -48,10 +49,10 @@ public class PasswordLoginUtil {
      * 清除登录失败计数
      */
     public void clearLoginFailureCount(String username) {
-        String failKey = "login:fail:" + username;
+        String failKey = KeysEnum.LOGIN_FAIL_KEY.getKey() + username;
         RedisUtils.deleteObject(failKey);
         // 同时清除锁定状态（如果存在）
-        String lockKey = "login:lock:" + username;
+        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + username;
         RedisUtils.deleteObject(lockKey);
     }
 }

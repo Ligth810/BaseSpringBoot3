@@ -8,6 +8,7 @@ import com.example.api.email.util.EmailTemplateUtil;
 import com.example.common.domain.R;
 import com.example.common.email.constant.EmailBusinessType;
 import com.example.common.email.utils.MailUtils;
+import com.example.common.enums.KeysEnum;
 import com.example.common.file.Constants;
 import com.example.common.redis.utils.RedisUtils;
 import org.springframework.stereotype.Service;
@@ -15,9 +16,6 @@ import java.time.Duration;
 
 @Service
 public class EmailServiceImpl implements EmailService {
-
-    // Redis key 前缀
-    private static final String REDIS_KEY_PREFIX = "email:code:";
 
     @Override
     public R<String> sendVerificationCode(SendEmailCodeDto dto) {
@@ -83,7 +81,7 @@ public class EmailServiceImpl implements EmailService {
      * @return Redis key
      */
     private String buildKey(String email) {
-        return REDIS_KEY_PREFIX + email;
+        return KeysEnum.REDIS_KEY_PREFIX.getKey() + email;
     }
 
     /**
@@ -92,6 +90,6 @@ public class EmailServiceImpl implements EmailService {
      * @return Redis key
      */
     private String buildFrequencyKey(String email) {
-        return REDIS_KEY_PREFIX + "lock:" + email;
+        return KeysEnum.REDIS_KEY_PREFIX.getKey() + "lock:" + email;
     }
 }
