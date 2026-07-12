@@ -6,11 +6,14 @@ import com.example.common.utils.JsonUtils;
 import com.example.common.utils.UtilException;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.Data;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import java.io.Serializable;
 
 //统一返回类
+@Data
+@Schema(description = "统一返回类")
 public class R<T> implements Serializable {
 
     private static final long serialVersionUID = -1L;
@@ -172,29 +175,5 @@ public class R<T> implements Serializable {
             }
         }
         return new R(code,msg,data);
-    }
-
-    public int getCode() {
-        return code;
-    }
-
-    public void setCode(int code) {
-        this.code = code;
-    }
-
-    public String getMsg() {
-        return msg;
-    }
-
-    public void setMsg(String msg) {
-        this.msg = msg;
-    }
-
-    public T getData() {
-        return data;
-    }
-
-    public void setData(T data) {
-        this.data = data;
     }
 }
