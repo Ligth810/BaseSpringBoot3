@@ -2,7 +2,6 @@ package com.example.user.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.domain.R;
-import com.example.common.domain.Result;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
@@ -32,7 +31,7 @@ public interface UserService {
      * @date 2025/12/29 下午9:19
      * @param oldPassword, newPassword, confirmPassword, token
      */
-    Result<String> updatePassword(String oldPassword, String newPassword, String confirmPassword);
+    R<String> updatePassword(String oldPassword, String newPassword, String confirmPassword);
 
     /**
      * @description 查询用户列表

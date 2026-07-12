@@ -6,7 +6,6 @@ import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.support.ExcelTypeEnum;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.domain.R;
-import com.example.common.domain.Result;
 import com.example.common.file.FileUtils;
 import com.example.common.file.ServletUtils;
 import com.example.common.mybatisPlus.page.PageParam;
@@ -67,7 +66,7 @@ public class UserController {
             @Parameter(name = "confirmPassword", description = "确认密码", required = true),
             @Parameter(name = "Authorization", description = "token", required = true)
     })
-    public Result<String> updatePassword(@RequestParam String oldPassword,
+    public R<String> updatePassword(@RequestParam String oldPassword,
                                          @RequestParam String newPassword,
                                          @RequestParam String confirmPassword) {
         return userService.updatePassword(oldPassword, newPassword, confirmPassword);
