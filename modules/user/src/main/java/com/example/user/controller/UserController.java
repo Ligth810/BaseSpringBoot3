@@ -1,14 +1,17 @@
 package com.example.user.controller;
 
+import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.DateUtil;
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.support.ExcelTypeEnum;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.domain.R;
+import com.example.common.enums.MsgEnum;
 import com.example.common.file.FileUtils;
 import com.example.common.file.ServletUtils;
 import com.example.common.mybatisPlus.page.PageParam;
+import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.utils.BeanCopyUtils;
 import com.example.common.utils.ip.AddressUtils;
 import com.example.user.pojo.Do.UserDo;
@@ -45,16 +48,14 @@ public class UserController {
 
     @PostMapping("/logout")
     @Operation(summary = "用户登出")
-    @Parameters({
-            @Parameter(name = "Authorization", description = "token", required = true)
-    })
-    public R<String> logout(@RequestHeader("Authorization") String token) {
-        return userService.logout(token);
+    public R<String> logout() {
+        StpUtil.logout();
+        return R.ok(MsgEnum.LOGOUT_SUCCESS.getMsg());
     }
 
     @PostMapping("/info")
     @Operation(summary = "获取用户信息")
-    public R<UserDo> getUserInfo() {
+    public R<LoginUserDO> getUserInfo() {
         return userService.getUserInfo();
     }
 
@@ -63,8 +64,7 @@ public class UserController {
     @Parameters({
             @Parameter(name = "oldPassword", description = "旧密码", required = true),
             @Parameter(name = "newPassword", description = "新密码", required = true),
-            @Parameter(name = "confirmPassword", description = "确认密码", required = true),
-            @Parameter(name = "Authorization", description = "token", required = true)
+            @Parameter(name = "confirmPassword", description = "确认密码", required = true)
     })
     public R<String> updatePassword(@RequestParam String oldPassword,
                                          @RequestParam String newPassword,

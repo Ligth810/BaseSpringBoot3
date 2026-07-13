@@ -11,8 +11,6 @@ public class LoginUserDO {
 
     @Schema(description = "用户id")
     private String id;
-    @Schema(description = "密码")
-    private String password;
     @Schema(description = "用户名")
     private String username;
     @Schema(description = "昵称")
