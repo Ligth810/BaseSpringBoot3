@@ -1,15 +1,18 @@
 package com.example.common.saToken.domain;
 
+import com.example.common.enums.DeviceType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import java.util.Date;
 
 @Data
 @Schema(description = "登录用户")
-public class LoginUserDo {
+public class LoginUserDO {
 
     @Schema(description = "用户id")
     private String id;
+    @Schema(description = "密码")
+    private String password;
     @Schema(description = "用户名")
     private String username;
     @Schema(description = "昵称")
@@ -40,4 +43,6 @@ public class LoginUserDo {
     private String userPic;
     @Schema(description = "生日")
     private String birthday;
+    @Schema(description = "登录设备类型")
+    private DeviceType loginDeviceType;
 }
