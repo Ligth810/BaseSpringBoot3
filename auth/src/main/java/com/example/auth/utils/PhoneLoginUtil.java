@@ -4,7 +4,6 @@ import com.example.common.domain.R;
 import com.example.common.enums.KeysEnum;
 import com.example.common.file.Constants;
 import com.example.common.redis.utils.RedisUtils;
-import com.example.user.pojo.Do.UserDo;
 import org.springframework.stereotype.Component;
 import java.time.Duration;
 
@@ -14,7 +13,7 @@ public class PhoneLoginUtil {
     /**
      * 处理手机号登录失败
      */
-    public R<String> handlePhoneLoginFailed(String phone, UserDo user) {
+    public R<String> handlePhoneLoginFailed(String phone) {
         String failKey = KeysEnum.LOGIN_FAIL_PHONE_KEY.getKey() + phone;
 
         // 获取当前失败次数
@@ -32,6 +31,7 @@ public class PhoneLoginUtil {
             String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + phone;
             // 锁定15分钟
             RedisUtils.setCacheObject(lockKey, "locked", Duration.ofMinutes(Constants.LOGINFAIL_LOCKTIME));
+            RedisUtils.deleteObject(failKey);
             return R.fail("验证码错误次数过多，账号已被锁定15分钟");
         }
 

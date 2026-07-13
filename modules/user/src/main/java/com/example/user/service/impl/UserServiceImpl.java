@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.domain.R;
 import com.example.common.enums.MsgEnum;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.common.saToken.domain.LoginUserDo;
+import com.example.common.saToken.domain.LoginUserDO;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
@@ -24,7 +24,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public R<String> logout(String token) {
-        LoginUserDo user = (LoginUserDo) StpUtil.getTokenSession().get("user");//saToken获取登录用户信息的方式
+        LoginUserDO user = (LoginUserDO) StpUtil.getTokenSession().get("user");//saToken获取登录用户信息的方式
         String username = user.getUsername();
         // Sa-Token 登出
         StpUtil.logout();

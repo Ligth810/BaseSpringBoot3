@@ -22,25 +22,25 @@ public class SaTokenConfig implements WebMvcConfigurer {
     public SaServletFilter saServletFilter() {
         return new SaServletFilter()
                 .addInclude("/**")
-                .addExclude("/passwordLogin/**",
+                .addExclude("/favicon.ico",
+                        "/passwordLogin/**",
                         "/smsLogin/**",
+                        "/token/**",
                         "/user/register",
-                        "/circleCaptcha/*",
-                        "/lineCaptcha/*",
-                        "/shearCaptcha/*",
-                        "/captcha/**",
+                        "/circleCaptcha/**",
+                        "/lineCaptcha/**",
+                        "/shearCaptcha/**",
+                        "/mathcaptcha/**",
+                        "/captchaPlus/**",
                         "/swagger-ui.html",
                         "/swagger-ui/**",
                         "/v3/api-docs/**",
                         "/webjars/**",
                         "/doc.html",
-                        "/swagger-resources/**",
-                        "/v2/api-docs/**",
-                        "/api/**",
                         "/email/**",
+                        "/sms/**",
                         "/deepseek/**",
-                        "/favicon.ico",
-                        "/index.html")
+                        "/swagger-resources/**")
                 // 鉴权方法：每次访问进入
                 .setAuth(obj -> {
                     // 登录校验 -- 拦截所有路由
