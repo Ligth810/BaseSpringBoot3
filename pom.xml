@@ -35,7 +35,6 @@
         <jwt.version>4.4.0</jwt.version>
         <mybatis-plus.version>3.5.5</mybatis-plus.version>
         <aliyun.oss.version>3.17.4</aliyun.oss.version>
-        <mail.version>1.6.2</mail.version>
         <hutool.version>5.8.38</hutool.version>
         <jbcrypt.version>0.4</jbcrypt.version>
         <sm4.version>1.78.1</sm4.version>
@@ -214,9 +213,12 @@
         </dependency>
         <!--    邮箱依赖包    -->
         <dependency>
-            <groupId>com.sun.mail</groupId>
-            <artifactId>javax.mail</artifactId>
-            <version>${mail.version}</version>
+            <groupId>jakarta.mail</groupId>
+            <artifactId>jakarta.mail-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>jakarta.mail</artifactId>
         </dependency>
         <!--   freemarker页面渲染依赖包   -->
         <dependency>
