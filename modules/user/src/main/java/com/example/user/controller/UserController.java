@@ -10,6 +10,7 @@ import com.example.common.domain.R;
 import com.example.common.enums.MsgEnum;
 import com.example.common.file.FileUtils;
 import com.example.common.file.ServletUtils;
+import com.example.common.idempotent.annotation.RepeatSubmit;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.utils.BeanCopyUtils;
@@ -55,6 +56,7 @@ public class UserController {
 
     @PostMapping("/info")
     @Operation(summary = "获取用户信息")
+    @RepeatSubmit
     public R<LoginUserDO> getUserInfo() {
         return userService.getUserInfo();
     }
