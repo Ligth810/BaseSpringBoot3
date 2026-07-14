@@ -27,9 +27,6 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
     @Resource
     private UserMapper userMapper;
 
-    @Resource
-    private PasswordLoginUtil passwordLoginUtil;
-
     @Override
     public R<String> simpleLogin(String username, String password) {
 
@@ -52,13 +49,13 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         }
         // 验证密码
         if (!BCrypt.checkpw(password, user.getPassword())) {
-            return passwordLoginUtil.handleFailedLogin(username);
+            return PasswordLoginUtil.handleFailedLogin(username);
         }
 //        if (!password.equals(user.getPassword())) {
-//            return passwordLoginUtil.handleFailedLogin(username);
+//            return PasswordLoginUtil.handleFailedLogin(username);
 //        }
         // 密码正确，清除错误计数
-        passwordLoginUtil.clearLoginFailureCount(username);
+        PasswordLoginUtil.clearLoginFailureCount(username);
         // 创建登录用户信息
         LoginUserDO loginUser = new LoginUserDO();
         BeanCopyUtils.copy(user, loginUser);
@@ -102,17 +99,17 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         }
         // 验证密码
         if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
-            return passwordLoginUtil.handleFailedLogin(dto.getUsername());
+            return PasswordLoginUtil.handleFailedLogin(dto.getUsername());
         }
 //        if (!dto.getPassword().equals(user.getPassword())) {
-//            return passwordLoginUtil.handleFailedLogin(dto.getUsername());
+//            return PasswordLoginUtil.handleFailedLogin(dto.getUsername());
 //        }
         // 创建登录用户信息
         LoginUserDO loginUser = new LoginUserDO();
         BeanCopyUtils.copy(user, loginUser);
         loginUser.setLoginDeviceType(DeviceType.PC);
         // 密码正确，清除错误计数
-        passwordLoginUtil.clearLoginFailureCount(dto.getUsername());
+        PasswordLoginUtil.clearLoginFailureCount(dto.getUsername());
         LoginHelper.loginByDevice(loginUser, DeviceType.PC);
         // 更新最后登录时间
         user.setLastLoginTime(new Date());

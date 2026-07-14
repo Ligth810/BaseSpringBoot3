@@ -13,7 +13,7 @@ public class PasswordLoginUtil {
     /**
      * 处理登录失败
      */
-    public R<String> handleFailedLogin(String username) {
+    public static R<String> handleFailedLogin(String username) {
         String failKey = KeysEnum.LOGIN_FAIL_KEY.getKey() + username;
 
         // 获取当前失败次数
@@ -49,7 +49,7 @@ public class PasswordLoginUtil {
     /**
      * 清除登录失败计数
      */
-    public void clearLoginFailureCount(String username) {
+    public static void clearLoginFailureCount(String username) {
         String failKey = KeysEnum.LOGIN_FAIL_KEY.getKey() + username;
         RedisUtils.deleteObject(failKey);
         // 同时清除锁定状态（如果存在）

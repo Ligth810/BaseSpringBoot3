@@ -26,9 +26,6 @@ public class SmsLoginServiceImpl implements SmsLoginService {
     @Resource
     private UserMapper userMapper;
 
-    @Resource
-    private PhoneLoginUtil phoneLoginUtil;
-
     @Override
     public R<String> login(PhoneLoginDto dto) {
 
@@ -58,7 +55,7 @@ public class SmsLoginServiceImpl implements SmsLoginService {
         }
         if (!dto.getCode().equals(storedCode)) {
             // 验证码错误，处理失败计数
-            return phoneLoginUtil.handlePhoneLoginFailed(dto.getPhone());
+            return PhoneLoginUtil.handlePhoneLoginFailed(dto.getPhone());
         }
         // 验证成功后删除验证码
         RedisUtils.deleteObject(key);
@@ -66,7 +63,7 @@ public class SmsLoginServiceImpl implements SmsLoginService {
         String frequencyKey = KeysEnum.PREFIX_VERIFICATION_CODE_FREQUENCY.getKey() + dto.getPhone();
         RedisUtils.deleteObject(frequencyKey);
         // 验证码正确，清除错误计数
-        phoneLoginUtil.clearPhoneLoginFailureCount(dto.getPhone());
+        PhoneLoginUtil.clearPhoneLoginFailureCount(dto.getPhone());
         // 登录成功逻辑
         LoginUserDO loginUser = new LoginUserDO();
         BeanCopyUtils.copy(user, loginUser);

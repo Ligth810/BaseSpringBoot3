@@ -13,7 +13,7 @@ public class PhoneLoginUtil {
     /**
      * 处理手机号登录失败
      */
-    public R<String> handlePhoneLoginFailed(String phone) {
+    public static R<String> handlePhoneLoginFailed(String phone) {
         String failKey = KeysEnum.LOGIN_FAIL_PHONE_KEY.getKey() + phone;
 
         // 获取当前失败次数
@@ -47,7 +47,7 @@ public class PhoneLoginUtil {
     /**
      * 清除手机号登录失败计数
      */
-    public void clearPhoneLoginFailureCount(String phone) {
+    public static void clearPhoneLoginFailureCount(String phone) {
         String failKey = KeysEnum.LOGIN_FAIL_PHONE_KEY.getKey() + phone;
         RedisUtils.deleteObject(failKey);
         // 同时清除锁定状态（如果存在）
