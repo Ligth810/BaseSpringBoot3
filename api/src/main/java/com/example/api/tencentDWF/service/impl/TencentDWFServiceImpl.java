@@ -26,6 +26,7 @@ public class TencentDWFServiceImpl implements TencentDWFService {
     @Resource
     private WebClient webClient;
 
+    @Override
     public R<TencentDWVo> getIpLocation() {
         try {
             // 构建请求URL
