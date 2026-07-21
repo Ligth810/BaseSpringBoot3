@@ -36,6 +36,7 @@ public class TencentDWVo {
         private String nation;
 
         @Schema(description = "国家代码")
+        @JsonProperty("nation_code")
         private Integer nationCode;
 
         @Schema(description = "省份")

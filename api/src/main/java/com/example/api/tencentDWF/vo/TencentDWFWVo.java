@@ -1,10 +1,11 @@
 package com.example.api.tencentDWF.vo;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
-@Schema(description = "腾讯定位返回参数")
+@Schema(description = "腾讯定位返回参数(统一格式)")
 public class TencentDWFWVo {
 
     @Schema(description = "IP地址")
@@ -20,6 +21,7 @@ public class TencentDWFWVo {
     private String nation;
 
     @Schema(description = "国家代码")
+    @JsonProperty("nation_code")
     private Integer nationCode;
 
     @Schema(description = "省份")

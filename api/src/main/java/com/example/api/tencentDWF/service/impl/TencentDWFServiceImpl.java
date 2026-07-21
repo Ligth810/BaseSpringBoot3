@@ -9,9 +9,8 @@ import com.example.common.tencentDW.TencentDWProperties;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Resource;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.util.UriComponentsBuilder;
 
 @Service
@@ -24,9 +23,9 @@ public class TencentDWFServiceImpl implements TencentDWFService {
     @Resource
     private TencentDWProperties tencentDWProperties;
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    @Resource
+    private WebClient webClient;
 
-    @Override
     public R<TencentDWVo> getIpLocation() {
         try {
             // 构建请求URL
@@ -36,14 +35,16 @@ public class TencentDWFServiceImpl implements TencentDWFService {
                     .build()
                     .toUriString();
 
-            // 获取响应
-            ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+            // 发送请求并获取响应（同步阻塞）
+            String responseBody = webClient.get()
+                    .uri(url)
+                    .retrieve()
+                    .bodyToMono(String.class)
+                    .block();  // 阻塞直到拿到结果
 
-            // 直接解析为JsonNode，提取result
-            JsonNode rootNode = objectMapper.readTree(response.getBody());
+            // 解析响应
+            JsonNode rootNode = objectMapper.readTree(responseBody);
             JsonNode resultNode = rootNode.path("result");
-
-            // 将result节点转换为AdInfo对象
             return R.ok(TencentDWEnum.IPDW_OK.getMsg(), objectMapper.treeToValue(resultNode, TencentDWVo.class));
         } catch (Exception e) {
             return R.fail(TencentDWEnum.IPDW_ERROR.getMsg(), e.getMessage());
@@ -54,15 +55,20 @@ public class TencentDWFServiceImpl implements TencentDWFService {
     public R<TencentDWFWVo> getLocation() {
         try {
             // 构建请求URL
-            String url = UriComponentsBuilder.fromHttpUrl(tencentDWProperties.getUrl())
+            String url = UriComponentsBuilder.fromUriString(tencentDWProperties.getUrl())
                     .queryParam("key", tencentDWProperties.getKey())
                     .queryParam("output", "json")
                     .build()
                     .toUriString();
 
             // 获取响应
-            ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
-            JsonNode rootNode = objectMapper.readTree(response.getBody());
+            String responseBody = webClient.get()
+                    .uri(url)
+                    .retrieve()
+                    .bodyToMono(String.class)
+                    .block();  // 阻塞直到拿到结果
+
+            JsonNode rootNode = objectMapper.readTree(responseBody);
             JsonNode resultNode = rootNode.path("result");
 
             // 提取各节点
@@ -92,10 +98,14 @@ public class TencentDWFServiceImpl implements TencentDWFService {
 //                .toUriString();
 //
 //        // 获取整个响应，使用Map接收
-//        Map<String, Object> response = restTemplate.getForObject(url, Map.class);
+//        Map responseBody = webClient.get()
+//                .uri(url)
+//                .retrieve()
+//                .bodyToMono(Map.class)
+//                .block();  // 阻塞直到拿到结果
 //
 //        // 提取 result.ad_info
-//        Map<String, Object> result = (Map<String, Object>) response.get("result");
+//        Map<String, Object> result = (Map<String, Object>) responseBody.get("result");
 //        String ip = (String) result.get("ip");
 //        Map<String, Object> location = (Map<String, Object>) result.get("location");
 //        Map<String, Object> adInfoMap = (Map<String, Object>) result.get("ad_info");
