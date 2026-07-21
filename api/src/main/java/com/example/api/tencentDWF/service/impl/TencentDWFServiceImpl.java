@@ -2,6 +2,7 @@ package com.example.api.tencentDWF.service.impl;
 
 import com.example.api.tencentDWF.service.TencentDWFService;
 import com.example.api.tencentDWF.vo.TencentDWFWVo;
+import com.example.api.tencentDWF.vo.TencentDWResponse;
 import com.example.api.tencentDWF.vo.TencentDWVo;
 import com.example.common.domain.R;
 import com.example.common.tencentDW.TencentDWEnum;
@@ -47,6 +48,28 @@ public class TencentDWFServiceImpl implements TencentDWFService {
             JsonNode rootNode = objectMapper.readTree(responseBody);
             JsonNode resultNode = rootNode.path("result");
             return R.ok(TencentDWEnum.IPDW_OK.getMsg(), objectMapper.treeToValue(resultNode, TencentDWVo.class));
+        } catch (Exception e) {
+            return R.fail(TencentDWEnum.IPDW_ERROR.getMsg(), e.getMessage());
+        }
+    }
+
+    @Override
+    public R<TencentDWResponse> getLocationOriginal() {
+        try {
+            // 构建请求URL
+            String url = UriComponentsBuilder.fromUriString(tencentDWProperties.getUrl())
+                    .queryParam("key", tencentDWProperties.getKey())
+                    .queryParam("output", "json")
+                    .build()
+                    .toUriString();
+
+            // 发送请求并获取响应（同步阻塞）
+            TencentDWResponse responseBody = webClient.get()
+                    .uri(url)
+                    .retrieve()
+                    .bodyToMono(TencentDWResponse.class)
+                    .block();  // 阻塞直到拿到结果
+            return R.ok(TencentDWEnum.IPDW_OK.getMsg(), responseBody);
         } catch (Exception e) {
             return R.fail(TencentDWEnum.IPDW_ERROR.getMsg(), e.getMessage());
         }

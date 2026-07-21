@@ -2,6 +2,7 @@ package com.example.api.tencentDWF.controller;
 
 import com.example.api.tencentDWF.service.TencentDWFService;
 import com.example.api.tencentDWF.vo.TencentDWFWVo;
+import com.example.api.tencentDWF.vo.TencentDWResponse;
 import com.example.api.tencentDWF.vo.TencentDWVo;
 import com.example.common.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
@@ -23,6 +24,12 @@ public class TencentDWFController {
     @Operation(summary = "获取用户IP地址")
     public R<TencentDWVo> getIpLocation() {
         return tencentDWFService.getIpLocation();
+    }
+
+    @GetMapping("/ipOriginal")
+    @Operation(summary = "获取用户IP地址(原始格式)")
+    public R<TencentDWResponse> getIpLocationOriginal() {
+        return tencentDWFService.getLocationOriginal();
     }
 
     @GetMapping("/ipfw")
