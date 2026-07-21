@@ -1,4 +1,4 @@
-package com.example.user.pojo.vo.deepseek;
+package com.example.api.AIChat.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -7,7 +7,7 @@ import java.util.List;
 
 @Data
 @Schema(description = "DeepSeek对话响应")
-public class DeepSeekResponse {
+public class ChatResponse {
     private String id;
     private String object;
     private Long created;

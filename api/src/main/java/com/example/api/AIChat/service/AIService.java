@@ -1,6 +1,6 @@
-package com.example.user.service;
+package com.example.api.AIChat.service;
 
-import com.example.user.pojo.vo.deepseek.DeepSeekResponse;
+import com.example.api.AIChat.vo.ChatResponse;
 
 public interface AIService {
 
@@ -11,7 +11,7 @@ public interface AIService {
      * @param prompt 提示词
      * @return  DeepSeekResponse
      */
-    DeepSeekResponse generateJson(String prompt);
+    ChatResponse generateJson(String prompt);
 
     /**
      * @description 生成Markdown格式的响应

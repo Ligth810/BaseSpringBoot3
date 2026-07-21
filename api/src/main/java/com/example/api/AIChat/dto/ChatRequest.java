@@ -1,4 +1,4 @@
-package com.example.user.pojo.dto.deepseek;
+package com.example.api.AIChat.dto;
 
 import lombok.Builder;
 import lombok.Data;
@@ -6,7 +6,7 @@ import java.util.List;
 
 @Data
 @Builder
-public class DeepSeekRequest {
+public class ChatRequest {
     private String model;
     private List<Message> messages;
     private Double temperature;

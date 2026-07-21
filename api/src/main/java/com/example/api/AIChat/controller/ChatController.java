@@ -1,7 +1,7 @@
-package com.example.user.controller;
+package com.example.api.AIChat.controller;
 
-import com.example.user.pojo.vo.deepseek.DeepSeekResponse;
-import com.example.user.service.AIService;
+import com.example.api.AIChat.vo.ChatResponse;
+import com.example.api.AIChat.service.AIService;
 import io.github.pigmesh.ai.deepseek.core.DeepSeekClient;
 import io.github.pigmesh.ai.deepseek.core.chat.ChatCompletionModel;
 import io.github.pigmesh.ai.deepseek.core.chat.ChatCompletionRequest;
@@ -28,7 +28,7 @@ public class ChatController {
 
     @PostMapping("/Chat")
     @Operation(summary = "生成Json格式文本")
-    public DeepSeekResponse generateJson(String request) {
+    public ChatResponse generateJson(String request) {
         return aiService.generateJson(request);
     }
 
