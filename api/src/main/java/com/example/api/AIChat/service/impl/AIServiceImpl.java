@@ -4,6 +4,7 @@ import com.example.common.deepseek.DeepSeekConfig;
 import com.example.api.AIChat.dto.ChatRequest;
 import com.example.api.AIChat.vo.ChatResponse;
 import com.example.api.AIChat.service.AIService;
+import com.example.common.enums.AIChatEnum;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
@@ -25,11 +26,12 @@ public class AIServiceImpl implements AIService {
     public ChatResponse generateJson(String prompt) {
         // 构建请求体
         ChatRequest request = ChatRequest.builder()
-                .model("deepseek-chat")
+                .model(config.getModel())
                 .messages(List.of(
-                        ChatRequest.Message.builder().role("user").content(prompt).build()
+                        ChatRequest.Message.builder().role(AIChatEnum.SYSTEM.getAIType()).content("你是一个友好、专业的AI助手。请用简洁清晰的语言回答用户问题。").build(),
+                        ChatRequest.Message.builder().role(AIChatEnum.USER.getAIType()).content(prompt).build()
                 ))
-                .temperature(0.7)
+                .temperature(config.getTemperature())
                 .build();
 
         // 发送请求并返回完整响应
@@ -47,11 +49,12 @@ public class AIServiceImpl implements AIService {
     public String generateMarkdown(String prompt) {
         // 构建请求体
         ChatRequest request = ChatRequest.builder()
-                .model("deepseek-chat")
+                .model(config.getModel())
                 .messages(List.of(
-                        ChatRequest.Message.builder().role("user").content(prompt).build()
+                        ChatRequest.Message.builder().role(AIChatEnum.SYSTEM.getAIType()).content("你是一个友好、专业的AI助手。请用简洁清晰的语言回答用户问题。").build(),
+                        ChatRequest.Message.builder().role(AIChatEnum.USER.getAIType()).content(prompt).build()
                 ))
-                .temperature(0.7)
+                .temperature(config.getTemperature())
                 .build();
 
         // 发送请求并处理响应
