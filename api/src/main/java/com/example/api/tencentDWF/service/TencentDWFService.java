@@ -1,0 +1,25 @@
+package com.example.api.tencentDWF.service;
+
+import com.example.api.tencentDWF.vo.TencentDWFWVo;
+import com.example.api.tencentDWF.vo.TencentDWVo;
+import com.example.common.domain.R;
+
+public interface TencentDWFService {
+
+
+    /**
+     * @description 获取IP定位信息
+     * @author 黄家力
+     * @date 2026/7/21 22:38
+     * @return R<TencentDWVo>
+     */
+    R<TencentDWVo> getIpLocation();
+
+    /**
+     * @description 获取IP定位信息
+     * @author 黄家力
+     * @date 2026/7/21 22:38
+     * @return R<TencentDWFWVo>
+     */
+    R<TencentDWFWVo> getLocation();
+}
