@@ -1,5 +1,9 @@
 server:
   port: 8084
+  netty:
+    connection-timeout: 30s
+    idle-timeout: 10m
+  shutdown: graceful
   servlet:
     # 应用的访问路径
     context-path: /

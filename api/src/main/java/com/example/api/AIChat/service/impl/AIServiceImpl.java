@@ -31,6 +31,7 @@ public class AIServiceImpl implements AIService {
                         ChatRequest.Message.builder().role(AIChatEnum.SYSTEM.getAIType()).content("你是一个友好、专业的AI助手。请用简洁清晰的语言回答用户问题。").build(),
                         ChatRequest.Message.builder().role(AIChatEnum.USER.getAIType()).content(prompt).build()
                 ))
+                .maxTokens(config.getMaxTokens())
                 .temperature(config.getTemperature())
                 .build();
 
@@ -54,6 +55,7 @@ public class AIServiceImpl implements AIService {
                         ChatRequest.Message.builder().role(AIChatEnum.SYSTEM.getAIType()).content("你是一个友好、专业的AI助手。请用简洁清晰的语言回答用户问题。").build(),
                         ChatRequest.Message.builder().role(AIChatEnum.USER.getAIType()).content(prompt).build()
                 ))
+                .maxTokens(config.getMaxTokens())
                 .temperature(config.getTemperature())
                 .build();
 
