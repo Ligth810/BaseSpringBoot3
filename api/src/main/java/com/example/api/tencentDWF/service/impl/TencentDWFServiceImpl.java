@@ -10,6 +10,7 @@ import com.example.common.tencentDW.TencentDWProperties;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Resource;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -24,8 +25,8 @@ public class TencentDWFServiceImpl implements TencentDWFService {
     @Resource
     private TencentDWProperties tencentDWProperties;
 
-    @Resource
-    private WebClient webClient;
+    @Qualifier("tencentDWWebClient")
+    private WebClient tencentDWWebClient;
 
     @Override
     public R<TencentDWVo> getIpLocation() {
@@ -38,7 +39,7 @@ public class TencentDWFServiceImpl implements TencentDWFService {
                     .toUriString();
 
             // 发送请求并获取响应（同步阻塞）
-            String responseBody = webClient.get()
+            String responseBody = tencentDWWebClient.get()
                     .uri(url)
                     .retrieve()
                     .bodyToMono(String.class)
@@ -64,7 +65,7 @@ public class TencentDWFServiceImpl implements TencentDWFService {
                     .toUriString();
 
             // 发送请求并获取响应（同步阻塞）
-            TencentDWResponse responseBody = webClient.get()
+            TencentDWResponse responseBody = tencentDWWebClient.get()
                     .uri(url)
                     .retrieve()
                     .bodyToMono(TencentDWResponse.class)
@@ -86,7 +87,7 @@ public class TencentDWFServiceImpl implements TencentDWFService {
                     .toUriString();
 
             // 获取响应
-            String responseBody = webClient.get()
+            String responseBody = tencentDWWebClient.get()
                     .uri(url)
                     .retrieve()
                     .bodyToMono(String.class)
@@ -122,7 +123,7 @@ public class TencentDWFServiceImpl implements TencentDWFService {
 //                .toUriString();
 //
 //        // 获取整个响应，使用Map接收
-//        Map responseBody = webClient.get()
+//        Map responseBody = tencentDWWebClient.get()
 //                .uri(url)
 //                .retrieve()
 //                .bodyToMono(Map.class)

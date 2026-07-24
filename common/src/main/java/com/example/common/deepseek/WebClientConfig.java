@@ -20,9 +20,19 @@ import java.util.concurrent.TimeUnit;
 public class WebClientConfig {
 
     @Bean
-    public WebClient webClient(DeepSeekConfig config) {
+    @Qualifier("tencentDWWebClient")
+    public WebClient tencentDWWebClient() {
         return WebClient.builder()
-                .baseUrl(config.getBaseUrl())
+                .baseUrl("https://lbs.qq.com/")
+                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .build();
+    }
+
+    @Bean
+    @Qualifier("pythonWebClient")
+    public WebClient pythonWebClient() {
+        return WebClient.builder()
+                .baseUrl("http://localhost:8000")
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                 .build();
     }

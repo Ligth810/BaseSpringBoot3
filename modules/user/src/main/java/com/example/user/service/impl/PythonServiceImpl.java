@@ -6,6 +6,7 @@ import com.example.user.pojo.vo.fastApi.addVo;
 import com.example.user.service.PythonService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -15,17 +16,16 @@ import org.springframework.web.reactive.function.client.WebClient;
 public class PythonServiceImpl implements PythonService {
 
     @Resource
-    private WebClient webClient;
-
-    private final String baseUrl = "http://localhost:8000";
+    @Qualifier("pythonWebClient")
+    private WebClient pythonWebClient;
 
     @Override
     public addVo add(double a, double b) {
         addDto request = new addDto();
         request.setA(a);
         request.setB(b);
-        addVo responseBody = webClient.post()
-                .uri(baseUrl + "/add")
+        addVo responseBody = pythonWebClient.post()
+                .uri("/add")
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(request)
                 .retrieve()
@@ -37,8 +37,8 @@ public class PythonServiceImpl implements PythonService {
     @Override
     public EnvCheckVo check() {
         try {
-            String responseBody = webClient.get()
-                    .uri(baseUrl + "/health")
+            String responseBody = pythonWebClient.get()
+                    .uri("/health")
                     .retrieve()
                     .bodyToMono(String.class)
                     .block();  // 阻塞直到拿到结果
