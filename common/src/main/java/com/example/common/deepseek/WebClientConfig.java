@@ -11,6 +11,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.web.reactive.function.client.ExchangeFilterFunction;
+import org.springframework.web.reactive.function.client.ExchangeStrategies;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 import reactor.netty.http.client.HttpClient;
@@ -29,6 +30,16 @@ public class WebClientConfig {
         return WebClient.builder()
                 .baseUrl("https://lbs.qq.com/")
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .exchangeStrategies(
+                        ExchangeStrategies.builder()
+                                .codecs(configurer -> configurer
+                                        .defaultCodecs()
+                                        .maxInMemorySize(8 * 1024 * 1024)) // 设置最大内存限制为8MB
+                                .build())
+                .clientConnector(new ReactorClientHttpConnector(
+                        HttpClient.create()
+                                .responseTimeout(Duration.ofSeconds(20)) // 响应超时
+                ))
                 .build();
     }
 
@@ -38,6 +49,16 @@ public class WebClientConfig {
         return WebClient.builder()
                 .baseUrl("http://localhost:8000")
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .exchangeStrategies(
+                        ExchangeStrategies.builder()
+                                .codecs(configurer -> configurer
+                                        .defaultCodecs()
+                                        .maxInMemorySize(8 * 1024 * 1024)) // 设置最大内存限制为8MB
+                                .build())
+                .clientConnector(new ReactorClientHttpConnector(
+                        HttpClient.create()
+                                .responseTimeout(Duration.ofSeconds(20)) // 响应超时
+                ))
                 .build();
     }
 
