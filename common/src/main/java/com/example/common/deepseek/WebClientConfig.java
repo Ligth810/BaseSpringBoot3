@@ -3,19 +3,23 @@ package com.example.common.deepseek;
 import io.netty.channel.ChannelOption;
 import io.netty.handler.timeout.ReadTimeoutHandler;
 import io.netty.handler.timeout.WriteTimeoutHandler;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
+import org.springframework.web.reactive.function.client.ExchangeFilterFunction;
 import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
 import reactor.netty.http.client.HttpClient;
 import reactor.netty.resources.ConnectionProvider;
 
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
+@Slf4j
 @Configuration
 public class WebClientConfig {
 
@@ -63,6 +67,23 @@ public class WebClientConfig {
                 .clientConnector(new ReactorClientHttpConnector(httpClient))
                 .codecs(configurer -> configurer.defaultCodecs()
                         .maxInMemorySize(8 * 1024 * 1024))
+//                // 添加请求日志记录功能
+//                .filter(ExchangeFilterFunction.ofRequestProcessor(
+//                        clientRequest -> {
+//                            log.debug("Request: {} {}",
+//                                    clientRequest.method(),
+//                                    clientRequest.url());
+//                            return Mono.just(clientRequest);
+//                        }
+//                ))
+//                // 添加响应日志记录功能
+//                .filter(ExchangeFilterFunction.ofResponseProcessor(
+//                        clientResponse -> {
+//                            log.debug("Response status: {}",
+//                                    clientResponse.statusCode());
+//                            return Mono.just(clientResponse);
+//                        }
+//                ))
                 .build();
     }
 }
