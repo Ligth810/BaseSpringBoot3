@@ -45,9 +45,6 @@ public class ThreadPoolConfig {
         return executor;
     }
 
-    /**
-     * 需要在配置文件中开启线程池配置thread-pool.enabled=true
-     */
     @Bean(name = "taskExecutor")
     @ConditionalOnProperty(prefix = "thread-pool", name = "enabled", havingValue = "true")
     public ThreadPoolTaskExecutor  taskExecutor(ThreadPoolProperties threadPoolProperties) {
@@ -66,7 +63,6 @@ public class ThreadPoolConfig {
 
     /**
      * 执行周期性或定时任务
-     * 此线程为虚拟线程，需要在配置文件中开启虚拟线程才能使用（使用JDK21时）
      */
     @Bean(name = "scheduledExecutorService")
     protected ScheduledExecutorService scheduledExecutorService() {

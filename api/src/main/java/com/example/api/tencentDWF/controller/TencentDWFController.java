@@ -32,9 +32,15 @@ public class TencentDWFController {
         return tencentDWFService.getLocationOriginal();
     }
 
-    @GetMapping("/ipfw")
+    @GetMapping("/ipdw")
     @Operation(summary = "获取用户IP地址(统一格式)")
     public R<TencentDWFWVo> getIpLocationFW() {
         return tencentDWFService.getLocation();
+    }
+
+    @GetMapping("/ipdwByMap")
+    @Operation(summary = "获取用户IP地址(统一格式)(Map参数)")
+    public R<TencentDWFWVo> getIpLocationFWByMap() {
+        return tencentDWFService.getLocationByMap();
     }
 }
