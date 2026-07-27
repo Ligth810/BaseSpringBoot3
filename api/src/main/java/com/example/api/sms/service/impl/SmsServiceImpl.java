@@ -9,16 +9,16 @@ import com.example.common.redis.utils.RedisUtils;
 import com.example.common.sms.AliyunSmsHelper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Service;
 import java.time.Duration;
+import java.util.concurrent.Executor;
 
 @Slf4j
 @Service
 public class SmsServiceImpl implements SmsService {
 
     @Resource(name = "taskExecutor")
-    private ThreadPoolTaskExecutor taskExecutor;
+    private Executor taskExecutor;
 
     @Resource
     private AliyunSmsHelper aliyunSmsHelper;
@@ -60,7 +60,7 @@ public class SmsServiceImpl implements SmsService {
 //            return R.checkFail("短信发送失败，请稍后重试");
 //        }
         // 4. 异步发送短信
-        taskExecutor.submit(() -> {
+        taskExecutor.execute(() -> {
             String signName = "速通互联验证码";
             String templateCode = "100001";
             String templateParam = String.format("{\"code\":\"%s\",\"min\":\"3\"}", verificationCode);

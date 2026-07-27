@@ -11,6 +11,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.task.VirtualThreadTaskExecutor;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+
+import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -46,18 +48,27 @@ public class ThreadPoolConfig {
     }
 
     @Bean(name = "taskExecutor")
-    public ThreadPoolTaskExecutor  taskExecutor(ThreadPoolProperties threadPoolProperties) {
-        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
-        executor.setCorePoolSize(core); // 核心线程数
-        executor.setMaxPoolSize(core * 2); // 最大线程数
-        executor.setQueueCapacity(threadPoolProperties.getQueueCapacity()); // 队列容量
-        executor.setKeepAliveSeconds(threadPoolProperties.getKeepAliveSeconds()); // 空闲时间
-        executor.setThreadNamePrefix("TaskExecutor-"); // 线程名前缀
-        executor.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
-        executor.setWaitForTasksToCompleteOnShutdown(true);
-        executor.setAwaitTerminationSeconds(60);
-        executor.initialize();
-        return executor;
+    public Executor taskExecutor(ThreadPoolProperties threadPoolProperties) {
+        if (SpringUtils.isVirtual()) {
+            // 使用虚拟线程
+            VirtualThreadTaskExecutor virtualExecutor = new VirtualThreadTaskExecutor("virtual-task-");
+            log.info("使用虚拟线程池执行异步任务");
+            return virtualExecutor;
+        } else {
+            // 使用平台线程池
+            ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+            executor.setCorePoolSize(core);
+            executor.setMaxPoolSize(core * 2);
+            executor.setQueueCapacity(threadPoolProperties.getQueueCapacity());
+            executor.setKeepAliveSeconds(threadPoolProperties.getKeepAliveSeconds());
+            executor.setThreadNamePrefix("TaskExecutor-");
+            executor.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
+            executor.setWaitForTasksToCompleteOnShutdown(true);
+            executor.setAwaitTerminationSeconds(60);
+            executor.initialize();
+            log.info("使用平台线程池执行异步任务");
+            return executor;
+        }
     }
 
     /**
