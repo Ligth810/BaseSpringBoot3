@@ -55,7 +55,7 @@ public class ThreadPoolConfig {
             log.info("使用虚拟线程池执行异步任务");
             return virtualExecutor;
         } else {
-            // 使用平台线程池
+            // 使用平台线程池。完整配置
             ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
             executor.setCorePoolSize(core);
             executor.setMaxPoolSize(core * 2);
@@ -84,8 +84,8 @@ public class ThreadPoolConfig {
             builder.namingPattern("schedule-pool-%d");
         }
         ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(core,
-                builder.build(),
-                new ThreadPoolExecutor.CallerRunsPolicy()) {
+            builder.build(),
+            new ThreadPoolExecutor.CallerRunsPolicy()) {
             @Override
             protected void afterExecute(Runnable r, Throwable t) {
                 super.afterExecute(r, t);
