@@ -1,16 +1,20 @@
 package com.example.api.AIChat.controller;
 
-import com.example.api.AIChat.vo.ChatResponse;
 import com.example.api.AIChat.service.AIService;
-import com.example.common.deepseek.DeepSeekConfig;
+import com.example.api.AIChat.vo.ChatResponse;
+import com.example.common.deepseek.DeepSeekProperties;
 import io.github.pigmesh.ai.deepseek.core.DeepSeekClient;
-import io.github.pigmesh.ai.deepseek.core.chat.ChatCompletionModel;
 import io.github.pigmesh.ai.deepseek.core.chat.ChatCompletionRequest;
 import io.github.pigmesh.ai.deepseek.core.chat.ChatCompletionResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,29 +23,36 @@ import reactor.core.scheduler.Schedulers;
 
 import java.time.Duration;
 
+@Validated
 @RestController
 @RequestMapping("/deepseek")
 @Tag(name = "deepseek对话接口")
-public class ChatController {
+public class AIController {
 
     @Autowired
     private AIService aiService;
 
     @Autowired
-    private DeepSeekConfig config;
+    private DeepSeekProperties deepSeekProperties;
 
     @Autowired
     private DeepSeekClient deepSeekClient;
 
     @PostMapping("/Chat")
     @Operation(summary = "生成Json格式文本")
-    public ChatResponse generateJson(String request) {
+    @Parameters({
+            @Parameter(name = "request", description = "请求参数", required = true)
+    })
+    public ChatResponse generateJson(@Valid @NotBlank(message = "内容不能为空") String request) {
         return aiService.generateJson(request);
     }
 
     @PostMapping("/ChatMD")
     @Operation(summary = "生成Markdown格式文本")
-    public String generateMarkdown(String request) {
+    @Parameters({
+            @Parameter(name = "request", description = "请求参数", required = true)
+    })
+    public String generateMarkdown(@Valid @NotBlank(message = "内容不能为空") String request) {
         return aiService.generateMarkdown(request);
     }
 
@@ -59,8 +70,8 @@ public class ChatController {
                         "5. 请根据分析结果，给出本次房价预测的准确率（单位：%）\n" +
                         "6. 请用自然语言，分点清晰地阐述你的分析观点")
                 .addUserMessage(prompt.trim())
-                .maxTokens(config.getMaxTokens())
-                .temperature(config.getTemperature())
+                .maxTokens(deepSeekProperties.getMaxTokens())
+                .temperature(deepSeekProperties.getTemperature())
                 .stream(true)
                 .build();
         return deepSeekClient.chatFluxCompletion(request)

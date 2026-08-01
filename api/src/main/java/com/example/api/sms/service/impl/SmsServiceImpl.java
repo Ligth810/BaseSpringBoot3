@@ -75,6 +75,6 @@ public class SmsServiceImpl implements SmsService {
             RedisUtils.setCacheObject(frequencyKey, "1", Duration.ofMinutes(Constants.CAPTCHA_SMSSENDINTERVAL));
             log.info("短信发送成功，手机号: {}, 验证码: {}", phone, verificationCode);
         });
-        return R.ok("验证码发送中");
+        return R.ok("验证码已发送");
     }
 }

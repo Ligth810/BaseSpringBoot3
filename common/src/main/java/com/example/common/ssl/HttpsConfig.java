@@ -1,14 +1,26 @@
 package com.example.common.ssl;
 
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.server.ServletWebServerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * @description 配置HTTPS协议
+ * 若不使用HTTPS，请注释该类
+ * @author 黄家力
+ * @date 2026/8/1 17:00
+ */
+@Slf4j
 @Configuration
+@EnableConfigurationProperties(HttpsProperties.class)
 public class HttpsConfig {
 
     @Bean
+    @ConditionalOnProperty(prefix = "server.ssl", name = "enabled", havingValue = "true", matchIfMissing = true)
     public ServletWebServerFactory servletContainer() {
         TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory() {
             @Override
@@ -22,6 +34,7 @@ public class HttpsConfig {
                 context.addConstraint(constraint);
             }
         };
+        log.info("HTTPS配置成功，已启用SSL");
         // 添加HTTP连接器：监听80端口（HTTP默认端口），并跳转至8084端口（HTTPS端口）
         tomcat.addAdditionalTomcatConnectors(redirectConnector());
         return tomcat;
