@@ -1,5 +1,6 @@
 package com.example.common.thread;
 
+import com.example.common.utils.SpringUtils;
 import org.springframework.boot.web.embedded.tomcat.TomcatProtocolHandlerCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,6 +11,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 
+// 虚拟线程配置类,只要使用JDK21、25版本即可使用虚拟线程配置
 @Configuration
 public class VirtualThreadConfig {
 
@@ -20,51 +22,64 @@ public class VirtualThreadConfig {
      */
     @Bean
     public TomcatProtocolHandlerCustomizer<?> protocolHandlerVirtualThreadExecutorCustomizer() {
-        return protocolHandler -> {
-            // 创建虚拟线程工厂
-            ThreadFactory virtualThreadFactory = Thread.ofVirtual()
-                    .name("vt-tomcat-", 0)  // 线程名前缀和计数器
-                    .factory();
+        if(SpringUtils.isVirtual()) {
+            return protocolHandler -> {
+                // 创建虚拟线程工厂
+                ThreadFactory virtualThreadFactory = Thread.ofVirtual()
+                        .name("vt-tomcat-", 0)  // 线程名前缀和计数器
+                        .factory();
 
-            // 配置 Tomcat 使用虚拟线程执行器
-            protocolHandler.setExecutor(Executors.newThreadPerTaskExecutor(virtualThreadFactory));
-        };
+                // 配置 Tomcat 使用虚拟线程执行器
+                protocolHandler.setExecutor(Executors.newThreadPerTaskExecutor(virtualThreadFactory));
+            };
+        }
+        return null;
     }
 
-    /**
-     * 配置异步任务执行器使用虚拟线程
-     * 替换默认的异步执行器
-     */
     @Bean(name = "taskExecutorOfThreadFactory")
     public TaskExecutor taskExecutorOfThreadFactory() {
-        // 创建虚拟线程工厂
-        ThreadFactory virtualThreadFactory = Thread.ofVirtual()
-                .name("vt-async-", 0)  // 异步线程名前缀
-                .factory();
-
-        // 创建基于虚拟线程的任务执行器
-        return new TaskExecutorAdapter(Executors.newThreadPerTaskExecutor(virtualThreadFactory));
+        if(SpringUtils.isVirtual()) {
+            // 创建虚拟线程工厂
+            ThreadFactory virtualThreadFactory = Thread.ofVirtual()
+                    .name("vt-async-", 0)
+                    .factory();
+            // 创建基于虚拟线程的任务执行器
+            return new TaskExecutorAdapter(Executors.newThreadPerTaskExecutor(virtualThreadFactory));
+        }
+        return null;
     }
 
     @Bean
     public ThreadFactory virtualThreadFactory() {
-        return Thread.ofVirtual()
-                .name("pool-vt-", 0)
-                .factory();
+        if(SpringUtils.isVirtual()) {
+            return Thread.ofVirtual()
+                    .name("pool-vt-", 0)
+                    .factory();
+            }
+        return null;
     }
 
     @Bean
     public TaskExecutor virtualThreadExecutors() {
-        return new TaskExecutorAdapter(Executors.newVirtualThreadPerTaskExecutor());
+        if(SpringUtils.isVirtual()) {
+            return new TaskExecutorAdapter(Executors.newVirtualThreadPerTaskExecutor());
+        }
+        return null;
     }
 
     @Bean
     public ExecutorService virtualThreadExecutorService() {
-        return Executors.newVirtualThreadPerTaskExecutor();
+        if(SpringUtils.isVirtual()) {
+            return Executors.newVirtualThreadPerTaskExecutor();
+        }
+        return null;
     }
 
     @Bean
     public VirtualThreadTaskExecutor virtualThreadTaskExecutor() {
-        return new VirtualThreadTaskExecutor("virtual-task-");
+        if(SpringUtils.isVirtual()) {
+            return new VirtualThreadTaskExecutor("virtual-task-");
+        }
+        return null;
     }
 }
