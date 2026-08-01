@@ -1,14 +1,15 @@
 package com.example.common.thread;
 
 import com.example.common.utils.SpringUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.web.embedded.tomcat.TomcatProtocolHandlerCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 
 // 虚拟线程配置类,只要使用JDK21、25版本即可使用虚拟线程配置
+@Slf4j
 @Configuration
 public class VirtualThreadConfig {
 
@@ -25,11 +26,13 @@ public class VirtualThreadConfig {
                 ThreadFactory virtualThreadFactory = Thread.ofVirtual()
                         .name("vt-tomcat-", 0)  // 线程名前缀和计数器
                         .factory();
-
+                log.info("虚拟线程配置成功，Tomcat使用虚拟线程执行器");
                 // 配置 Tomcat 使用虚拟线程执行器
                 protocolHandler.setExecutor(Executors.newThreadPerTaskExecutor(virtualThreadFactory));
             };
         }
+        log.info("Tomcat使用默认执行器");
         return null;
     }
 }
+
