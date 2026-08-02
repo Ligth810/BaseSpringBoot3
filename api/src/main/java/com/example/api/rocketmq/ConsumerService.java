@@ -23,7 +23,7 @@ import org.springframework.stereotype.Component;
         messageModel = MessageModel.CLUSTERING,
         consumeMode = ConsumeMode.CONCURRENTLY
 )
-public class RocketMQConsumerService implements RocketMQListener<String> {
+public class ConsumerService implements RocketMQListener<String> {
 
     /**
      * 消息消费逻辑

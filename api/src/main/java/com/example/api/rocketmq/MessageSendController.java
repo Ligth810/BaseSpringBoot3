@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class MessageSendController {
 
     @Resource
-    private RocketMQProducerService rocketMQProducerService;
+    private ProducerService producerService;
 
     // 测试同步发送
     @PostMapping("/sync/send")
@@ -26,7 +26,7 @@ public class MessageSendController {
     public String sendSyncMessage(@RequestParam String msg) {
         // 主题名：demo-topic，标签：demo-tag（标签用于消息过滤）
         String topic = "demo-topic:demo-tag";
-        SendResult sendResult = rocketMQProducerService.sendSyncMessage(topic, msg);
+        SendResult sendResult = producerService.sendSyncMessage(topic, msg);
         return "同步发送消息成功：" + sendResult;
     }
 
@@ -35,7 +35,7 @@ public class MessageSendController {
     @Operation(summary = "异步发送消息", description = "异步发送消息到指定主题")
     public String sendAsyncMessage(@RequestParam String msg) {
         String topic = "demo-topic:demo-tag";
-        rocketMQProducerService.sendAsyncMessage(topic, msg);
+        producerService.sendAsyncMessage(topic, msg);
         return "异步发送消息请求已提交";
     }
 
@@ -44,28 +44,28 @@ public class MessageSendController {
     @Operation(summary = "单向发送消息", description = "单向发送消息到指定主题，不关心发送结果")
     public String sendOneWayMessage(@RequestParam String msg) {
         String topic = "demo-topic:demo-tag";
-        rocketMQProducerService.sendOneWayMessage(topic, msg);
+        producerService.sendOneWayMessage(topic, msg);
         return "单向发送消息完成";
     }
 
     @PostMapping("/send")
     @Operation(summary = "发送消息", description = "发送消息到指定主题，不关心发送结果")
     public String sendMessage(@RequestParam String topic, @RequestParam String message) {
-        rocketMQProducerService.sendSyncMessage(topic, message);
+        producerService.sendSyncMessage(topic, message);
         return "消息发送成功";
     }
 
     @PostMapping("/sendWithTag")
     @Operation(summary = "发送带标签消息", description = "发送带标签的消息到指定主题")
     public String sendMessageWithTag(@RequestParam String topic, @RequestParam String tag, @RequestParam String message) {
-        rocketMQProducerService.sendMessageWithTag(topic, tag, message);
+        producerService.sendMessageWithTag(topic, tag, message);
         return "带标签消息发送成功";
     }
 
     @PostMapping("/sendAsync")
     @Operation(summary = "异步发送消息", description = "异步发送消息到指定主题，不关心发送结果")
     public String sendAsyncMessage(@RequestParam String topic, @RequestParam String message) {
-        rocketMQProducerService.sendAsyncMessage(topic, message);
+        producerService.sendAsyncMessage(topic, message);
         return "异步消息发送请求已提交";
     }
 }

@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
  * RocketMQ 生产者服务
  */
 @Service
-public class RocketMQProducerService {
+public class ProducerService {
 
     // 注入 RocketMQ 模板类
     @Resource
