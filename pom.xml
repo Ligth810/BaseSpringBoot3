@@ -26,6 +26,7 @@
 
     <properties>
         <java.version>21</java.version>
+        <rocketmq.version>2.3.6</rocketmq.version>
         <redisson.version>3.50.0</redisson.version>
         <lock4j.version>2.2.7</lock4j.version>
         <ip2region.version>2.7.0</ip2region.version>
@@ -49,6 +50,13 @@
     </properties>
 
     <dependencies>
+        <!-- Source: https://mvnrepository.com/artifact/org.apache.rocketmq/rocketmq-spring-boot-starter -->
+        <dependency>
+            <groupId>org.apache.rocketmq</groupId>
+            <artifactId>rocketmq-spring-boot-starter</artifactId>
+            <version>${rocketmq.version}</version>
+            <scope>compile</scope>
+        </dependency>
         <!-- ip2region -->
         <dependency>
             <groupId>org.lionsoul</groupId>

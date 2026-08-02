@@ -23,6 +23,7 @@ public class SaTokenConfig implements WebMvcConfigurer {
         return new SaServletFilter()
                 .addInclude("/**")
                 .addExclude("/favicon.ico",
+                        "/message/**",
                         "/tencentDWF/**",
                         "/passwordLogin/**",
                         "/smsLogin/**",
