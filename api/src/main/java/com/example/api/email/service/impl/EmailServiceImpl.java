@@ -22,7 +22,7 @@ public class EmailServiceImpl implements EmailService {
         String email = dto.getEmail();
         String businessType = StrUtil.isNotBlank(dto.getBusinessType()) ? dto.getBusinessType() : EmailBusinessType.DEFAULT;
 
-        String frequencyKey  = buildFrequencyKey(email);
+        String frequencyKey  = EmailTemplateUtil.buildFrequencyKey(email);
         Boolean hasFrequencyKey = RedisUtils.hasKey(frequencyKey);
         // 检查发送频率 - 如果需要保留，可以基于邮箱限制
         if (hasFrequencyKey) {
@@ -37,10 +37,10 @@ public class EmailServiceImpl implements EmailService {
         String messageId = MailUtils.sendHtml(email, emailSubject, emailContent);
         if (StrUtil.isNotBlank(messageId)) {
             // 保存验证码到Redis
-            String redisKey = buildKey(email);
+            String redisKey = EmailTemplateUtil.buildKey(email);
             RedisUtils.setCacheObject(redisKey, code, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
             // 设置发送频率限制
-            String lockKey = buildFrequencyKey(email);
+            String lockKey = EmailTemplateUtil.buildFrequencyKey(email);
             RedisUtils.setCacheObject(lockKey, "1", Duration.ofMinutes(Constants.CAPTCHA_SMSSENDINTERVAL));
             return R.ok("验证码发送成功", messageId);
         } else {
@@ -53,7 +53,7 @@ public class EmailServiceImpl implements EmailService {
         if (StrUtil.isBlank(email) || StrUtil.isBlank(code)) {
             return R.fail("邮箱或验证码不能为空");
         }
-        String redisKey = buildKey(email);
+        String redisKey = EmailTemplateUtil.buildKey(email);
         String storedCode = RedisUtils.getCacheObject(redisKey);
         if (StrUtil.isBlank(storedCode)) {
             return R.fail("验证码已过期或不存在");
@@ -68,28 +68,8 @@ public class EmailServiceImpl implements EmailService {
 
     @Override
     public boolean checkCodeExists(String email, String businessType) {
-        String redisKey = buildKey(email);
+        String redisKey = EmailTemplateUtil.buildKey(email);
         String storedCode = RedisUtils.getCacheObject(redisKey);
         return StrUtil.isNotBlank(storedCode);
-    }
-
-    // ==================== 私有方法 ====================
-
-    /**
-     * 构建Redis Key
-     * @param email 邮箱
-     * @return Redis key
-     */
-    private String buildKey(String email) {
-        return KeysEnum.REDIS_KEY_PREFIX.getKey() + email;
-    }
-
-    /**
-     * 构建频率限制的Redis Key
-     * @param email 邮箱
-     * @return Redis key
-     */
-    private String buildFrequencyKey(String email) {
-        return KeysEnum.REDIS_KEY_PREFIX.getKey() + "lock:" + email;
     }
 }

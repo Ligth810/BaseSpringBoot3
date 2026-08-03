@@ -1,12 +1,9 @@
 package com.example.api.email.util;
 
 import com.example.common.email.constant.EmailBusinessType;
+import com.example.common.enums.KeysEnum;
 
 public class EmailTemplateUtil {
-
-    private EmailTemplateUtil() {
-        // 私有构造函数，防止实例化
-    }
 
     /**
      * 构建邮件主题
@@ -66,6 +63,24 @@ public class EmailTemplateUtil {
             default:
                 return "邮箱验证";
         }
+    }
+
+    /**
+     * 构建Redis Key
+     * @param email 邮箱
+     * @return Redis key
+     */
+    public static String buildKey(String email) {
+        return KeysEnum.REDIS_KEY_PREFIX.getKey() + email;
+    }
+
+    /**
+     * 构建频率限制的Redis Key
+     * @param email 邮箱
+     * @return Redis key
+     */
+    public static String buildFrequencyKey(String email) {
+        return KeysEnum.REDIS_KEY_PREFIX.getKey() + "lock:" + email;
     }
 
     /**
