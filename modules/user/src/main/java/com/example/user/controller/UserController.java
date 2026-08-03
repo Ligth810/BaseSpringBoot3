@@ -24,6 +24,7 @@ import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -59,6 +60,24 @@ public class UserController {
     @RepeatSubmit
     public R<LoginUserDO> getUserInfo() {
         return userService.getUserInfo();
+    }
+
+    @PostMapping("/disableUser")
+    @Operation(summary = "禁用用户")
+    @Parameters({
+            @Parameter(name = "id", description = "用户id")
+    })
+    public R<String> disableUser(@RequestParam @NotBlank(message = "用户id不能为空") String id) {
+        return userService.disableUser(id);
+    }
+
+    @PostMapping("/cancelDisableUser")
+    @Operation(summary = "取消禁用用户")
+    @Parameters({
+            @Parameter(name = "id", description = "用户id")
+    })
+    public R<String> cancelDisableUser(@RequestParam @NotBlank(message = "用户id不能为空") String id) {
+        return userService.cancelDisableUser(id);
     }
 
     @PostMapping("/updatePassword")

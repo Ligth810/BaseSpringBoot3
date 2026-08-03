@@ -18,6 +18,24 @@ public interface UserService {
     R<LoginUserDO> getUserInfo();
 
     /**
+     * @description 禁用用户
+     * @author 黄家力
+     * @date 2026/1/16 上午12:09
+     * @param id
+     * @return Result<String>
+     */
+    R<String> disableUser(String id);
+
+    /**
+     * @description 取消禁用用户
+     * @author 黄家力
+     * @date 2026/1/16 上午12:09
+     * @param id
+     * @return Result<String>
+     */
+    R<String> cancelDisableUser(String id);
+
+    /**
      * @description 修改用户密码
      * @author 黄家力
      * @date 2025/12/29 下午9:19

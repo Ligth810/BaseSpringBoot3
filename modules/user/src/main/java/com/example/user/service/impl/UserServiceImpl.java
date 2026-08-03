@@ -2,6 +2,7 @@ package com.example.user.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.crypto.digest.BCrypt;
+import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.domain.R;
 import com.example.common.enums.MsgEnum;
@@ -14,10 +15,16 @@ import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
 import com.example.user.service.UserService;
 import jakarta.annotation.Resource;
+import org.apache.rocketmq.spring.core.RocketMQTemplate;
+import org.apache.rocketmq.spring.support.RocketMQHeaders;
+import org.springframework.messaging.Message;
+import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @Transactional
@@ -26,10 +33,50 @@ public class UserServiceImpl implements UserService {
     @Resource
     private UserMapper userMapper;
 
+    @Resource
+    private RocketMQTemplate rocketMQTemplate;
+
     @Override
     public R<LoginUserDO> getUserInfo() {
         LoginUserDO loginUser = LoginHelper.getLoginUser();
         return R.ok(loginUser);
+    }
+
+    @Override
+    public R<String> disableUser(String id) {
+        // 在发送消息时获取操作人信息
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        String adminId = loginUser.getId();
+
+        // 构建消息体，包含操作人ID和被操作用户ID
+        Map<String, String> payload = new HashMap<>();
+        payload.put("adminId", adminId);
+        payload.put("userId", id);
+
+        String jsonPayload = JSON.toJSONString(payload);
+
+        String topic = "dw-topic:demo-tag";
+        Message<String> msg = MessageBuilder.withPayload(jsonPayload)
+                .setHeader(RocketMQHeaders.KEYS, "sync-key-" + System.currentTimeMillis())
+                .build();
+
+        rocketMQTemplate.syncSend(topic, msg);
+        return R.ok("禁用用户成功");
+    }
+
+    @Override
+    public R<String> cancelDisableUser(String id) {
+        // 从Sa-Token获取登录用户ID
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        String AdminId= loginUser.getId();
+        UserDo admin = userMapper.selectById(AdminId);
+        UserDo user = userMapper.selectById(id);
+        if(admin.getUserTypeDm()<= user.getUserTypeDm()){
+            return R.fail("您没有权限");
+        }
+        user.setDisable(0L);
+        userMapper.updateById(user);
+        return R.ok("取消禁用用户成功");
     }
 
     @Override
