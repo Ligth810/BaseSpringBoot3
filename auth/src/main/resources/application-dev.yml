@@ -110,3 +110,29 @@ rocketmq:
 mybatis-plus:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 开启SQL日志，调试用
+
+#魔塔社区api--流式接口无法使用
+deepseek:
+  api-key: ms-e9ff31bc-53c0-4ded-9643-dc6eedf50a4b
+  base-url: https://api-inference.modelscope.cn/v1
+  model: deepseek-ai/DeepSeek-V4-Pro
+  chat-endpoint: /chat/completions
+  max-tokens: 2000
+  temperature: 0.7
+
+#deepseek官方api
+#deepseek:
+#  api-key: sk-211b96b42bb74392a17c9d506aac4480
+#  base-url: https://api.deepseek.com/v1
+#  model: deepseek-v4-flash
+#  chat-endpoint: /chat/completions
+#  max-tokens: 2000
+#  temperature: 0.7
+
+aliyun:
+  accessKeyId: LTAI5tNi2tPrECmZ9JRvBQHK
+  accessKeySecret: zWFIZWeC5NTamXeBCKOX9H1nxIjhL5
+
+tencendw:
+  key: JXXBZ-AGOC3-4OK3J-RMWNP-3ZSPH-26BS4
+  url: https://apis.map.qq.com/ws/location/v1/ip

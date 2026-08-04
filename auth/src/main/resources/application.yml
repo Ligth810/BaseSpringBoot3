@@ -100,24 +100,6 @@ thread-pool:
   # 线程池维护线程所允许的空闲时间
   keepAliveSeconds: 300
 
-#魔塔社区api--流式接口无法使用
-deepseek:
-  api-key: ms-e9ff31bc-53c0-4ded-9643-dc6eedf50a4b
-  base-url: https://api-inference.modelscope.cn/v1
-  model: deepseek-ai/DeepSeek-V4-Pro
-  chat-endpoint: /chat/completions
-  max-tokens: 2000
-  temperature: 0.7
-
-#deepseek官方api
-#deepseek:
-#  api-key: sk-211b96b42bb74392a17c9d506aac4480
-#  base-url: https://api.deepseek.com/v1
-#  model: deepseek-v4-flash
-#  chat-endpoint: /chat/completions
-#  max-tokens: 2000
-#  temperature: 0.7
-
 ############## Sa-Token 配置 (文档: https://sa-token.cc) ##############
 sa-token:
   # token 名称（同时也是 cookie 名称）
@@ -163,10 +145,6 @@ mybatis-plus:
       logic-delete-value: 1
       logic-not-delete-value: 0
 
-aliyun:
-  accessKeyId: LTAI5tNi2tPrECmZ9JRvBQHK
-  accessKeySecret: zWFIZWeC5NTamXeBCKOX9H1nxIjhL5
-
 captcha:
   # 是否启用验证码校验
   enable: true
@@ -178,7 +156,3 @@ captcha:
   numberLength: 1
   # 字符验证码长度
   charLength: 4
-
-tencendw:
-  key: JXXBZ-AGOC3-4OK3J-RMWNP-3ZSPH-26BS4
-  url: https://apis.map.qq.com/ws/location/v1/ip
