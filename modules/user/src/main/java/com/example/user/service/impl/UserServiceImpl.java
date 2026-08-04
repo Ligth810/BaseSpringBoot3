@@ -55,7 +55,7 @@ public class UserServiceImpl implements UserService {
 
         String jsonPayload = JSON.toJSONString(payload);
 
-        String topic = "dw-topic:demo-tag";
+        String topic = "jy-topic:jy-tag";
         Message<String> msg = MessageBuilder.withPayload(jsonPayload)
                 .setHeader(RocketMQHeaders.KEYS, "sync-key-" + System.currentTimeMillis())
                 .build();

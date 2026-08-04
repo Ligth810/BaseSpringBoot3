@@ -23,8 +23,8 @@ import java.util.Map;
  */
 @Component
 @RocketMQMessageListener(
-        consumerGroup = "consumer_group_dw",
-        topic = "dw-topic",
+        consumerGroup = "consumer_group_jy",
+        topic = "jy-topic",
         selectorExpression = "*",
         messageModel = MessageModel.CLUSTERING,
         consumeMode = ConsumeMode.CONCURRENTLY

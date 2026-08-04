@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 @RocketMQMessageListener(
         consumerGroup = "consumer_group",
         topic = "demo-topic",
-        selectorExpression = "*",
+        selectorExpression = "*", // 监听所有标签, 也可指定具体标签, 如 "demo-tag",生产环境下应该只能监听自己需要的标签，避免消息的乱序消费
         messageModel = MessageModel.CLUSTERING,
         consumeMode = ConsumeMode.CONCURRENTLY
 )

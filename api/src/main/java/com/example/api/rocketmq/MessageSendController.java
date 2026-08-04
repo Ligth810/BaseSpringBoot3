@@ -9,9 +9,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * 消息发送测试控制器
- */
 @RestController
 @RequestMapping("/message")
 @Tag(name = "RocketMQ消息发送测试接口")
@@ -30,15 +27,6 @@ public class MessageSendController {
         return "同步发送消息成功：" + sendResult;
     }
 
-    // 测试异步发送
-    @PostMapping("/async/send")
-    @Operation(summary = "异步发送消息", description = "异步发送消息到指定主题")
-    public String sendAsyncMessage(@RequestParam String msg) {
-        String topic = "demo-topic:demo-tag";
-        producerService.sendAsyncMessage(topic, msg);
-        return "异步发送消息请求已提交";
-    }
-
     // 测试单向发送
     @PostMapping("/oneway/send")
     @Operation(summary = "单向发送消息", description = "单向发送消息到指定主题，不关心发送结果")
@@ -48,11 +36,13 @@ public class MessageSendController {
         return "单向发送消息完成";
     }
 
-    @PostMapping("/send")
-    @Operation(summary = "发送消息", description = "发送消息到指定主题，不关心发送结果")
-    public String sendMessage(@RequestParam String topic, @RequestParam String message) {
-        producerService.sendSyncMessage(topic, message);
-        return "消息发送成功";
+    // 测试异步发送
+    @PostMapping("/async/send")
+    @Operation(summary = "异步发送消息", description = "异步发送消息到指定主题")
+    public String sendAsyncMessage(@RequestParam String msg) {
+        String topic = "demo-topic:demo-tag";
+        producerService.sendAsyncMessage(topic, msg);
+        return "异步发送消息请求已提交";
     }
 
     @PostMapping("/sendWithTag")
@@ -60,12 +50,5 @@ public class MessageSendController {
     public String sendMessageWithTag(@RequestParam String topic, @RequestParam String tag, @RequestParam String message) {
         producerService.sendMessageWithTag(topic, tag, message);
         return "带标签消息发送成功";
-    }
-
-    @PostMapping("/sendAsync")
-    @Operation(summary = "异步发送消息", description = "异步发送消息到指定主题，不关心发送结果")
-    public String sendAsyncMessage(@RequestParam String topic, @RequestParam String message) {
-        producerService.sendAsyncMessage(topic, message);
-        return "异步消息发送请求已提交";
     }
 }

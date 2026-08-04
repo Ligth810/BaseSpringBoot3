@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class ProducerService {
 
-    // 注入 RocketMQ 模板类
     @Resource
     private RocketMQTemplate rocketMQTemplate;
 
@@ -49,13 +48,6 @@ public class ProducerService {
     }
 
     /**
-     * 发送带Tag的消息
-     */
-    public void sendMessageWithTag(String topic, String tag, String message) {
-        rocketMQTemplate.convertAndSend(topic + ":" + tag, message);
-    }
-
-    /**
      * 发送异步消息
      */
     public void sendAsyncMessage(String topic, String message) {
@@ -70,5 +62,12 @@ public class ProducerService {
                 System.err.println("异步消息发送失败: " + throwable.getMessage());
             }
         });
+    }
+
+    /**
+     * 发送带Tag的消息
+     */
+    public void sendMessageWithTag(String topic, String tag, String message) {
+        rocketMQTemplate.convertAndSend(topic + ":" + tag, message);
     }
 }
