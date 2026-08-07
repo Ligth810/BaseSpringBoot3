@@ -4,10 +4,8 @@ import com.example.common.domain.R;
 import com.example.common.enums.KeysEnum;
 import com.example.common.file.Constants;
 import com.example.common.redis.utils.RedisUtils;
-import org.springframework.stereotype.Component;
 import java.time.Duration;
 
-@Component
 public class PhoneLoginUtil {
 
     /**
