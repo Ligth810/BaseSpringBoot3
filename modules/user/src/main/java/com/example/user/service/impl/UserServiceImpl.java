@@ -4,8 +4,10 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.crypto.digest.BCrypt;
 import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.common.bloomFilter.BloomFilterEnums;
 import com.example.common.bloomFilter.BloomFilterUtil;
 import com.example.common.domain.R;
+import com.example.common.enums.KeysEnum;
 import com.example.common.enums.MsgEnum;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.redis.utils.RedisUtils;
@@ -56,11 +58,11 @@ public class UserServiceImpl implements UserService {
         initUserBloomFilter();
 
         // 初始化其他布隆过滤器（例如订单布隆过滤器）
-        initOrderBloomFilter();
+        initSystemBloomFilter();
     }
 
     private void initUserBloomFilter() {
-        RBloomFilter<String> bloomFilter = bloomFilterUtil.create("UserBloomFilter", 10000L, 0.01);
+        RBloomFilter<String> bloomFilter = bloomFilterUtil.create(BloomFilterEnums.USER.getKey(), BloomFilterEnums.USER.getExpectedInsertions(), BloomFilterEnums.USER.getFalseProbability());
         List<String> userIdList = userMapper.selectUserIdList();
         userIdList.forEach(bloomFilter::add);
 //        for (String userId : userIdList) {
@@ -68,8 +70,8 @@ public class UserServiceImpl implements UserService {
 //        }
     }
 
-    private void initOrderBloomFilter() {
-        RBloomFilter<String> bloomFilter = bloomFilterUtil.initBloomFilter(50000L, 0.01);
+    private void initSystemBloomFilter() {
+        RBloomFilter<String> bloomFilter = bloomFilterUtil.initBloomFilter(BloomFilterEnums.SYSTEM.getExpectedInsertions(), BloomFilterEnums.SYSTEM.getFalseProbability());
         List<String> userIdList = userMapper.selectUserIdList();
         userIdList.forEach(bloomFilter::add);
 //        for (String userId : userIdList) {
@@ -160,23 +162,23 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public R<GetUserByIdVo> getUserById(String id) {
-        RBloomFilter<String> bloomFilter = redissonClient.getBloomFilter("userFilter");
+        RBloomFilter<String> bloomFilter = redissonClient.getBloomFilter(BloomFilterEnums.USER.getKey());
         // 步骤1：检查布隆过滤器
         if (!bloomFilter.contains(id)) {
             return R.fail("用户不存在"); // 直接拦截不存在的数据
         }
         // 步骤2：查询缓存
-        GetUserByIdVo user = RedisUtils.getCacheObject("user:" + id);
+        GetUserByIdVo user = RedisUtils.getCacheObject(KeysEnum.USER_BLOOM_FILTER.getKey() + id);
         if (user != null) {
             return R.ok(user);
         }
         // 步骤3：查询数据库
         user = userMapper.selectVoById(id, GetUserByIdVo.class);
         if (user != null) {
-            RedisUtils.setCacheObject("user:" + id, user, Duration.ofMinutes(30));
+            RedisUtils.setCacheObject(KeysEnum.USER_BLOOM_FILTER.getKey() + id, user, Duration.ofMinutes(30));
         } else {
             // 缓存空值，防止重复查询数据库
-            RedisUtils.setCacheObject("user:" + id, null, Duration.ofMinutes(5));
+            RedisUtils.setCacheObject(KeysEnum.USER_BLOOM_FILTER.getKey() + id, null, Duration.ofMinutes(5));
         }
         return R.ok(user);
     }

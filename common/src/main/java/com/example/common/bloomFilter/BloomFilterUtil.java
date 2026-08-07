@@ -11,8 +11,6 @@ public class BloomFilterUtil {
     @Resource
     private RedissonClient redissonClient;
 
-    private static final String BLOOM_FILTER_NAME = "userBloomFilter";
-
     /**
      * 创建布隆过滤器
      *
@@ -31,7 +29,7 @@ public class BloomFilterUtil {
 
     // 初始化布隆过滤器
     public <T> RBloomFilter<T> initBloomFilter(long expectedInsertions, double falseProbability) {
-        RBloomFilter<T> bloomFilter = redissonClient.getBloomFilter(BLOOM_FILTER_NAME);
+        RBloomFilter<T> bloomFilter = redissonClient.getBloomFilter(BloomFilterEnums.SYSTEM.getKey());
         bloomFilter.tryInit(expectedInsertions, falseProbability);
         return bloomFilter;
     }

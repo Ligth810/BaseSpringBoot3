@@ -12,7 +12,9 @@ public enum KeysEnum {
 
     LOGIN_FAIL_PHONE_KEY("login:fail:phone:","登录失败次数-手机号"),
 
-    REDIS_KEY_PREFIX("email:code:","邮箱验证码");
+    REDIS_KEY_PREFIX("email:code:","邮箱验证码"),
+
+    USER_BLOOM_FILTER("user:","用户布隆过滤器");
 
     private String key;
     private String msg;
