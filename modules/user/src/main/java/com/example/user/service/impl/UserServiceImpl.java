@@ -54,10 +54,13 @@ public class UserServiceImpl implements UserService {
 
     @PostConstruct
     public void init() {
+        RBloomFilter<String> oldUserFilter = redissonClient.getBloomFilter(BloomFilterEnums.USER.getKey());
+        RBloomFilter<String> oldSystemFilter = redissonClient.getBloomFilter(BloomFilterEnums.SYSTEM.getKey());
+        oldUserFilter.delete();
+        oldSystemFilter.delete();
         // 初始化用户布隆过滤器
         initUserBloomFilter();
-
-        // 初始化其他布隆过滤器（例如订单布隆过滤器）
+        // 初始化其他布隆过滤器（例如系统布隆过滤器）
         initSystemBloomFilter();
     }
 
