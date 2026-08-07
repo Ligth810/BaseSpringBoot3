@@ -8,6 +8,10 @@ public enum KeysEnum {
 
     LOGIN_FAIL_KEY("login:fail:","登录失败次数"),
 
+    LOCKED("locked","锁定"),
+
+    CAPTCHA("captcha:","验证码"),
+
     LOGIN_LOCK_KEY("login:lock:","登录锁定键"),
 
     LOGIN_FAIL_PHONE_KEY("login:fail:phone:","登录失败次数-手机号"),

@@ -2,18 +2,16 @@ package com.example.auth.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
 import com.example.auth.dto.PasswordLoginDto;
-import com.example.auth.service.PasswordLoginService;
-import com.example.common.enums.DeviceType;
-import com.example.common.enums.KeysEnum;
+import com.example.common.domain.R;
+import com.example.common.enums.*;
 import com.example.common.redis.utils.RedisUtils;
+import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.saToken.utils.LoginHelper;
+import com.example.common.utils.BeanCopyUtils;
+import com.example.auth.service.PasswordLoginService;
+import com.example.auth.utils.PasswordLoginUtil;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
-import com.example.auth.utils.PasswordLoginUtil;
-import com.example.common.domain.R;
-import com.example.common.enums.MsgEnum;
-import com.example.common.saToken.domain.LoginUserDO;
-import com.example.common.utils.BeanCopyUtils;
 import jakarta.annotation.Resource;
 import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.stereotype.Service;
@@ -45,7 +43,7 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         }
         // 检查是否禁用
         if (user.getDisable() != 0) {
-            return R.fail("您的账号存在异常，请联系管理员!");
+            return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
         }
         // 验证密码
         if (!BCrypt.checkpw(password, user.getPassword())) {
@@ -80,14 +78,14 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
             long expireTime = RedisUtils.getTimeToLive(lockKey);
             return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
         }
-        String storedCaptcha = RedisUtils.getCacheObject("captcha:" + dto.getCaptchaKey());
+        String storedCaptcha = RedisUtils.getCacheObject(KeysEnum.CAPTCHA.getKey() + dto.getCaptchaKey());
         if (storedCaptcha == null) {
-            return R.fail("验证码已过期");
+            return R.fail(CaptchaEnums.EXPIRED.getMsg());
         }
         if (!dto.getCaptcha().equalsIgnoreCase(storedCaptcha)) {
-            return R.fail("验证码错误");
+            return R.fail(CaptchaEnums.ERROR.getMsg());
         }
-        RedisUtils.deleteObject("captcha:" + dto.getCaptchaKey());
+        RedisUtils.deleteObject(KeysEnum.CAPTCHA.getKey() + dto.getCaptchaKey());
         // 查询用户
         UserDo user = userMapper.findByPropertyVoOne(UserDo::getUsername,dto.getUsername(),UserDo.class);
         if(user == null){
@@ -95,7 +93,7 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         }
         Long disable = user.getDisable();
         if (disable != 0) {
-            return R.fail("您的账号存在异常，请联系管理员!");
+            return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
         }
         // 验证密码
         if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {

@@ -1,19 +1,17 @@
 package com.example.auth.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
-import com.example.auth.dto.PhoneLoginDto;
-import com.example.auth.service.SmsLoginService;
 import com.example.common.domain.R;
-import com.example.common.enums.DeviceType;
-import com.example.common.enums.KeysEnum;
-import com.example.common.enums.MsgEnum;
+import com.example.common.enums.*;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.saToken.utils.LoginHelper;
 import com.example.common.utils.BeanCopyUtils;
+import com.example.auth.service.SmsLoginService;
+import com.example.auth.utils.PhoneLoginUtil;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
-import com.example.auth.utils.PhoneLoginUtil;
+import com.example.auth.dto.PhoneLoginDto;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,18 +38,18 @@ public class SmsLoginServiceImpl implements SmsLoginService {
         // 查询用户
         UserDo user = userMapper.findByPropertyOne(UserDo::getPhone, dto.getPhone());
         if (user == null){
-            return R.fail("该手机号尚未绑定账号");
+            return R.fail(SystemEnums.PHONE_NOT_BIND_ERROR.getMsg());
         }
         // 检查账号是否被禁用
         Long disable = user.getDisable();
         if (disable != null && disable != 0) {
-            return R.fail("您的账号存在异常，请联系管理员!");
+            return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
         }
         // 从Redis获取验证码
         String key = KeysEnum.PREFIX_VERIFICATION_CODE.getKey() + dto.getPhone();
         String storedCode = RedisUtils.getCacheObject(key);
         if (storedCode == null) {
-            return R.fail("验证码已过期");
+            return R.fail(CaptchaEnums.EXPIRED.getMsg());
         }
         if (!dto.getCode().equals(storedCode)) {
             // 验证码错误，处理失败计数
