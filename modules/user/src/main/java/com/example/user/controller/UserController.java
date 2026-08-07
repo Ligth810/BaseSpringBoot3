@@ -17,6 +17,7 @@ import com.example.common.utils.BeanCopyUtils;
 import com.example.common.utils.ip.AddressUtils;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
+import com.example.user.pojo.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -119,6 +120,12 @@ public class UserController {
             e.printStackTrace();
             R.serviceException("导出失败",e.getMessage());
         }
+    }
+
+    @PostMapping("/getUserById")
+    @Operation(summary = "根据id获取用户信息")
+    public R<GetUserByIdVo> getUserById(@RequestParam @NotBlank(message = "用户id不能为空") String id) {
+        return userService.getUserById(id);
     }
 }
 //public R<List<GcmcwcVo>> getAllGcmcwcList(@Valid @RequestBody SlgcwcymaztzqkhzPageListBo bo) {

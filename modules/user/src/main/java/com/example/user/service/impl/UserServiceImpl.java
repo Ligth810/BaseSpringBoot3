@@ -4,23 +4,31 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.crypto.digest.BCrypt;
 import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.common.bloomFilter.BloomFilterUtil;
 import com.example.common.domain.R;
 import com.example.common.enums.MsgEnum;
 import com.example.common.mybatisPlus.page.PageParam;
+import com.example.common.redis.utils.RedisUtils;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.saToken.utils.LoginHelper;
 import com.example.common.utils.BeanCopyUtils;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
+import com.example.user.pojo.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
+import jakarta.annotation.PostConstruct;
 import jakarta.annotation.Resource;
 import org.apache.rocketmq.spring.core.RocketMQTemplate;
 import org.apache.rocketmq.spring.support.RocketMQHeaders;
+import org.redisson.api.RBloomFilter;
+import org.redisson.api.RedissonClient;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Duration;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -35,6 +43,39 @@ public class UserServiceImpl implements UserService {
 
     @Resource
     private RocketMQTemplate rocketMQTemplate;
+
+    @Resource
+    private BloomFilterUtil bloomFilterUtil;
+
+    @Resource
+    private RedissonClient redissonClient;
+
+    @PostConstruct
+    public void init() {
+        // 初始化用户布隆过滤器
+        initUserBloomFilter();
+
+        // 初始化其他布隆过滤器（例如订单布隆过滤器）
+        initOrderBloomFilter();
+    }
+
+    private void initUserBloomFilter() {
+        RBloomFilter<String> bloomFilter = bloomFilterUtil.create("UserBloomFilter", 10000L, 0.01);
+        List<String> userIdList = userMapper.selectUserIdList();
+        userIdList.forEach(bloomFilter::add);
+//        for (String userId : userIdList) {
+//            bloomFilter.add(userId);
+//        }
+    }
+
+    private void initOrderBloomFilter() {
+        RBloomFilter<String> bloomFilter = bloomFilterUtil.initBloomFilter(50000L, 0.01);
+        List<String> userIdList = userMapper.selectUserIdList();
+        userIdList.forEach(bloomFilter::add);
+//        for (String userId : userIdList) {
+//            bloomFilter.add(userId);
+//        }
+    }
 
     @Override
     public R<LoginUserDO> getUserInfo() {
@@ -115,5 +156,28 @@ public class UserServiceImpl implements UserService {
             return page;
         }
         return userMapper.selectUserPageList(pageParam.build(),dto);
+    }
+
+    @Override
+    public R<GetUserByIdVo> getUserById(String id) {
+        RBloomFilter<String> bloomFilter = redissonClient.getBloomFilter("userFilter");
+        // 步骤1：检查布隆过滤器
+        if (!bloomFilter.contains(id)) {
+            return R.fail("用户不存在"); // 直接拦截不存在的数据
+        }
+        // 步骤2：查询缓存
+        GetUserByIdVo user = RedisUtils.getCacheObject("user:" + id);
+        if (user != null) {
+            return R.ok(user);
+        }
+        // 步骤3：查询数据库
+        user = userMapper.selectVoById(id, GetUserByIdVo.class);
+        if (user != null) {
+            RedisUtils.setCacheObject("user:" + id, user, Duration.ofMinutes(30));
+        } else {
+            // 缓存空值，防止重复查询数据库
+            RedisUtils.setCacheObject("user:" + id, null, Duration.ofMinutes(5));
+        }
+        return R.ok(user);
     }
 }

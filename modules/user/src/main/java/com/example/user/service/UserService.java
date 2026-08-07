@@ -6,6 +6,7 @@ import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
+import com.example.user.pojo.vo.user.GetUserByIdVo;
 
 public interface UserService {
 
@@ -51,4 +52,13 @@ public interface UserService {
      * @return
      */
      Page<UserDo> selectUserList(PageParam pageParam, SelectUserListDto dto);
+
+    /**
+     * @description 根据id查询用户信息
+     * @author 黄家力
+     * @date 2026/8/7 22:47
+     * @param id
+     * @return R<GetUserByIdVo>
+     */
+    R<GetUserByIdVo> getUserById(String id);
 }
