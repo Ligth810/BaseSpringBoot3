@@ -9,6 +9,7 @@ import com.example.common.bloomFilter.BloomFilterUtil;
 import com.example.common.domain.R;
 import com.example.common.enums.KeysEnum;
 import com.example.common.enums.MsgEnum;
+import com.example.common.enums.SystemEnums;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.saToken.domain.LoginUserDO;
@@ -107,7 +108,7 @@ public class UserServiceImpl implements UserService {
                 .build();
 
         rocketMQTemplate.syncSend(topic, msg);
-        return R.ok("禁用用户成功");
+        return R.ok(SystemEnums.DISABLE_USER_SUCCESS.getMsg());
     }
 
     @Override
@@ -118,11 +119,11 @@ public class UserServiceImpl implements UserService {
         UserDo admin = userMapper.selectById(AdminId);
         UserDo user = userMapper.selectById(id);
         if(admin.getUserTypeDm()<= user.getUserTypeDm()){
-            return R.fail("您没有权限");
+            return R.fail(SystemEnums.NO_PERMISSION_ERROR.getMsg());
         }
         user.setDisable(0L);
         userMapper.updateById(user);
-        return R.ok("取消禁用用户成功");
+        return R.ok(SystemEnums.ENABLE_USER_SUCCESS.getMsg());
     }
 
     @Override
@@ -133,7 +134,7 @@ public class UserServiceImpl implements UserService {
         }
         // 验证新密码是否一致
         if (!newPassword.equals(confirmPassword)) {
-            return R.fail("两次输入的新密码不一致");
+            return R.fail(SystemEnums.PASSWORD_NOT_SAME_ERROR.getMsg());
         }
         // 从Sa-Token获取登录用户ID
         LoginUserDO loginUser = LoginHelper.getLoginUser();
@@ -141,7 +142,7 @@ public class UserServiceImpl implements UserService {
         BeanCopyUtils.copy(loginUser,user);
         // 验证旧密码
         if (!BCrypt.checkpw(oldPassword, user.getPassword())) {
-            return R.fail("原密码错误");
+            return R.fail(SystemEnums.OLD_PASSWORD_ERROR.getMsg());
         }
         // 更新密码
         user.setPassword(BCrypt.hashpw(newPassword, BCrypt.gensalt()));
@@ -168,7 +169,7 @@ public class UserServiceImpl implements UserService {
         RBloomFilter<String> bloomFilter = redissonClient.getBloomFilter(BloomFilterEnums.USER.getKey());
         // 步骤1：检查布隆过滤器
         if (!bloomFilter.contains(id)) {
-            return R.fail("用户不存在"); // 直接拦截不存在的数据
+            return R.fail(SystemEnums.NOUSER_ERROR.getMsg()); // 直接拦截不存在的数据
         }
         // 步骤2：查询缓存
         GetUserByIdVo user = RedisUtils.getCacheObject(KeysEnum.USER_BLOOM_FILTER.getKey() + id);
