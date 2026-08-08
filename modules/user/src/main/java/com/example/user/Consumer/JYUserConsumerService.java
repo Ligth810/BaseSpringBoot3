@@ -46,19 +46,9 @@ public class JYUserConsumerService implements RocketMQListener<String> {
     }
 
     private void handleDisableUser(Map<String, String> payload){
-        String adminId = payload.get("adminId");
-        String userId = payload.get("userId");
-        System.out.println("管理员: " + adminId + " 正在禁用用户: " + userId);
-        // 验证权限
-        UserDo admin = userMapper.selectById(adminId);
-        UserDo user = userMapper.selectById(userId);
-        if (admin.getUserTypeDm() <= user.getUserTypeDm()) {
-            System.out.println("权限不足，无法禁用用户: " + userId);
-            return;
-        }
+        UserDo user = JSON.parseObject(JSON.toJSONString(payload), UserDo.class);
         // 执行禁用
         user.setDisable(1L);
         userMapper.updateById(user);
-        System.out.println("用户禁用成功: " + userId);
     }
 }

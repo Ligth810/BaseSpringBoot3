@@ -94,13 +94,12 @@ public class UserServiceImpl implements UserService {
         // 在发送消息时获取操作人信息
         LoginUserDO loginUser = LoginHelper.getLoginUser();
         String adminId = loginUser.getId();
-
-        // 构建消息体，包含操作人ID和被操作用户ID
-        Map<String, String> payload = new HashMap<>();
-        payload.put("adminId", adminId);
-        payload.put("userId", id);
-
-        String jsonPayload = JSON.toJSONString(payload);
+        UserDo admin = userMapper.selectById(adminId);
+        UserDo user = userMapper.selectById(id);
+        if (admin.getUserTypeDm() <= user.getUserTypeDm()) {
+            return R.fail("权限不足，无法禁用用户: " + id);
+        }
+        String jsonPayload = JSON.toJSONString(user);
 
         String topic = "jy-topic:jy-tag";
         Message<String> msg = MessageBuilder.withPayload(jsonPayload)
