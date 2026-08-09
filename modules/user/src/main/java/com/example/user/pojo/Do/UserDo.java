@@ -1,5 +1,7 @@
 package com.example.user.pojo.Do;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
@@ -13,6 +15,7 @@ import java.util.Date;
 @AllArgsConstructor
 public class UserDo {
 
+    //    @TableId(value = "id", type = IdType.ASSIGN_ID) -ASSIGN_UUID //mybatis-plus ID自动生成策略
     @Schema(description = "用户id")
     private String id;
     @Schema(description = "用户名")
