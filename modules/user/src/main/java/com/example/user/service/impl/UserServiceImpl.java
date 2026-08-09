@@ -16,7 +16,6 @@ import com.example.common.redis.utils.RedisUtils;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.saToken.utils.LoginHelper;
 import com.example.common.utils.BeanCopyUtils;
-import com.example.common.utils.Snowflake.IdUtils;
 import com.example.user.mapper.UserMapper;
 import com.example.user.mapper.UserTypeMapper;
 import com.example.user.pojo.Do.UserDo;
@@ -36,12 +35,8 @@ import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Duration;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 @Transactional
@@ -211,11 +206,11 @@ public class UserServiceImpl implements UserService {
         user = new UserDo();
         Date now = new Date();
         BeanUtils.copyProperties(dto, user);
-        String uuid = IdUtils.generateIdStr();
+        String uuid = UUID.randomUUID().toString();
         user.setId(uuid);
         user.setUserTypeName(userType.getTypeName());
         user.setUsername(dto.getUsername());
-        user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(dto.getPassword(), org.mindrot.jbcrypt.BCrypt.gensalt()));
+        user.setPassword(BCrypt.hashpw(dto.getPassword(), BCrypt.gensalt()));
         user.setSex(2L);
         user.setCreateTime(now);
         user.setUpdateTime(now);

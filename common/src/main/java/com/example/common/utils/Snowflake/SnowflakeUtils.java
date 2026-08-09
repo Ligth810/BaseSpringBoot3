@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
  * 提供静态方法方便调用
  */
 @Component
-public class IdUtils {
+public class SnowflakeUtils {
 
     @Autowired
     private SnowflakeIdGenerator snowflakeIdGenerator;
