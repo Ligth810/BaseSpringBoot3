@@ -3,6 +3,7 @@ package com.example.user.service.impl;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.crypto.digest.BCrypt;
 import com.alibaba.fastjson.JSON;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.bloomFilter.BloomFilterEnums;
 import com.example.common.bloomFilter.BloomFilterUtil;
@@ -15,9 +16,13 @@ import com.example.common.redis.utils.RedisUtils;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.saToken.utils.LoginHelper;
 import com.example.common.utils.BeanCopyUtils;
+import com.example.common.utils.Snowflake.IdUtils;
 import com.example.user.mapper.UserMapper;
+import com.example.user.mapper.UserTypeMapper;
 import com.example.user.pojo.Do.UserDo;
+import com.example.user.pojo.Do.UserTypeDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
+import com.example.user.pojo.dto.user.UserRegisterDto;
 import com.example.user.pojo.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import jakarta.annotation.PostConstruct;
@@ -26,6 +31,7 @@ import org.apache.rocketmq.spring.core.RocketMQTemplate;
 import org.apache.rocketmq.spring.support.RocketMQHeaders;
 import org.redisson.api.RBloomFilter;
 import org.redisson.api.RedissonClient;
+import org.springframework.beans.BeanUtils;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
@@ -52,6 +58,9 @@ public class UserServiceImpl implements UserService {
 
     @Resource
     private RedissonClient redissonClient;
+
+    @Resource
+    private UserTypeMapper userTypeMapper;
 
     @PostConstruct
     public void init() {
@@ -184,5 +193,34 @@ public class UserServiceImpl implements UserService {
             RedisUtils.setCacheObject(KeysEnum.USER_BLOOM_FILTER.getKey() + id, null, Duration.ofMinutes(5));
         }
         return R.ok(user);
+    }
+
+    @Override
+    public R<String> register(UserRegisterDto dto) {
+        // 验证密码是否一致
+        if (!dto.getPassword().equals(dto.getConfirmPassword())) {
+            return R.fail("两次输入的密码不一致");
+        }
+        // 检查用户名是否已存在
+        UserDo user = userMapper.selectOne(new LambdaQueryWrapper<UserDo>().eq(UserDo::getUsername, dto.getUsername()));
+        if (user != null) {
+            return R.fail("用户名已存在");
+        }
+        Long userTypeDm = 1L;
+        UserTypeDo userType= userTypeMapper.selectById(userTypeDm);
+        user = new UserDo();
+        Date now = new Date();
+        BeanUtils.copyProperties(dto, user);
+        String uuid = IdUtils.generateIdStr();
+        user.setId(uuid);
+        user.setUserTypeName(userType.getTypeName());
+        user.setUsername(dto.getUsername());
+        user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(dto.getPassword(), org.mindrot.jbcrypt.BCrypt.gensalt()));
+        user.setSex(2L);
+        user.setCreateTime(now);
+        user.setUpdateTime(now);
+        user.setUserTypeDm(userTypeDm);
+        userMapper.insert(user);
+        return R.ok("注册成功");
     }
 }

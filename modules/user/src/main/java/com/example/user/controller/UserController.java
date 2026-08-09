@@ -17,6 +17,7 @@ import com.example.common.utils.BeanCopyUtils;
 import com.example.common.utils.ip.AddressUtils;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
+import com.example.user.pojo.dto.user.UserRegisterDto;
 import com.example.user.pojo.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -40,6 +41,12 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
+    @PostMapping("/register")
+    @Operation(summary = "用户注册")
+    public R<String> register(@Valid @RequestBody UserRegisterDto dto) {
+        return userService.register(dto);
+    }
 
     @GetMapping("/test")
     @Operation(summary = "测试")

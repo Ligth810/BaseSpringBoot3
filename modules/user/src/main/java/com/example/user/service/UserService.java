@@ -6,6 +6,7 @@ import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
+import com.example.user.pojo.dto.user.UserRegisterDto;
 import com.example.user.pojo.vo.user.GetUserByIdVo;
 
 public interface UserService {
@@ -61,4 +62,13 @@ public interface UserService {
      * @return R<GetUserByIdVo>
      */
     R<GetUserByIdVo> getUserById(String id);
+
+    /**
+     * @description 注册
+     * @author 黄家力
+     * @date 2025/12/28 下午8:56
+     * @param dto
+     * @return R<String>
+     */
+    R<String> register(UserRegisterDto dto);
 }

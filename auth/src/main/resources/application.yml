@@ -79,7 +79,6 @@ rocketmq:
 
   # ===== 消费者全局配置 =====
   consumer:
-    group: consumer_group # 消费者组名
     message-model: CLUSTERING     # 消费模式：集群/广播
     pull-batch-size: 32           # 单次拉取消息数
 
