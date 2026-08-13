@@ -2,6 +2,7 @@ package com.example.auth.bloomFilter;
 
 import com.example.common.bloomFilter.BloomFilterEnums;
 import com.example.common.bloomFilter.BloomFilterUtil;
+import com.example.user.mapper.UserMapper;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
