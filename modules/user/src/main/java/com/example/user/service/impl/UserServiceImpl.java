@@ -49,43 +49,10 @@ public class UserServiceImpl implements UserService {
     private RocketMQTemplate rocketMQTemplate;
 
     @Resource
-    private BloomFilterUtil bloomFilterUtil;
-
-    @Resource
     private RedissonClient redissonClient;
 
     @Resource
     private UserTypeMapper userTypeMapper;
-
-    @PostConstruct
-    public void init() {
-        RBloomFilter<String> oldUserFilter = redissonClient.getBloomFilter(BloomFilterEnums.USER.getKey());
-        RBloomFilter<String> oldSystemFilter = redissonClient.getBloomFilter(BloomFilterEnums.SYSTEM.getKey());
-        oldUserFilter.delete();
-        oldSystemFilter.delete();
-        // 初始化用户布隆过滤器
-        initUserBloomFilter();
-        // 初始化其他布隆过滤器（例如系统布隆过滤器）
-        initSystemBloomFilter();
-    }
-
-    private void initUserBloomFilter() {
-        RBloomFilter<String> bloomFilter = bloomFilterUtil.create(BloomFilterEnums.USER.getKey(), BloomFilterEnums.USER.getExpectedInsertions(), BloomFilterEnums.USER.getFalseProbability());
-        List<String> userIdList = userMapper.selectUserIdList();
-        userIdList.forEach(bloomFilter::add);
-//        for (String userId : userIdList) {
-//            bloomFilter.add(userId);
-//        }
-    }
-
-    private void initSystemBloomFilter() {
-        RBloomFilter<String> bloomFilter = bloomFilterUtil.initBloomFilter(BloomFilterEnums.SYSTEM.getExpectedInsertions(), BloomFilterEnums.SYSTEM.getFalseProbability());
-        List<String> userIdList = userMapper.selectUserIdList();
-        userIdList.forEach(bloomFilter::add);
-//        for (String userId : userIdList) {
-//            bloomFilter.add(userId);
-//        }
-    }
 
     @Override
     public R<LoginUserDO> getUserInfo() {
