@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.bloomFilter.BloomFilterEnums;
 import com.example.common.domain.R;
+import com.example.common.enums.FormatsType;
 import com.example.common.enums.KeysEnum;
 import com.example.common.enums.MsgEnum;
 import com.example.common.enums.SystemEnums;
@@ -20,6 +21,7 @@ import com.example.user.mapper.UserTypeMapper;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.Do.UserTypeDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
+import com.example.user.pojo.dto.user.UpdateInfoDto;
 import com.example.user.pojo.dto.user.UserRegisterDto;
 import com.example.user.pojo.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
@@ -27,14 +29,18 @@ import jakarta.annotation.Resource;
 import org.apache.rocketmq.spring.core.RocketMQTemplate;
 import org.apache.rocketmq.spring.support.RocketMQHeaders;
 import org.redisson.api.RBloomFilter;
+import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.BeanUtils;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 @Service
 @Transactional
@@ -202,5 +208,36 @@ public class UserServiceImpl implements UserService {
     public R<UserDo> getUserByIdFromRedis(String id) {
         List<UserDo> list = RedisUtils.getCacheList("userList");
         return R.ok(list.stream().filter(user -> user.getId().equals(id)).findFirst().orElse(null));
+    }
+
+    @Override
+    public R<String> updateUserInfo(UpdateInfoDto dto) {
+        RLock lock = redissonClient.getLock("myLock");
+        try {
+            // 尝试加锁，等待最多 10 秒，锁定时间为 30 秒（推荐大家去了解一下源码）
+            if (lock.tryLock(10, 30, TimeUnit.SECONDS)) {
+                try {
+                    // 执行业务逻辑
+                    System.out.println("获取锁成功，执行任务...");
+                    LoginUserDO loginUser = LoginHelper.getLoginUser();
+                    UserDo user = userMapper.selectById(loginUser.getId());
+                    BeanUtils.copyProperties(dto, user);
+                    if (dto.getBirthday() != null) {
+                        SimpleDateFormat sdf = new SimpleDateFormat(FormatsType.YYYY_MM_DD.getTimeFormat());
+                        String birthdayStr = sdf.format(dto.getBirthday());
+                        user.setBirthday(birthdayStr);
+                    }
+                    user.setUpdateTime(new Date());
+                    userMapper.updateById(user);
+                } finally {
+                    lock.unlock();
+                }
+            } else {
+                System.out.println("获取锁失败");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return R.ok(SystemEnums.UPDATE_USERINFO_SUCCESS.getMsg());
     }
 }

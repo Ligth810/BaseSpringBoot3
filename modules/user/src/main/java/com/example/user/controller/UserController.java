@@ -16,6 +16,7 @@ import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.utils.BeanCopyUtils;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
+import com.example.user.pojo.dto.user.UpdateInfoDto;
 import com.example.user.pojo.dto.user.UserRegisterDto;
 import com.example.user.pojo.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
@@ -142,5 +143,11 @@ public class UserController {
     @Operation(summary = "从redis中根据用户id获取用户信息")
     public R<UserDo> getUserByIdFromRedis(@Valid @NotBlank(message = "用户id不能为空") String id) {
         return userService.getUserByIdFromRedis(id);
+    }
+
+    @PostMapping("/updateInfo")
+    @Operation(summary = "更新用户信息")
+    public R<String> updateInfo(@Valid @RequestBody UpdateInfoDto dto) {
+        return userService.updateUserInfo(dto);
     }
 }
