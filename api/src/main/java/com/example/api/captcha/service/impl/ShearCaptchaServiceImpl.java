@@ -1,6 +1,6 @@
 package com.example.api.captcha.service.impl;
 
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.ShearCaptcha;
 import com.example.api.captcha.service.ShearCaptchaService;

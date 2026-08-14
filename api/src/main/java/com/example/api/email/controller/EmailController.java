@@ -5,7 +5,7 @@ import cn.hutool.extra.mail.MailException;
 import com.example.api.email.EmailDto.SendEmailCodeDto;
 import com.example.api.email.service.EmailService;
 import com.example.common.email.utils.MailUtils;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;

@@ -4,7 +4,7 @@ import com.example.api.AIChat.dto.ChatRequest;
 import com.example.api.AIChat.service.AIService;
 import com.example.api.AIChat.vo.ChatResponse;
 import com.example.common.deepseek.DeepSeekProperties;
-import com.example.common.enums.AIChatEnum;
+import com.example.common.core.enums.AIChatEnum;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;

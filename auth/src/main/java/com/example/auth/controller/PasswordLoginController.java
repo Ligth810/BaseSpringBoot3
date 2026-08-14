@@ -3,7 +3,7 @@ package com.example.auth.controller;
 import com.example.api.captcha.service.LineCaptchaService;
 import com.example.auth.dto.PasswordLoginDto;
 import com.example.auth.service.PasswordLoginService;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;

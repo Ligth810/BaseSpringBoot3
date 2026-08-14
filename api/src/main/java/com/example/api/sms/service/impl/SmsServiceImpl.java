@@ -2,8 +2,8 @@ package com.example.api.sms.service.impl;
 
 import cn.hutool.core.util.RandomUtil;
 import com.example.api.sms.service.SmsService;
-import com.example.common.domain.R;
-import com.example.common.enums.KeysEnum;
+import com.example.common.core.domain.R;
+import com.example.common.core.enums.KeysEnum;
 import com.example.common.file.Constants;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.sms.AliyunSmsHelper;

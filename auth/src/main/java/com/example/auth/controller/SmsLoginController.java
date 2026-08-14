@@ -4,7 +4,7 @@ import com.example.api.sms.SmsDto.SendCodeDto;
 import com.example.api.sms.service.SmsService;
 import com.example.auth.dto.PhoneLoginDto;
 import com.example.auth.service.SmsLoginService;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

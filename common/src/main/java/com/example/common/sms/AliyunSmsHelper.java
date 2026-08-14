@@ -1,7 +1,7 @@
 package com.example.common.sms;
 
 import com.aliyun.dypnsapi20170525.models.SendSmsVerifyCodeResponse;
-import com.example.common.utils.JsonUtils;
+import com.example.common.core.utils.JsonUtils;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

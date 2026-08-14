@@ -1,6 +1,6 @@
 package com.example.api.sms.service;
 
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 
 public interface SmsService {
 

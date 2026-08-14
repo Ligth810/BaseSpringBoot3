@@ -4,7 +4,7 @@ import com.example.api.tencentDWF.service.TencentDWFService;
 import com.example.api.tencentDWF.vo.TencentDWFWVo;
 import com.example.api.tencentDWF.vo.TencentDWResponse;
 import com.example.api.tencentDWF.vo.TencentDWVo;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import com.example.common.tencentDW.TencentDWEnum;
 import com.example.common.tencentDW.TencentDWProperties;
 import com.fasterxml.jackson.databind.JsonNode;

@@ -4,7 +4,7 @@ import com.example.api.tencentDWF.service.TencentDWFService;
 import com.example.api.tencentDWF.vo.TencentDWFWVo;
 import com.example.api.tencentDWF.vo.TencentDWResponse;
 import com.example.api.tencentDWF.vo.TencentDWVo;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;

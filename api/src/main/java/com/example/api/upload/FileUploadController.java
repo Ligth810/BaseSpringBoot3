@@ -1,6 +1,6 @@
 package com.example.api.upload;
 
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import com.example.common.upload.AliOssUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

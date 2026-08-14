@@ -1,6 +1,6 @@
 package com.example.common.saToken.domain;
 
-import com.example.common.enums.DeviceType;
+import com.example.common.core.enums.DeviceType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import java.util.Date;

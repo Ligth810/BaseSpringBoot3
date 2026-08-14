@@ -1,8 +1,8 @@
 package com.example.system.exception;
 
 import cn.dev33.satoken.exception.*;
-import com.example.common.domain.R;
-import com.example.common.enums.CodeEnum;
+import com.example.common.core.domain.R;
+import com.example.common.core.enums.CodeEnum;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.Ordered;

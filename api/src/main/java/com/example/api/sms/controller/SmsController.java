@@ -1,6 +1,6 @@
 package com.example.api.sms.controller;
 
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestBody;
 import com.example.api.sms.SmsDto.SendCodeDto;

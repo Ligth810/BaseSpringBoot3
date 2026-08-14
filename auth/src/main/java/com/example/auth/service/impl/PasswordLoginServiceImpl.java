@@ -2,12 +2,12 @@ package com.example.auth.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
 import com.example.auth.dto.PasswordLoginDto;
-import com.example.common.domain.R;
-import com.example.common.enums.*;
+import com.example.common.core.domain.R;
+import com.example.common.core.enums.*;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.saToken.utils.LoginHelper;
-import com.example.common.utils.BeanCopyUtils;
+import com.example.common.core.utils.BeanCopyUtils;
 import com.example.auth.service.PasswordLoginService;
 import com.example.auth.utils.PasswordLoginUtil;
 import com.example.user.mapper.UserMapper;

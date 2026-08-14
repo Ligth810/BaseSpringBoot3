@@ -2,7 +2,7 @@ package com.example.api.captcha.controller;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import com.example.api.captcha.service.CaptchaService;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;

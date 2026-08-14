@@ -3,7 +3,7 @@ package com.example.api.tencentDWF.service;
 import com.example.api.tencentDWF.vo.TencentDWFWVo;
 import com.example.api.tencentDWF.vo.TencentDWResponse;
 import com.example.api.tencentDWF.vo.TencentDWVo;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 
 public interface TencentDWFService {
 

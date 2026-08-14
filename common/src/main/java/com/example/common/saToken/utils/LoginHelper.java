@@ -2,7 +2,7 @@ package com.example.common.saToken.utils;
 
 import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.stp.StpUtil;
-import com.example.common.enums.DeviceType;
+import com.example.common.core.enums.DeviceType;
 import com.example.common.saToken.domain.LoginUserDO;
 
 

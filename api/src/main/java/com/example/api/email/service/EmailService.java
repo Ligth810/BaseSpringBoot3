@@ -1,7 +1,7 @@
 package com.example.api.email.service;
 
 import com.example.api.email.EmailDto.SendEmailCodeDto;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 
 /**
  * 邮件验证码服务接口

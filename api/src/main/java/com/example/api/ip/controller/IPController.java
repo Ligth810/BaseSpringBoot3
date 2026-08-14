@@ -1,6 +1,7 @@
 package com.example.api.ip.controller;
 
-import com.example.common.utils.ip.AddressUtils;
+import com.example.common.core.utils.ServletUtils;
+import com.example.common.core.utils.ip.AddressUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +16,7 @@ public class IPController {
     @GetMapping("/getIP")
     @Operation(summary = "获取当前IP")
     public String getIP() {
-        String ip = com.example.common.utils.ServletUtils.getClientIP();
+        String ip = ServletUtils.getClientIP();
         String address = AddressUtils.getRealAddressByIP(ip);
         return "当前IP：" + ip + "，当前地址：" + address;
     }

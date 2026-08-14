@@ -1,6 +1,6 @@
 package com.example.common.thread;
 
-import com.example.common.utils.SpringUtils;
+import com.example.common.core.utils.SpringUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.web.embedded.tomcat.TomcatProtocolHandlerCustomizer;
 import org.springframework.context.annotation.Bean;
