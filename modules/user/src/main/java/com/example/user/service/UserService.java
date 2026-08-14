@@ -13,6 +13,15 @@ import java.util.List;
 public interface UserService {
 
     /**
+     * @description 注册
+     * @author 黄家力
+     * @date 2025/12/28 下午8:56
+     * @param dto
+     * @return R<String>
+     */
+    R<String> register(UserRegisterDto dto);
+
+    /**
      * @description 获取用户信息
      * @author 黄家力
      * @date 2025/12/29 下午9:18
@@ -63,15 +72,6 @@ public interface UserService {
      * @return R<GetUserByIdVo>
      */
     R<GetUserByIdVo> getUserById(String id);
-
-    /**
-     * @description 注册
-     * @author 黄家力
-     * @date 2025/12/28 下午8:56
-     * @param dto
-     * @return R<String>
-     */
-    R<String> register(UserRegisterDto dto);
 
     /**
      * @description 添加用户到redis

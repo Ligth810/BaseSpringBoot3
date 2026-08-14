@@ -14,7 +14,6 @@ import com.example.common.idempotent.annotation.RepeatSubmit;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.utils.BeanCopyUtils;
-import com.example.common.utils.ip.AddressUtils;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
 import com.example.user.pojo.dto.user.UserRegisterDto;
@@ -46,14 +45,6 @@ public class UserController {
     @Operation(summary = "用户注册")
     public R<String> register(@Valid @RequestBody UserRegisterDto dto) {
         return userService.register(dto);
-    }
-
-    @GetMapping("/test")
-    @Operation(summary = "测试")
-    public String test() {
-        String ip = com.example.common.utils.ServletUtils.getClientIP();
-        String address = AddressUtils.getRealAddressByIP(ip);
-        return "当前IP：" + ip + "，当前地址：" + address;
     }
 
     @PostMapping("/logout")
@@ -153,26 +144,3 @@ public class UserController {
         return userService.getUserByIdFromRedis(id);
     }
 }
-//public R<List<GcmcwcVo>> getAllGcmcwcList(@Valid @RequestBody SlgcwcymaztzqkhzPageListBo bo) {
-//    PageParam pageParam = BeanCopyUtils.copy(bo,new PageParam());
-//    Page<GcmcwcVo> page = ymazwctzService.getAllGcmcwcList(pageParam,bo);
-//    return R.ok(page);
-//}
-
-//public void exportAllGcmcwcData(@Valid @RequestBody SlgcwcymaztzqkhzPageListBo bo) {
-//    Page<GcmcwcVo> page = ymazwctzService.getAllGcmcwcList(null,bo);
-//    List<GcmcwcVo> data = page.getRecords();
-//    try {
-//        final javax.servlet.http.HttpServletResponse response = ServletUtils.getResponse();
-//        FileUtils.setAttachmentResponseHeader(response, "水利工程完成移民安置投资情况汇总台账"+ DateUtil.format(new Date(), DatePattern.PURE_DATETIME_PATTERN)+".xls");
-//        EasyExcel.write(response.getOutputStream(),GcmcwcVo.class)
-//                .excelType(ExcelTypeEnum.XLS)
-//                //一定要设置true，否则写入结束时不会自动关闭文件流
-//                .autoCloseStream(true)
-//                .sheet("Sheet1")
-//                .doWrite(data);
-//    }catch (Exception e){
-//        e.printStackTrace();
-//        R.serviceException("导出移民安置完成投资情况汇总失败",e.getMessage());
-//    }
-//}
