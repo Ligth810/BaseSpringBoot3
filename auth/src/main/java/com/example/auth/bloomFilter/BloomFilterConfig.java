@@ -21,7 +21,7 @@ public class BloomFilterConfig {
     private UserMapper userMapper;
 
     /**
-     * 不初始化所有布隆过滤器
+     * 初始化所有布隆过滤器
      */
     @PostConstruct
     public void init() {

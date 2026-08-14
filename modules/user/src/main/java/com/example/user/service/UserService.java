@@ -8,6 +8,7 @@ import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.dto.user.SelectUserListDto;
 import com.example.user.pojo.dto.user.UserRegisterDto;
 import com.example.user.pojo.vo.user.GetUserByIdVo;
+import java.util.List;
 
 public interface UserService {
 
@@ -71,4 +72,29 @@ public interface UserService {
      * @return R<String>
      */
     R<String> register(UserRegisterDto dto);
+
+    /**
+     * @description 添加用户到redis
+     * @author 黄家力
+     * @date 2025/12/28 下午8:56
+     * @return R<String>
+     */
+    R<String> addUserToRedis();
+
+    /**
+     * @description 从redis获取用户列表
+     * @author 黄家力
+     * @date 2025/12/28 下午8:56
+     * @return R<List<UserDo>>
+     */
+    R<List<UserDo>> getUserListFromRedis();
+
+    /**
+     * @description 根据id获取用户信息
+     * @author 黄家力
+     * @date 2025/12/28 下午8:56
+     * @param id
+     * @return R<UserDo>
+     */
+    R<UserDo> getUserByIdFromRedis(String id);
 }

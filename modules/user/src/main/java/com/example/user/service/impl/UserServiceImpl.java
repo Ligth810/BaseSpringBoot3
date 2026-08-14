@@ -6,7 +6,6 @@ import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.bloomFilter.BloomFilterEnums;
-import com.example.common.bloomFilter.BloomFilterUtil;
 import com.example.common.domain.R;
 import com.example.common.enums.KeysEnum;
 import com.example.common.enums.MsgEnum;
@@ -184,5 +183,24 @@ public class UserServiceImpl implements UserService {
         user.setUserTypeDm(userTypeDm);
         userMapper.insert(user);
         return R.ok("注册成功");
+    }
+
+    @Override
+    public R<String> addUserToRedis() {
+        List<UserDo> list = userMapper.selectList();
+        RedisUtils.setCacheList("userList",list);
+        return R.ok("添加成功");
+    }
+
+    @Override
+    public R<List<UserDo>> getUserListFromRedis() {
+        List<UserDo> list = RedisUtils.getCacheList("userList");
+        return R.ok(list);
+    }
+
+    @Override
+    public R<UserDo> getUserByIdFromRedis(String id) {
+        List<UserDo> list = RedisUtils.getCacheList("userList");
+        return R.ok(list.stream().filter(user -> user.getId().equals(id)).findFirst().orElse(null));
     }
 }

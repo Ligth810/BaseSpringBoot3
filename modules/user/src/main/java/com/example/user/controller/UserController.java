@@ -134,6 +134,24 @@ public class UserController {
     public R<GetUserByIdVo> getUserById(@RequestParam @NotBlank(message = "用户id不能为空") String id) {
         return userService.getUserById(id);
     }
+
+    @PostMapping("/addUserToRedis")
+    @Operation(summary = "添加用户到redis")
+    public R<String> addUserToRedis() {
+        return userService.addUserToRedis();
+    }
+
+    @PostMapping("/getUserListFromRedis")
+    @Operation(summary = "从redis中获取用户列表")
+    public R<List<UserDo>> getUserListFromRedis() {
+        return userService.getUserListFromRedis();
+    }
+
+    @PostMapping("/getUserByIdFromRedis")
+    @Operation(summary = "从redis中根据用户id获取用户信息")
+    public R<UserDo> getUserByIdFromRedis(@Valid @NotBlank(message = "用户id不能为空") String id) {
+        return userService.getUserByIdFromRedis(id);
+    }
 }
 //public R<List<GcmcwcVo>> getAllGcmcwcList(@Valid @RequestBody SlgcwcymaztzqkhzPageListBo bo) {
 //    PageParam pageParam = BeanCopyUtils.copy(bo,new PageParam());
