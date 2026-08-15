@@ -229,11 +229,12 @@ public class UserServiceImpl implements UserService {
                     }
                     user.setUpdateTime(new Date());
                     userMapper.updateById(user);
+                    RedisUtils.deleteObject(KeysEnum.USER_BLOOM_FILTER.getKey() + loginUser.getId());
                 } finally {
                     lock.unlock();
                 }
-            } else {
-                System.out.println("获取锁失败");
+            }else {
+                return R.fail(SystemEnums.GET_LOCK_FAIL.getMsg());
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
