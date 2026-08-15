@@ -1,4 +1,4 @@
-package com.example.common.upload;
+package com.example.common.core.utils.oss;
 
 import com.aliyun.oss.*;
 import com.aliyun.oss.common.comm.SignVersion;
