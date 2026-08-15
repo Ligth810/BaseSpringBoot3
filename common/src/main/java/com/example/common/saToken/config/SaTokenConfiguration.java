@@ -4,6 +4,7 @@ import cn.dev33.satoken.dao.SaTokenDao;
 import cn.dev33.satoken.dao.SaTokenDaoForRedisson;
 import cn.dev33.satoken.jwt.StpLogicJwtForSimple;
 import cn.dev33.satoken.stp.StpLogic;
+import com.example.common.saToken.core.dao.PlusSaTokenDao;
 import org.redisson.api.RedissonClient;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
@@ -25,5 +26,11 @@ public class SaTokenConfiguration {
     @Bean
     public SaTokenDao getSaTokenDaoForRedisson(RedissonClient redissonClient) {
         return new SaTokenDaoForRedisson(redissonClient);
+    }
+
+    //自定义dao层存储
+    @Bean
+    public SaTokenDao saTokenDao() {
+        return new PlusSaTokenDao();
     }
 }
