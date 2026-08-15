@@ -1,5 +1,6 @@
 package com.example.system.config;
 
+import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.filter.SaServletFilter;
 import cn.dev33.satoken.router.SaRouter;
 import cn.dev33.satoken.stp.StpUtil;
@@ -43,7 +44,17 @@ public class SaTokenConfig implements WebMvcConfigurer {
                 })
                 .setError(e -> {
                     String msg = "尚未登录或登录信息已经过期，无法访问系统资源";
+                    // 设置响应头
+                    SaHolder.getResponse().setHeader("Content-Type", "application/json;charset=UTF-8");
                     return SaResult.error(msg).setCode(CodeEnum.authentication.getCode());
                 });
+//                .setError(e -> {
+//                    //由于过滤器中抛出的异常不进入全局异常处理，所以你必须提供[异常处理函数]来处理[认证函数]里抛出的异常。
+//                    String msg = "尚未登录或登录信息已经过期，无法访问系统资源";
+//                    // 设置响应头
+//                    SaHolder.getResponse().setHeader("Content-Type", "application/json;charset=UTF-8");
+//                    // 使用封装的 JSON 工具类转换数据格式,e.getMessage()
+//                    return JsonUtils.toJsonString(SaResult.error(msg).setCode(CodeEnum.authentication.getCode()));
+//                });
     }
 }
