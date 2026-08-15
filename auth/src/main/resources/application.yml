@@ -111,12 +111,25 @@ sa-token:
   is-concurrent: true
   # 在多人登录同一账号时，是否共用一个 token （为 true 时所有登录共用一个 token, 为 false 时每次登录新建一个 token）
   is-share: false
+  # 同一账号最大登录数量，-1代表不限 （只有在 isConcurrent=true, isShare=false 时此配置项才有意义）
+  max-login-count: 100
+  # 在每次创建 token 时的最高循环次数，用于保证 token 唯一性（-1=不循环尝试，直接使用）
+  max-try-times: 100
+  # 是否尝试从请求体里读取 token
+  is-read-body: true
+  # 是否尝试从header里读取token
+  is-read-header: true
+  # 登录后是否将 Token 写入响应头
+  is-write-header: true
+  # token前缀
+  # token-prefix: "Bearer"
   # token 风格（默认可取值：uuid、simple-uuid、random-32、random-64、random-128、tik）
   token-style: uuid
   # 是否输出操作日志
   is-log: true
+  # 是否在启动时打印Sa-Token字符画
+  is-print: true
   jwt-secret-key: jZK1dtli8qcsp52zgp+UcylEDtjWSw2C2IzYq+h0A8qVn5hi2TQux0W3L4yzb/fAfFB28tGO+fq+L9zWVbw7pw==
-  jwt-secret-key-enabled: true
 
 # security配置
 security:

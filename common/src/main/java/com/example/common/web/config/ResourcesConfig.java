@@ -4,8 +4,8 @@ import cn.hutool.core.date.DateUtil;
 import com.example.common.core.utils.StringUtils;
 import com.example.common.web.handler.GlobalExceptionHandler;
 import com.example.common.web.interceptor.PlusWebInvokeTimeInterceptor;
-import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.format.FormatterRegistry;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -18,7 +18,7 @@ import java.util.Date;
 /**
  * 通用配置
  */
-@AutoConfiguration
+@Configuration
 public class ResourcesConfig implements WebMvcConfigurer {
 
     @Override

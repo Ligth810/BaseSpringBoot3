@@ -4,16 +4,16 @@ import com.example.common.web.config.properties.XssProperties;
 import com.example.common.web.filter.RepeatableFilter;
 import com.example.common.web.filter.XssFilter;
 import jakarta.servlet.DispatcherType;
-import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 /**
  * Filter配置
  */
-@AutoConfiguration
+@Configuration
 @EnableConfigurationProperties(XssProperties.class)
 public class FilterConfig {
 
