@@ -1,1 +1,2 @@
 com.example.common.sms.config.SmsAutoConfiguration
+com.example.common.knife4j.config.SpringDocConfig
