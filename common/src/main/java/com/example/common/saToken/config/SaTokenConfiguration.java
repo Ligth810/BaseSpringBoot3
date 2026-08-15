@@ -22,12 +22,6 @@ public class SaTokenConfiguration {
         return new StpLogicJwtForSimple();
     }
 
-    // Sa-Token 整合 redisson
-    @Bean
-    public SaTokenDao getSaTokenDaoForRedisson(RedissonClient redissonClient) {
-        return new SaTokenDaoForRedisson(redissonClient);
-    }
-
     //自定义dao层存储
     @Bean
     public SaTokenDao saTokenDao() {
