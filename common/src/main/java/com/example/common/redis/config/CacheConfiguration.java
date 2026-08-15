@@ -3,17 +3,16 @@ package com.example.common.redis.config;
 import com.example.common.redis.manager.PlusSpringCacheManager;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
-import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
-
+import org.springframework.context.annotation.Configuration;
 import java.util.concurrent.TimeUnit;
 
 /**
  * 缓存配置
  */
-@AutoConfiguration
+@Configuration
 @EnableCaching
 public class CacheConfiguration {
 

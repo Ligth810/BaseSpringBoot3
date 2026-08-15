@@ -19,7 +19,6 @@ import com.example.common.saToken.domain.LoginUserDO;
 public class LoginHelper {
 
     public static final String LOGIN_USER_KEY = "loginUser";
-    public static final String CLIENT_KEY = "clientid";
 
     public LoginHelper(){}
 
