@@ -56,4 +56,18 @@ public interface RegexConstants extends RegexPool {
      */
     String STATUS = "^[01]$";
 
+    /**
+     * 手机号
+     */
+    String PHONE = "^1[3-9]\\d{9}$";
+
+    /**
+     * 手机验证码
+     */
+    String PHONE_CODE = "^[0-9]{6}$";
+
+    /**
+     * 用户名：包含字母、数字或特殊字符，长度为6-10个字符
+     */
+    String USERNAME = "^[A-Za-z0-9!@#$%^&*()_+\\-=\\[\\]{};:'\",.<>?/]{6,10}$";
 }
