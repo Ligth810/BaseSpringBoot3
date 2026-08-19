@@ -17,7 +17,7 @@ public class UserRegisterDto implements Serializable {
 
     @Schema(description = "用户名")
     @NotBlank(message = "用户名不能为空")
-    @Pattern(regexp = RegexConstants.USERNAME, message = "用户名只能包含字母、数字或特殊字符，长度为1-10个字符")
+    @Pattern(regexp = RegexConstants.USERNAME, message = "用户名只能包含字母、数字或特殊字符，长度为6-10个字符")
     private String username;
 
     @Schema(description = "密码")
