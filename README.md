@@ -1,25 +1,71 @@
-# SaTokenModules 项目脚手架介绍
+<div align="center">
 
-## 📖 项目概述
+# SaTokenModules
 
-**SaTokenModules** 是一个基于 **Spring Boot 3.5.7 + JDK 21** 的多模块企业级后端脚手架，采用前后端分离架构，集成了 Sa-Token 权限认证、MyBatis-Plus ORM、DeepSeek AI 大模型、Redisson 分布式锁、接口限流、幂等性防重、阿里云短信/OSS、邮箱服务、多种加解密工具、IP 地理定位等常用开发组件，开箱即用，适合快速搭建企业级后端服务或作为毕业设计基础框架。
+**基于 Spring Boot 3 + JDK 21 的多模块企业级后端脚手架**
 
-## 🏗️ 技术栈
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.7-brightgreen)](https://spring.io/projects/spring-boot)
+[![JDK](https://img.shields.io/badge/JDK-21-blue)](https://www.oracle.com/java/technologies/downloads/)
+[![Sa-Token](https://img.shields.io/badge/Sa--Token-1.44.0-orange)](https://sa-token.cc)
+[![MyBatis-Plus](https://img.shields.io/badge/MyBatis--Plus-3.5.5-cyan)](https://baomidou.com)
+[![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
+
+开箱即用 · 模块化设计 · 高性能 · 分布式就绪
+
+</div>
+
+---
+
+## 目录
+
+- [项目简介](#项目简介)
+- [技术栈](#技术栈)
+- [模块结构](#模块结构)
+  - [模块概览](#模块概览)
+  - [依赖关系](#依赖关系)
+  - [模块详解](#模块详解)
+- [核心特性](#核心特性)
+  - [权限认证 Sa-Token](#权限认证-sa-token)
+  - [分布式锁](#分布式锁)
+  - [接口限流](#接口限流)
+  - [幂等性防重](#幂等性防重)
+  - [加密算法](#加密算法)
+  - [AI 大模型集成](#ai-大模型集成)
+  - [消息服务](#消息服务)
+  - [对象存储](#对象存储)
+  - [消息队列 RocketMQ](#消息队列-rocketmq)
+- [配置说明](#配置说明)
+- [快速开始](#快速开始)
+  - [环境要求](#环境要求)
+  - [启动步骤](#启动步骤)
+- [接口文档](#接口文档)
+- [目录导航](#目录导航)
+- [许可证](#许可证)
+
+---
+
+## 项目简介
+
+**SaTokenModules** 是一个基于 Spring Boot 3.5.7 + JDK 21 的多模块企业级后端脚手架，采用前后端分离架构。项目集成了 Sa-Token 权限认证、MyBatis-Plus ORM、DeepSeek AI 大模型、RocketMQ 消息队列、Redisson 分布式锁、接口限流、幂等性防重、布隆过滤器、阿里云短信/OSS、邮箱服务、多种加解密工具（国密 SM2/SM3/SM4）、IP 地理定位等常用开发组件，所有能力开箱即用，适合作为毕业设计项目或中小型企业级后端服务的基础框架。
+
+---
+
+## 技术栈
 
 | 分类 | 技术 | 版本 |
-|------|------|------|
+|:---:|:---:|:---:|
 | 基础框架 | Spring Boot | 3.5.7 |
-| JDK | Java | 21（编译目标 22） |
+| JDK | Java | 21 |
 | 权限认证 | Sa-Token + JWT | 1.44.0 |
 | ORM | MyBatis-Plus | 3.5.5 |
+| 数据库 | MySQL 8.x | — |
 | 分布式缓存 | Redis + Redisson | 3.50.0 |
 | 本地缓存 | Caffeine | — |
 | 分布式锁 | lock4j + Redisson | 2.2.7 |
-| JWT | java-jwt | 4.4.0 |
-| 数据库 | MySQL 8.x | — |
+| 消息队列 | RocketMQ | 2.3.6 |
+| AI 模型 | DeepSeek Spring Boot Starter | 1.4.3 |
 | 接口文档 | Knife4j + SpringDoc | 4.4.0 / 2.8.13 |
 | 工具类 | Hutool | 5.8.38 |
-| AI 模型 | DeepSeek Spring Boot Starter | 1.4.3 |
 | 云服务 | 阿里云 OSS / 短信 | 3.17.4 / 2.0.0 |
 | 邮件 | Jakarta Mail (Angus) | — |
 | 加密 | BCrypt / AES / RSA / MD5 / SM2 / SM3 / SM4 | — |
@@ -29,172 +75,175 @@
 | 服务器容器 | Undertow | — |
 | IP 定位 | ip2region | 2.7.0 |
 
-## 📁 模块结构
+---
+
+## 模块结构
+
+### 模块概览
 
 ```
-SaTokenModules/                         # 父工程（聚合 POM）
-├── common/                             # 公共工具模块（核心工具类/配置）
-├── system/                             # 系统配置模块（全局异常/权限路由）
-├── api/                                # 基础 API 模块（验证码/短信/邮件/AI/定位等通用接口）
-├── modules/                            # 业务模块聚合
-│   └── user/                           # 用户业务模块
-├── auth/                               # 启动模块（认证登录 + 主启动类）
-└── pom.xml                             # 父 POM（统一依赖管理）
+SaTokenModules/                      # 父工程（聚合 POM）
+├── common/                          # 公共工具模块 — 核心工具类、配置、加密、缓存等
+├── system/                          # 系统配置模块 — 全局异常处理、Sa-Token 路由配置
+├── api/                             # 基础 API 模块 — 验证码/短信/邮件/AI/定位/上传/MQ 等通用接口
+├── modules/                         # 业务模块聚合
+│   └── user/                        # 用户业务模块 — 用户 CRUD、跨语言调用示例、MQ 消费者
+├── auth/                            # 启动模块 — 认证登录 + 主启动类 + 全局配置
+├── pom.xml                          # 父 POM（统一依赖版本管理）
+└── README.md                        # 项目说明文档
 ```
 
-### 模块依赖关系
+### 依赖关系
 
 ```
 auth (启动模块) ──┬─> api ──> common
                   ├─> user ─┬─> common
-                  │         └─> system
+                  │         ├─> system
+                  │         └─> api
                   └─> system ──> common
 ```
 
-- **auth** 模块作为主启动类所在模块，集成所有子模块
-- 所有业务模块统一依赖 **common** 获取公共工具能力
+- **auth** 模块作为主启动类所在模块，聚合集成所有子模块
+- **所有业务模块** 统一依赖 **common** 模块获取公共工具能力
+- **user** 模块作为业务示例，演示了如何依赖 system、api 模块
 
-## 📦 模块详解
+### 模块详解
 
-### 1. common — 公共工具模块
+#### common — 公共工具模块
 
-**位置**: `common/src/main/java/com/example/common/`
+> 位置：`common/src/main/java/com/example/common/`
 
 | 子包 | 说明 |
 |------|------|
-| `captcha/` | Kaptcha 验证码配置（支持数学计算/多种干扰类型） |
-| `constant/` | 全局常量定义 `GlobalConstants` |
+| `bloomFilter/` | 布隆过滤器工具（枚举 + 工具类） |
+| `captcha/` | Kaptcha 验证码配置（数学/字符/多种干扰类型） |
+| `core/constant/` | 全局常量（`GlobalConstants`、`RegexConstants`） |
+| `core/domain/` | 统一响应体 `R<T>` |
+| `core/enums/` | 通用枚举（状态码、消息、验证码类型、设备类型等） |
+| `core/exception/` | 异常体系（业务异常、文件异常、用户异常、SSE 异常等） |
+| `core/factory/` | YAML 属性源工厂 |
+| `core/utils/` | 通用工具集合 → 加密工具、IP 定位、JWT、OSS、雪花 ID、反射、正则、日期、JSON、Bean 拷贝、树形构建、字符串、线程本地等 |
 | `deepseek/` | DeepSeek AI 配置 + WebClient 响应式配置 |
-| `domain/` | 统一响应体 `R`、业务异常 `ServiceException` |
-| `email/` | 邮件配置、属性类、邮件发送工具、业务类型枚举 |
-| `encrypt/` | 加解密工具：AES / MD5 / RSA / SM2 / SM3 / SM4 / BCrypt |
-| `enums/` | 通用枚举：状态码、消息、验证码类型、设备类型等 |
+| `email/` | 邮件配置、属性、发送工具、业务类型枚举 |
 | `file/` | 文件工具、MIME 类型、Servlet 工具 |
 | `idempotent/` | 接口幂等性防重复提交（注解 + AOP） |
-| `jwt/` | JWT 工具类（与 Sa-Token 配合使用） |
-| `knife4j/` | Knife4j 接口文档分组配置 |
-| `mybatisPlus/` | MP 配置、增强 `BaseMapperPlus`、分页参数 `PageParam` |
-| `ratelimiter/` | 接口限流（注解 + AOP，支持按用户/IP限流） |
+| `knife4j/` | Knife4j 接口文档分组配置、OpenApi 处理器 |
+| `mybatisPlus/` | MP 配置、增强 `BaseMapperPlus`、分页参数 `PageParam`、异常处理 |
+| `ratelimiter/` | 接口限流（注解 + AOP，支持按用户/IP/默认限流） |
 | `redis/` | Redis/Redisson 配置、缓存管理器、工具类 `RedisUtils`/`CacheUtils` |
-| `saToken/` | Sa-Token 配置、登录用户 `LoginUserDO`、登录助手 `LoginHelper` |
-| `sms/` | 阿里云短信配置、AccessKey 属性、短信发送助手 |
+| `saToken/` | Sa-Token 配置、登录用户 `LoginUserDO`、登录助手 `LoginHelper`、自定义 DAO |
+| `security/` | 安全属性配置 |
+| `sms/` | 阿里云短信配置、AccessKey 属性、短信发送助手、异常处理 |
+| `ssl/` | HTTPS 配置（证书属性、自动配置） |
 | `tencentDW/` | 腾讯地图 WebService 配置与枚举 |
-| `thread/` | 异步线程池、Undertow 高性能服务器配置 |
-| `upload/` | 阿里云 OSS 文件上传工具 |
-| `utils/` | 通用工具：Bean 拷贝、JSON、Spring 上下文、SQL、字符串、线程本地、UUID、反射、正则、日期、IP 定位、树形构建等 |
+| `thread/` | 异步线程池、Undertow 高性能服务器、虚拟线程配置 |
+| `web/` | XSS 过滤、重复请求包装、全局异常处理、Web 拦截器 |
 
-### 2. system — 系统配置模块
+#### system — 系统配置模块
 
-**位置**: `system/src/main/java/com/example/system/`
+> 位置：`system/src/main/java/com/example/system/`
 
 | 子包 | 说明 |
 |------|------|
 | `config/SaTokenConfig.java` | Sa-Token 路由拦截白名单配置 |
 | `exception/SaTokenExceptionHandler.java` | Sa-Token 认证异常统一处理 |
-| `exception/ServiceExceptionHandler.java` | 业务异常/参数校验异常全局处理 |
 
-### 3. api — 基础接口模块
+#### api — 基础 API 模块
 
-**位置**: `api/src/main/java/com/example/api/`
+> 位置：`api/src/main/java/com/example/api/`
 
 | 子包 | Controller | 功能 |
 |------|-----------|------|
-| `AIChat/` | `ChatController` | DeepSeek AI 对话接口（含流式支持） |
-| `captcha/` | `CaptchaController` | 基础验证码生成 |
+| `AIChat/` | `AIController` | DeepSeek AI 对话接口 |
+| `captcha/` | `CaptchaController` | 基础字符验证码 |
 | | `MathCaptchaController` | 数学计算验证码 |
 | | `LineCaptchaController` | 线段干扰验证码 |
 | | `CircleCaptchaController` | 圆圈干扰验证码 |
 | | `ShearCaptchaController` | 扭曲干扰验证码 |
 | `sms/` | `SmsController` | 阿里云短信验证码发送 |
 | `email/` | `EmailController` | 邮箱验证码发送（支持 HTML 模板） |
+| `ip/` | `IPController` | IP 地理定位查询 |
 | `tencentDWF/` | `TencentDWFController` | 腾讯地图 IP 地理定位 |
 | `upload/` | `FileUploadController` | 文件上传（阿里云 OSS） |
+| `rocketmq/` | `MessageSendController` | RocketMQ 消息发送 |
+| | `ConsumerService` | RocketMQ 消息消费示例 |
 
-### 4. auth — 认证启动模块
+#### auth — 认证启动模块
 
-**位置**: `auth/src/main/java/com/example/auth/`
+> 位置：`auth/src/main/java/com/example/auth/`
 
-- **启动类**: `SaTokenApplication.java`（根包 `com.example`）
-- **配置文件**: `application.yml`（所有模块共享配置）
-- **Controller**:
-    - `PasswordLoginController` — 账号密码登录/登出
-    - `SmsLoginController` — 短信验证码登录
-- **Dto**: `PasswordLoginDto`, `PhoneLoginDto`
-- **Service**: 密码登录服务、短信登录服务
-- **Utils**: `PasswordLoginUtil`, `PhoneLoginUtil` 登录业务工具
-- **静态资源**: `ip2region.xdb` IP 定位离线数据库
+- **启动类**：`SaTokenApplication.java`（根包 `com.example`）
+- **配置文件**：`application.yml`（主配置）、`application-dev.yml`（开发环境）、`application-prod.yml`（生产环境）
+- **Controller**：
+  - `PasswordLoginController` — 账号密码登录/登出
+  - `SmsLoginController` — 短信验证码登录
+- **DTO**：`PasswordLoginDto`、`PhoneLoginDto`
+- **Service**：密码登录服务、短信登录服务
+- **Utils**：`PasswordLoginUtil`、`PhoneLoginUtil` 登录业务工具
+- **静态资源**：`ip2region.xdb`（IP 定位离线库）、`springboothttps.p12`（HTTPS 证书）
 
-### 5. modules/user — 用户业务模块
+#### modules/user — 用户业务模块
 
-**位置**: `modules/user/src/main/java/com/example/user/`
+> 位置：`modules/user/src/main/java/com/example/user/`
 
 | 组件 | 说明 |
 |------|------|
-| `UserController` | 用户 CRUD 接口（分页查询/新增/修改/删除） |
+| `UserController` | 用户 CRUD 接口（分页查询/新增/修改/删除/注册） |
 | `CalculateController` | 调用 Python FastAPI 服务示例（跨语言调用） |
+| `JYUserConsumerService` | RocketMQ 消息消费者示例 |
 | `UserMapper` + `UserMapper.xml` | 用户数据访问层 |
-| `pojo/Do/UserDo` | 用户领域对象（实体） |
-| `pojo/dto/` | 数据传输对象（用户查询参数、FastAPI 参数） |
-| `pojo/vo/` | 视图对象（FastAPI 响应） |
+| `UserTypeMapper` | 用户类型数据访问层 |
+| `pojo/Do/` | 领域对象（`UserDo`、`UserTypeDo`） |
+| `pojo/dto/` | 数据传输对象（用户查询、注册、更新、FastAPI 参数） |
+| `pojo/vo/` | 视图对象（用户详情、FastAPI 响应） |
 | `UserService` + `UserServiceImpl` | 用户业务逻辑 |
 | `PythonService` + `PythonServiceImpl` | Python FastAPI 调用服务 |
 
-## 🔐 权限认证（Sa-Token）
+---
 
-脚手架已预置 Sa-Token + JWT + Redis 方案：
+## 核心特性
+
+### 权限认证 Sa-Token
+
+脚手架已预置 Sa-Token + JWT + Redis 完整方案：
 
 ```yaml
 sa-token:
   token-name: satoken
-  timeout: 2592000        # 30 天有效期
-  active-timeout: -1      # 永不冻结
-  is-concurrent: true     # 允许同账号多地登录
-  is-share: false         # 每次登录生成新 token
+  timeout: 2592000              # 30 天有效期
+  active-timeout: -1             # 永不冻结
+  is-concurrent: true            # 允许同账号多地登录
+  is-share: false                # 每次登录生成新 token
   token-style: uuid
-  jwt-secret-key-enabled: true   # 启用 JWT 签名
+  jwt-secret-key: your-secret    # JWT 签名密钥
 ```
 
-- **登录用户模型**: `LoginUserDO` 封装用户 ID、权限等信息
-- **Redis 存储**: Token 存储于 Redis + Redisson，支持分布式会话
-- **权限控制**: 通过 `system/config/SaTokenConfig.java` 配置路由拦截白名单
-- **登录助手**: `LoginHelper` 封装登录/登出/获取当前用户操作
+- **登录用户模型**：`LoginUserDO` 封装用户 ID、权限等信息
+- **Redis 存储**：Token 存储于 Redis + Redisson，支持分布式会话
+- **权限控制**：通过 `system/config/SaTokenConfig.java` 配置路由拦截白名单
+- **登录助手**：`LoginHelper` 封装登录/登出/获取当前用户操作
+- **自定义 DAO**：`PlusSaTokenDao` 自定义 Token 持久化
 
-## 🗄️ 数据库与 ORM
+### 分布式锁
 
-- **MyBatis-Plus** 作为 ORM 框架
-- **HikariCP** 高性能连接池
-- **逻辑删除** 字段 `deleted`（0=未删除，1=已删除）
-- **主键自增** 策略 `id-type: auto`
-- **下划线转驼峰** 自动映射
-- 提供增强版 `BaseMapperPlus<T>` 统一通用 Mapper
-- 提供 `PageParam` 分页参数基类
-- SQL 日志输出（开发调试）
-
-## 🔒 加密算法
-
-内置多种加解密工具，覆盖主流安全场景：
-
-| 算法 | 工具类 | 用途 |
-|------|--------|------|
-| **AES** | `AESUtils` / `AESEncrypt` | 对称加密，支持配置密钥/IV（CBC 模式） |
-| **MD5** | `Md5Util` | 不可逆散列摘要 |
-| **RSA** | `RsaUtil` / `RsaUtils` | 非对称加密、签名验签、密钥对生成 |
-| **SM2** | `SM2Util` | 国密非对称加密（BouncyCastle） |
-| **SM3** | `Sm3Util` | 国密哈希摘要 |
-| **SM4** | `Sm4Utils` | 国密对称加密（BouncyCastle） |
-| **BCrypt** | `PwdUtils` | 密码哈希存储（自适应加盐） |
-
-## 🔄 分布式与高可用
-
-### 分布式锁（lock4j + Redisson）
+基于 lock4j + Redisson 实现声明式分布式锁：
 
 ```yaml
 lock4j:
-  acquire-timeout: 3000   # 获取锁超时时间
-  expire: 30000           # 锁过期时间
+  acquire-timeout: 3000    # 获取锁超时时间
+  expire: 30000             # 锁过期时间
+```
+
+```java
+@Lock4j(key = "lock:key", acquireTimeout = 3000, expire = 30000)
+public R<?> doSomething() {
+    // 业务逻辑
+}
 ```
 
 ### 接口限流
+
+基于注解 + AOP 的接口限流，支持三种维度：
 
 ```java
 @RateLimiter(count = 10, time = 60, limitType = LimitType.IP)
@@ -202,10 +251,15 @@ lock4j:
 public R<?> test() { ... }
 ```
 
-- 支持按 **IP** / **用户** / **默认** 三种限流维度
-- 基于注解 + AOP，零侵入使用
+| 限流类型 | 说明 |
+|---------|------|
+| `LimitType.IP` | 按 IP 地址限流 |
+| `LimitType.USER` | 按用户限流 |
+| `LimitType.DEFAULT` | 默认全局限流 |
 
 ### 幂等性防重
+
+防止接口重复提交（如表单连点、网络重试）：
 
 ```java
 @RepeatSubmit(interval = 5000)
@@ -213,19 +267,52 @@ public R<?> test() { ... }
 public R<?> save() { ... }
 ```
 
-- 防止同一请求重复提交
-- 可配置时间间隔（毫秒）
+### 加密算法
 
-## ✉️ 三方服务
+内置多种加解密工具，覆盖主流安全场景：
 
-### 短信（阿里云）
+| 算法 | 工具类 | 用途 |
+|------|--------|------|
+| AES | `AESUtils` / `AESEncrypt` | 对称加密，支持配置密钥/IV（CBC 模式） |
+| MD5 | `Md5Util` | 不可逆散列摘要 |
+| RSA | `RsaUtil` / `RsaUtils` | 非对称加密、签名验签、密钥对生成 |
+| SM2 | `SM2Util` | 国密非对称加密（BouncyCastle） |
+| SM3 | `Sm3Util` | 国密哈希摘要 |
+| SM4 | `Sm4Utils` | 国密对称加密（BouncyCastle） |
+| BCrypt | `PwdUtils` | 密码哈希存储（自适应加盐） |
+
+### AI 大模型集成
+
+集成 DeepSeek AI 对话能力，支持双 API 模式切换：
+
+```yaml
+# 魔塔社区 API（默认）
+deepseek:
+  api-key: your-key
+  base-url: https://api-inference.modelscope.cn/v1
+  model: deepseek-ai/DeepSeek-V4-Pro
+
+# DeepSeek 官方 API
+# deepseek:
+#   api-key: your-key
+#   base-url: https://api.deepseek.com/v1
+#   model: deepseek-v4-flash
+```
+
+- 支持 WebClient 响应式调用
+- 支持流式对话接口
+- 提供 `AIChatEnum` 枚举管理 AI 相关常量
+
+### 消息服务
+
+#### 短信（阿里云）
 ```yaml
 aliyun:
   accessKeyId: your-key
   accessKeySecret: your-secret
 ```
 
-### 邮件（QQ 邮箱 SMTP / SSL）
+#### 邮件（SMTP / SSL）
 ```yaml
 spring.mail:
   host: smtp.qq.com
@@ -233,140 +320,183 @@ spring.mail:
   ssl-enable: true
 ```
 - 支持 HTML 模板邮件（FreeMarker 渲染）
+- 支持多种业务类型（注册验证码、找回密码等）
 
-### 对象存储（阿里云 OSS）
-通过 `AliOssUtil` 实现文件上传/删除
+### 对象存储
 
-### DeepSeek AI 对话
-```yaml
-deepseek:
-  api-key: your-key
-  base-url: https://api-inference.modelscope.cn/v1
-  model: deepseek-ai/DeepSeek-V4-Pro
-```
-- 支持官方 API 与魔塔社区 API 双模式切换
+通过 `AliOssUtil` 实现阿里云 OSS 文件上传/删除：
 
-### 腾讯地图 IP 定位
-```yaml
-tencendw:
-  key: your-key
-  url: https://apis.map.qq.com/ws/location/v1/ip
+```java
+@Autowired
+private AliOssUtil aliOssUtil;
+
+String url = aliOssUtil.upload(file);
 ```
 
-## 📄 接口文档
+### 消息队列 RocketMQ
 
-- **Knife4j + SpringDoc OpenAPI 3**
-- Knife4j 访问地址: `http://localhost:8084/doc.html`
-- 按模块分组: `api` / `Auth` / `user`
-- Swagger UI: `http://localhost:8084/swagger-ui.html`
-- OpenAPI JSON: `http://localhost:8084/v3/api-docs`
+集成 RocketMQ 实现异步消息处理：
 
-## 🖥️ 服务器与性能
+```yaml
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: producer_group
+    send-message-timeout: 3000
+  consumer:
+    message-model: CLUSTERING
+```
 
-- **Undertow** 高性能 Web 容器（替代 Tomcat）
-- **虚拟线程** 支持（JDK 21+，`spring.threads.virtual.enabled: true`）
-- **Netty** 连接超时/空闲配置
-- **优雅停机** `shutdown: graceful`
-- **异步线程池** 可配置（默认使用虚拟线程时关闭）
+- 生产者：`ProducerService` 发送消息
+- 消费者：`ConsumerService` / `JYUserConsumerService` 消费消息
+- 示例 Controller：`MessageSendController`
 
-## 📝 配置文件说明
+---
 
-**核心配置文件**: `auth/src/main/resources/application.yml`
+## 配置说明
+
+核心配置文件位于 `auth/src/main/resources/`：
+
+| 文件 | 说明 |
+|------|------|
+| `application.yml` | 主配置（Sa-Token、Redis、Redisson、MyBatis-Plus、日志、验证码等） |
+| `application-dev.yml` | 开发环境配置（数据库、Redis、邮件、AI、OSS 等密钥） |
+| `application-prod.yml` | 生产环境配置 |
+| `ip2region.xdb` | IP 定位离线数据库 |
+| `springboothttps.p12` | HTTPS 证书 |
+
+### 主配置项一览
 
 | 配置项 | 说明 |
 |--------|------|
-| `server.port: 8084` | 服务端口 |
+| `server.port` | 服务端口（默认 8084） |
 | `server.undertow.*` | Undertow 容器参数 |
-| `spring.threads.virtual` | 虚拟线程开关 |
+| `server.ssl.*` | HTTPS 证书配置（默认关闭） |
+| `spring.threads.virtual` | 虚拟线程开关（默认开启） |
 | `spring.datasource.*` | MySQL HikariCP 连接池 |
 | `spring.data.redis.*` | Redis Lettuce 连接池 |
 | `spring.servlet.multipart.*` | 文件上传大小限制 |
 | `spring.mail.*` | 邮件服务 SMTP |
 | `springdoc.*` / `knife4j.*` | 接口文档 |
 | `redisson.*` | Redisson 单节点配置 |
+| `rocketmq.*` | RocketMQ 生产者/消费者配置 |
 | `lock4j.*` | 分布式锁参数 |
 | `sa-token.*` | Sa-Token 权限认证 |
+| `security.excludes` | Sa-Token 排除路径 |
 | `aes.encryption.*` | AES 密钥/IV 配置 |
 | `aliyun.*` | 阿里云 AccessKey |
 | `deepseek.*` | AI 模型配置 |
-| `captcha.*` | 验证码类型/长度配置 |
 | `tencendw.*` | 腾讯地图 Key |
+| `captcha.*` | 验证码类型/长度配置 |
 | `mybatis-plus.*` | ORM 与 SQL 日志 |
-| `thread-pool.*` | 异步线程池（虚拟线程关闭时使用） |
+| `thread-pool.*` | 异步线程池（虚拟线程开启时关闭） |
 | `logging.*` | 日志输出路径与级别 |
 
-## 🚀 快速开始
+---
+
+## 快速开始
 
 ### 环境要求
-- **JDK 21+**（推荐使用 JDK 22）
-- **Maven 3.6+**
-- **MySQL 8.0+**
-- **Redis 6.0+**
+
+| 软件 | 版本要求 |
+|------|---------|
+| JDK | 21+ |
+| Maven | 3.6+ |
+| MySQL | 8.0+ |
+| Redis | 6.0+ |
+| RocketMQ（可选） | 5.x |
 
 ### 启动步骤
-1. **修改配置** — 编辑 `auth/src/main/resources/application.yml`：
-   - 数据库 URL / 用户名 / 密码
-   - Redis 地址 / 密码
-   - 阿里云 AccessKey（短信/OSS）
-   - 邮箱授权码
-   - DeepSeek API Key
-   - 腾讯地图 Key
 
-2. **初始化数据库** — 创建数据库 `bishe`（或修改配置中的数据库名），导入用户表结构。
+**1. 克隆项目**
+```bash
+git clone <repository-url>
+cd SaTokenModules
+```
 
-3. **编译项目**
-   ```bash
-   mvn clean install
-   ```
+**2. 修改配置**
 
-4. **启动应用**
-   ```bash
-   cd auth
-   mvn spring-boot:run
-   ```
-   或在 IDE 中直接运行 `SaTokenApplication.java` 主类。
+编辑 `auth/src/main/resources/application-dev.yml`，修改以下配置：
+- MySQL 数据库连接地址 / 用户名 / 密码
+- Redis 地址 / 密码
+- 阿里云 AccessKey（短信/OSS）
+- 邮箱授权码
+- DeepSeek API Key
+- 腾讯地图 Key
+- RocketMQ NameServer 地址（如不使用可忽略）
 
-5. **访问接口文档** — 浏览器打开 `http://localhost:8084/doc.html`
+**3. 初始化数据库**
 
-## 🎯 脚手架特色总结
+创建数据库并导入表结构（数据库名默认 `bishe`）：
+```sql
+CREATE DATABASE bishe DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+```
 
-| 能力 | 说明 |
+**4. 编译项目**
+```bash
+mvn clean install -DskipTests
+```
+
+**5. 启动应用**
+```bash
+# 方式一：Maven 命令
+cd auth
+mvn spring-boot:run
+
+# 方式二：IDE 中直接运行主类
+# 运行 SaTokenApplication.java
+```
+
+**6. 验证启动**
+
+访问接口文档：`http://localhost:8084/doc.html`
+
+---
+
+## 接口文档
+
+集成 Knife4j + SpringDoc OpenAPI 3，按模块分组展示接口：
+
+| 地址 | 说明 |
 |------|------|
-| 🔐 **开箱即用的权限认证** | Sa-Token + JWT + Redis，零编码实现登录态管理 |
-| 📦 **多模块解耦设计** | common/api/system/auth/modules 分层清晰，职责明确 |
-| 🤖 **AI 大模型集成** | 内置 DeepSeek 对话能力（支持双 API 切换） |
-| ✉️ **丰富的消息渠道** | 短信 / 邮箱 / 5 种验证码 一站式支持 |
-| 🔒 **多套加密方案** | AES/RSA/SM2/SM3/SM4/MD5/BCrypt 覆盖主流场景 |
-| ☁️ **云服务对接** | 阿里云 OSS 文件存储 + 短信服务 + 腾讯地图 |
-| 🔄 **分布式能力** | Redisson 分布式锁 + lock4j 注解 + 多级缓存 |
-| ⚡ **高可用保障** | 接口限流 + 幂等性防重 + 高性能 Undertow 容器 |
-| 🧵 **虚拟线程支持** | JDK 21 虚拟线程开箱即用，大幅提升吞吐量 |
-| 🌐 **IP 地理定位** | ip2region 离线库 + 腾讯地图在线双重支持 |
-| 📄 **完善的文档工具** | Knife4j 分组展示各模块接口 |
-| ⚙️ **响应式能力** | 集成 WebFlux + WebClient，支持异步调用 |
-| 📊 **Excel 支持** | EasyExcel 实现导入导出 |
-| 🐍 **跨语言调用示例** | 内置 Python FastAPI 调用示例 |
+| `http://localhost:8084/doc.html` | Knife4j 增强文档（中文，推荐） |
+| `http://localhost:8084/swagger-ui.html` | 原生 Swagger UI |
+| `http://localhost:8084/v3/api-docs` | OpenAPI JSON 规范 |
 
-## 📌 目录导航速查
+文档分组：
+- **api** — 通用接口（验证码、短信、邮件、AI、定位、上传、MQ）
+- **Auth** — 认证接口（密码登录、短信登录）
+- **user** — 业务接口（用户管理、跨语言调用）
+
+---
+
+## 目录导航
 
 | 想找什么 | 文件位置 |
 |---------|---------|
-| 统一返回体 | `common/domain/R.java` |
-| 全局异常处理 | `system/exception/ServiceExceptionHandler.java` |
+| 统一返回体 | `common/core/domain/R.java` |
+| 全局异常处理 | `common/web/handler/GlobalExceptionHandler.java` |
 | Sa-Token 路由白名单 | `system/config/SaTokenConfig.java` |
 | 登录入口（密码） | `auth/controller/PasswordLoginController.java` |
 | 登录入口（短信） | `auth/controller/SmsLoginController.java` |
 | Sa-Token 核心配置 | `common/saToken/config/SaTokenConfiguration.java` |
 | 登录助手 | `common/saToken/utils/LoginHelper.java` |
 | 用户 CRUD | `modules/user/controller/UserController.java` |
-| DeepSeek AI 聊天 | `api/AIChat/controller/ChatController.java` |
+| DeepSeek AI 对话 | `api/AIChat/controller/AIController.java` |
 | 分布式锁 | `@Lock4j` 注解 + `common/redis/` |
 | 接口限流 | `common/ratelimiter/annotation/RateLimiter.java` |
 | 幂等性防重 | `common/idempotent/annotation/RepeatSubmit.java` |
-| 加密工具汇总 | `common/encrypt/EncryptUtils.java` |
+| 加密工具汇总 | `common/core/utils/encrypt/EncryptUtils.java` |
 | Redis 工具 | `common/redis/utils/RedisUtils.java` |
-| IP 定位 | `common/utils/ip/AddressUtils.java` |
+| IP 定位 | `common/core/utils/ip/AddressUtils.java` |
+| RocketMQ 示例 | `api/rocketmq/MessageSendController.java` |
+| 布隆过滤器 | `common/bloomFilter/BloomFilterUtil.java` |
+| XSS 过滤 | `common/web/filter/XssFilter.java` |
 | 主启动类 | `auth/SaTokenApplication.java` |
 | 主配置文件 | `auth/src/main/resources/application.yml` |
 
-> **说明**: 这是一个面向后端开发的模块化脚手架，适合作为毕业设计项目或中小型项目的基础框架。您可以根据实际业务需求，在 `modules/` 下继续添加新的业务模块（如 `order`、`product` 等），复用 `common` 中的公共能力即可快速开发。
+---
+
+## 许可证
+
+本项目基于 [MIT License](./LICENSE) 开源。
