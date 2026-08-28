@@ -32,9 +32,7 @@ public class PasswordLoginController {
 
     @PostMapping("/simpleLogin")
     @Operation(summary = "用户登录（简单模式）")
-    public R<String> simpleLogin(
-            @RequestParam String username,
-            @RequestParam String password) {
+    public R<String> simpleLogin(String username, String password) {
         return passwordLoginService.simpleLogin(username, password);
     }
 

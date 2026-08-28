@@ -67,7 +67,7 @@ public class UserController {
     @Parameters({
             @Parameter(name = "id", description = "用户id")
     })
-    public R<String> disableUser(@RequestParam @NotBlank(message = "用户id不能为空") String id) {
+    public R<String> disableUser(@Valid @NotBlank(message = "用户id不能为空") String id) {
         return userService.disableUser(id);
     }
 
@@ -76,7 +76,7 @@ public class UserController {
     @Parameters({
             @Parameter(name = "id", description = "用户id")
     })
-    public R<String> cancelDisableUser(@RequestParam @NotBlank(message = "用户id不能为空") String id) {
+    public R<String> cancelDisableUser(@Valid @NotBlank(message = "用户id不能为空") String id) {
         return userService.cancelDisableUser(id);
     }
 
@@ -87,9 +87,7 @@ public class UserController {
             @Parameter(name = "newPassword", description = "新密码", required = true),
             @Parameter(name = "confirmPassword", description = "确认密码", required = true)
     })
-    public R<String> updatePassword(@RequestParam String oldPassword,
-                                         @RequestParam String newPassword,
-                                         @RequestParam String confirmPassword) {
+    public R<String> updatePassword(String oldPassword, String newPassword, String confirmPassword) {
         return userService.updatePassword(oldPassword, newPassword, confirmPassword);
     }
 
@@ -123,7 +121,7 @@ public class UserController {
 
     @PostMapping("/getUserById")
     @Operation(summary = "根据id获取用户信息")
-    public R<GetUserByIdVo> getUserById(@RequestParam @NotBlank(message = "用户id不能为空") String id) {
+    public R<GetUserByIdVo> getUserById(@Valid @NotBlank(message = "用户id不能为空") String id) {
         return userService.getUserById(id);
     }
 

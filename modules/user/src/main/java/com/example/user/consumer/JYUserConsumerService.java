@@ -1,4 +1,4 @@
-package com.example.user.Consumer;
+package com.example.user.consumer;
 
 import com.alibaba.fastjson.JSON;
 import com.example.user.mapper.UserMapper;

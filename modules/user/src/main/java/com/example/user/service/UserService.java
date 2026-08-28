@@ -60,8 +60,8 @@ public interface UserService {
      * @description 查询用户列表
      * @author 黄家力
      * @date 2026/3/10 10:41
-     * @param
-     * @return
+     * @param pageParam, dto
+     * @return Page<UserDo>
      */
      Page<UserDo> selectUserList(PageParam pageParam, SelectUserListDto dto);
 

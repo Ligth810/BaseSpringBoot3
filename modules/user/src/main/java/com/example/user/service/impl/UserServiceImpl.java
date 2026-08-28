@@ -215,7 +215,8 @@ public class UserServiceImpl implements UserService {
         RLock lock = redissonClient.getLock("myLock");
         try {
             // 尝试加锁，等待最多 10 秒，锁定时间为 30 秒（推荐大家去了解一下源码）
-            if (lock.tryLock(10, 30, TimeUnit.SECONDS)) {
+//            if (lock.tryLock(10, 30, TimeUnit.SECONDS)) {  //无看门狗机制，若要使用看门狗机制，可以删除30
+            if (lock.tryLock(10, TimeUnit.SECONDS)) {
                 try {
                     // 执行业务逻辑
                     System.out.println("获取锁成功，执行任务...");
