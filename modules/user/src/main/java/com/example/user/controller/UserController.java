@@ -11,6 +11,8 @@ import com.example.common.core.enums.MsgEnum;
 import com.example.common.file.FileUtils;
 import com.example.common.file.ServletUtils;
 import com.example.common.idempotent.annotation.RepeatSubmit;
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.core.utils.BeanCopyUtils;
@@ -58,6 +60,7 @@ public class UserController {
     @PostMapping("/info")
     @Operation(summary = "获取用户信息")
     @RepeatSubmit
+    @Log(title = "获取用户信息", businessType = BusinessType.OTHER)
     public R<LoginUserDO> getUserInfo() {
         return userService.getUserInfo();
     }

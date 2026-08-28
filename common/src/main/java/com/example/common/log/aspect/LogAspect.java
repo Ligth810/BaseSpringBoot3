@@ -9,10 +9,10 @@ import com.example.common.core.utils.ServletUtils;
 import com.example.common.core.utils.SpringUtils;
 import com.example.common.core.utils.StringUtils;
 import com.example.common.log.annotation.Log;
+import com.example.common.log.domain.LogEvent;
 import com.example.common.log.enums.BusinessStatus;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.saToken.utils.LoginHelper;
-import com.example.user.pojo.Do.LogDo;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
@@ -81,34 +81,34 @@ public class LogAspect {
         try {
 
             // *========数据库日志=========*//
-            LogDo logDo = new LogDo();
-            logDo.setStatus(BusinessStatus.SUCCESS.ordinal());
+            LogEvent logEvent = new LogEvent();
+            logEvent.setStatus(BusinessStatus.SUCCESS.ordinal());
             // 请求的地址
             String ip = ServletUtils.getClientIP();
-            logDo.setIp(ip);
-            logDo.setUrl(StringUtils.substring(ServletUtils.getRequest().getRequestURI(), 0, 255));
+            logEvent.setIp(ip);
+            logEvent.setUrl(StringUtils.substring(ServletUtils.getRequest().getRequestURI(), 0, 255));
             LoginUserDO loginUser = LoginHelper.getLoginUser();
-            logDo.setUsername(loginUser.getUsername());
-            logDo.setUserId(loginUser.getId());
-            logDo.setUserTypeDm(loginUser.getUserTypeDm());
+            logEvent.setUsername(loginUser.getUsername());
+            logEvent.setUserId(loginUser.getId());
+            logEvent.setUserTypeDm(loginUser.getUserTypeDm());
             if (e != null) {
-                logDo.setStatus(BusinessStatus.FAIL.ordinal());
-                logDo.setErrorMsg(StringUtils.substring(e.getMessage(), 0, 3800));
+                logEvent.setStatus(BusinessStatus.FAIL.ordinal());
+                logEvent.setErrorMsg(StringUtils.substring(e.getMessage(), 0, 3800));
             }
             // 设置方法名称
             String className = joinPoint.getTarget().getClass().getName();
             String methodName = joinPoint.getSignature().getName();
-            logDo.setMethod(className + "." + methodName + "()");
+            logEvent.setMethod(className + "." + methodName + "()");
             // 设置请求方式
-            logDo.setRequestMethod(ServletUtils.getRequest().getMethod());
+            logEvent.setRequestMethod(ServletUtils.getRequest().getMethod());
             // 处理设置注解上的参数
-            getControllerMethodDescription(joinPoint, controllerLog, logDo, jsonResult);
+            getControllerMethodDescription(joinPoint, controllerLog, logEvent, jsonResult);
             // 设置消耗时间
             StopWatch stopWatch = KEY_CACHE.get();
             stopWatch.stop();
-            logDo.setCostTime(stopWatch.getDuration().toMillis());
+            logEvent.setCostTime(stopWatch.getDuration().toMillis());
             // 发布事件保存数据库
-            SpringUtils.context().publishEvent(logDo);
+            SpringUtils.context().publishEvent(logEvent);
         } catch (Exception exp) {
             // 记录本地异常日志
             log.error("异常信息:{}", exp.getMessage());
@@ -121,43 +121,43 @@ public class LogAspect {
      * 获取注解中对方法的描述信息 用于Controller层注解
      *
      * @param log     日志
-      * @param logDo 操作日志
+     * @param logEvent 操作日志
      * @throws Exception
      */
-    public void getControllerMethodDescription(JoinPoint joinPoint, Log log, LogDo logDo, Object jsonResult) throws Exception {
+    public void getControllerMethodDescription(JoinPoint joinPoint, Log log, LogEvent logEvent, Object jsonResult) throws Exception {
         // 设置action动作
-        logDo.setBusinessType(log.businessType().ordinal());
+        logEvent.setBusinessType(log.businessType().ordinal());
         // 设置标题
-        logDo.setTitle(log.title());
+        logEvent.setTitle(log.title());
         // 设置操作人类别
-        logDo.setOperatorType(log.operatorType().ordinal());
+        logEvent.setOperatorType(log.operatorType().ordinal());
         // 是否需要保存request，参数和值
         if (log.isSaveRequestData()) {
             // 获取参数的信息，传入到数据库中。
-            setRequestValue(joinPoint, logDo, log.excludeParamNames());
+            setRequestValue(joinPoint, logEvent, log.excludeParamNames());
         }
         // 是否需要保存response，参数和值
         if (log.isSaveResponseData() && ObjectUtil.isNotNull(jsonResult)) {
-            logDo.setJsonResult(StringUtils.substring(JsonUtils.toJsonString(jsonResult), 0, 3800));
+            logEvent.setJsonResult(StringUtils.substring(JsonUtils.toJsonString(jsonResult), 0, 3800));
         }
     }
 
     /**
      * 获取请求的参数，放到log中
      *
-     * @param logDo 操作日志
+     * @param logEvent 操作日志
      * @throws Exception 异常
      */
-    private void setRequestValue(JoinPoint joinPoint, LogDo logDo, String[] excludeParamNames) throws Exception {
+    private void setRequestValue(JoinPoint joinPoint, LogEvent logEvent, String[] excludeParamNames) throws Exception {
         Map<String, String> paramsMap = ServletUtils.getParamMap(ServletUtils.getRequest());
-        String requestMethod = logDo.getRequestMethod();
+        String requestMethod = logEvent.getRequestMethod();
         if (MapUtil.isEmpty(paramsMap) && StringUtils.equalsAny(requestMethod, HttpMethod.PUT.name(), HttpMethod.POST.name(), HttpMethod.DELETE.name())) {
             String params = argsArrayToString(joinPoint.getArgs(), excludeParamNames);
-            logDo.setParam(StringUtils.substring(params, 0, 3800));
+            logEvent.setParam(StringUtils.substring(params, 0, 3800));
         } else {
             MapUtil.removeAny(paramsMap, EXCLUDE_PROPERTIES);
             MapUtil.removeAny(paramsMap, excludeParamNames);
-            logDo.setParam(StringUtils.substring(JsonUtils.toJsonString(paramsMap), 0, 3800));
+            logEvent.setParam(StringUtils.substring(JsonUtils.toJsonString(paramsMap), 0, 3800));
         }
     }
 

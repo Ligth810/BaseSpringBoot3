@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.utils.BeanCopyUtils;
 import com.example.common.core.utils.MapstructUtils;
 import com.example.common.core.utils.ip.AddressUtils;
+import com.example.common.log.domain.LogEvent;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.user.mapper.LogMapper;
 import com.example.user.pojo.Do.LogDo;
@@ -27,17 +28,17 @@ public class LogServiceImpl implements LogService {
 
     @Async
     @EventListener
-    public void recordOper(LogDo logDo) {
-        LogDto operLog = MapstructUtils.convert(logDo, LogDto.class);
-        operLog.setLocation(AddressUtils.getRealAddressByIP(operLog.getIp()));
-        insertLog(operLog);
+    public void recordOper(LogEvent logEvent) {
+        LogDto logDto = MapstructUtils.convert(logEvent, LogDto.class);
+        logDto.setLocation(AddressUtils.getRealAddressByIP(logDto.getIp()));
+        insertLog(logDto);
     }
 
     @Override
     public void insertLog(LogDto dto) {
-        LogDo operLog = MapstructUtils.convert(dto, LogDo.class);
-        operLog.setTime(new Date());
-        baseMapper.insert(operLog);
+        LogDo logDo = MapstructUtils.convert(dto, LogDo.class);
+        logDo.setTime(new Date());
+        baseMapper.insert(logDo);
     }
 
     @Override

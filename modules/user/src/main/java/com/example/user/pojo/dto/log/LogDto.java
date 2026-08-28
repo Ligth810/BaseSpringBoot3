@@ -1,5 +1,6 @@
 package com.example.user.pojo.dto.log;
 
+import com.example.common.log.domain.LogEvent;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.user.pojo.Do.LogDo;
 import io.github.linpeilie.annotations.AutoMapper;
@@ -14,6 +15,7 @@ import java.util.Date;
 @Schema(description = "查询操作日志记录表Bo")
 @AutoMappers({
         @AutoMapper(target = LogDo.class, reverseConvertGenerate = false),
+        @AutoMapper(target = LogEvent.class)
 })
 public class LogDto extends PageParam implements Serializable {
 
