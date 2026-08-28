@@ -63,6 +63,12 @@
             <artifactId>mapstruct-plus-spring-boot-starter</artifactId>
             <version>${mapstruct-plus.version}</version>
         </dependency>
+        <dependency>
+            <groupId>io.github.linpeilie</groupId>
+            <artifactId>mapstruct-plus-processor</artifactId>
+            <version>${mapstruct-plus.version}</version>
+            <scope>provided</scope>
+        </dependency>
         <!-- ip2region -->
         <dependency>
             <groupId>org.lionsoul</groupId>
