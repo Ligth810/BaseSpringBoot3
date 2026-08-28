@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.user.mapper.LogMapper">
+
+    <select id="selectLogPage" resultType="com.example.user.pojo.vo.log.LogVo">
+        SELECT *
+        FROM fjycxt_log
+        <where>
+            <if test="dto.userId != null and dto.userId != ''">
+                AND user_id = #{dto.userId}
+            </if>
+            <if test="dto.username != null and dto.username != ''">
+                AND username LIKE CONCAT('%', #{dto.username}, '%')
+            </if>
+            <if test="dto.userTypeDm != null">
+                AND user_type_dm = #{dto.userTypeDm}
+            </if>
+            <if test="dto.title != null and dto.title != ''">
+                AND title LIKE CONCAT('%', #{dto.title}, '%')
+            </if>
+            <if test="dto.businessType != null">
+                AND business_type = #{dto.businessType}
+            </if>
+            <if test="dto.operatorType != null">
+                AND operator_type = #{dto.operatorType}
+            </if>
+            <if test="dto.status != null">
+                AND status = #{dto.status}
+            </if>
+            <if test="dto.ip != null and dto.ip != ''">
+                AND ip = #{dto.ip}
+            </if>
+            <if test="dto.location != null and dto.location != ''">
+                AND location LIKE CONCAT('%', #{dto.location}, '%')
+            </if>
+            <if test="dto.startTime != null">
+                AND time &gt;= #{dto.startTime}
+            </if>
+            <if test="dto.endTime != null">
+                AND time &lt;= #{dto.endTime}
+            </if>
+        </where>
+        ORDER BY time DESC
+    </select>
+
+    <select id="selectLogList" resultType="com.example.user.pojo.vo.log.LogVo">
+        SELECT *
+        FROM fjycxt_log
+        <where>
+            <if test="userId != null and userId != ''">
+                AND user_id = #{userId}
+            </if>
+            <if test="username != null and username != ''">
+                AND username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="userTypeDm != null">
+                AND user_type_dm = #{userTypeDm}
+            </if>
+            <if test="title != null and title != ''">
+                AND title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="businessType != null">
+                AND business_type = #{businessType}
+            </if>
+            <if test="operatorType != null">
+                AND operator_type = #{operatorType}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="ip != null and ip != ''">
+                AND ip = #{ip}
+            </if>
+            <if test="location != null and location != ''">
+                AND location LIKE CONCAT('%', #{location}, '%')
+            </if>
+            <if test="startTime != null">
+                AND time &gt;= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND time &lt;= #{endTime}
+            </if>
+        </where>
+        ORDER BY time DESC
+    </select>
+
+
+</mapper>
