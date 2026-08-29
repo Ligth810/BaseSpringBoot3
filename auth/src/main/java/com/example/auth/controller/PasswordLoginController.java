@@ -4,6 +4,8 @@ import com.example.api.captcha.service.LineCaptchaService;
 import com.example.auth.dto.PasswordLoginDto;
 import com.example.auth.service.PasswordLoginService;
 import com.example.common.core.domain.R;
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
@@ -32,6 +34,7 @@ public class PasswordLoginController {
 
     @PostMapping("/simpleLogin")
     @Operation(summary = "用户登录（简单模式）")
+    @Log(title = "Auth", businessType = BusinessType.GRANT)
     public R<String> simpleLogin(String username, String password) {
         return passwordLoginService.simpleLogin(username, password);
     }

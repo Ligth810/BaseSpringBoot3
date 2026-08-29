@@ -2,15 +2,15 @@ package com.example.user.mapper;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
-import com.example.user.pojo.Do.LogDo;
-import com.example.user.pojo.dto.log.LogDto;
-import com.example.user.pojo.vo.log.LogVo;
+import com.example.user.pojo.Do.SystemLogDo;
+import com.example.user.pojo.dto.log.SystemLogDto;
+import com.example.user.pojo.vo.log.SystemLogVo;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
 
 @Mapper
-public interface LogMapper extends BaseMapperPlus<LogMapper, LogDo> {
+public interface SystemLogMapper extends BaseMapperPlus<SystemLogMapper, SystemLogDo> {
 
     /**
      * @description 查询操作日志记录表分页
@@ -19,7 +19,7 @@ public interface LogMapper extends BaseMapperPlus<LogMapper, LogDo> {
      * @param dto
      * @return Page<LogVo>
      */
-    Page<LogVo> selectLogPage(Page<LogDo> page, LogDto dto);
+    Page<SystemLogVo> selectLogPage(Page<SystemLogDo> page, SystemLogDto dto);
 
     /**
      * @description 查询操作日志记录表列表
@@ -28,5 +28,5 @@ public interface LogMapper extends BaseMapperPlus<LogMapper, LogDo> {
      * @param dto
      * @return List<LogVo>
      */
-    List<LogVo> selectLogList(LogDto dto);
+    List<SystemLogVo> selectLogList(SystemLogDto dto);
 }

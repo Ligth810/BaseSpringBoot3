@@ -1,18 +1,20 @@
-package com.example.user.pojo.vo.log;
+package com.example.user.pojo.Do;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import java.io.Serializable;
 import java.util.Date;
 
 @Data
-@Schema(description = "获取操作日志记录Vo")
-public class LogVo implements Serializable {
-
-    private static final long serialVersionUID = 1L;
+@TableName("system_log")
+@Schema(description = "操作日志记录表")
+public class SystemLogDo {
 
     @Schema(description = "日志主键")
+    @TableId(value = "id", type = IdType.ASSIGN_ID)
     private Long id;
 
     @Schema(description = "用户id")
@@ -36,7 +38,7 @@ public class LogVo implements Serializable {
     @Schema(description = "请求方式")
     private String requestMethod;
 
-    @Schema(description = "操作类别")
+    @Schema(description = "操作类别",example = "操作类别（0其它 1后台用户 2手机端用户")
     private Integer operatorType;
 
     @Schema(description = "请求url")
@@ -54,7 +56,7 @@ public class LogVo implements Serializable {
     @Schema(description = "返回参数")
     private String jsonResult;
 
-    @Schema(description = "操作状态")
+    @Schema(description = "操作状态",example = "操作状态（0正常 1异常）")
     private Integer status;
 
     @Schema(description = "错误消息")

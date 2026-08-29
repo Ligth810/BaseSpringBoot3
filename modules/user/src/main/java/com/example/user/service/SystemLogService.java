@@ -2,10 +2,10 @@ package com.example.user.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.user.pojo.dto.log.LogDto;
-import com.example.user.pojo.vo.log.LogVo;
+import com.example.user.pojo.dto.log.SystemLogDto;
+import com.example.user.pojo.vo.log.SystemLogVo;
 
-public interface LogService {
+public interface SystemLogService {
 
     /**
      * @description 查询操作日志分页列表
@@ -14,7 +14,7 @@ public interface LogService {
      * @param dto 操作日志查询对象
      * @return Page<LogVo>
      */
-    Page<LogVo> selectPageLogList(LogDto dto, PageParam pageParam);
+    Page<SystemLogVo> selectPageLogList(SystemLogDto dto, PageParam pageParam);
 
     /**
      * @description 新增操作日志
@@ -22,7 +22,7 @@ public interface LogService {
      * @date 2026/8/29 02:18
      * @param dto 操作日志对象
      */
-    void insertLog(LogDto dto);
+    void insertLog(SystemLogDto dto);
 
     /**
      * @description 批量删除系统操作日志
@@ -40,7 +40,7 @@ public interface LogService {
      * @param id 操作日志ID
      * @return 操作日志对象
      */
-    LogVo selectLogById(Long id);
+    SystemLogVo selectLogById(Long id);
 
     /**
      * @description 清空操作日志
