@@ -4,12 +4,17 @@ import cn.dev33.satoken.stp.StpUtil;
 import com.example.auth.dto.PasswordLoginDto;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.*;
+import com.example.common.core.utils.DateUtils;
+import com.example.common.log.enums.LogRateEnum;
+import com.example.common.log.enums.LogTypeEnum;
+import com.example.log.util.LogUtil;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.saToken.utils.LoginHelper;
 import com.example.common.core.utils.BeanCopyUtils;
 import com.example.auth.service.PasswordLoginService;
 import com.example.auth.utils.PasswordLoginUtil;
+import com.example.common.thread.VirtualThreadUtils;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
 import jakarta.annotation.Resource;
@@ -63,6 +68,10 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         // 更新最后登录时间
         user.setLastLoginTime(new Date());
         userMapper.updateById(user);
+        VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "账密登录系统";
+            LogUtil.eventLog(loginUser, LogTypeEnum.LOGIN.getType(), logStr, LogRateEnum.INFO.getRate());
+        });
         // 返回 Token 信息
         return R.ok(MsgEnum.LOGIN_SUCCESS.getMsg(), StpUtil.getTokenInfo());
     }
