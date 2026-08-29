@@ -4,7 +4,7 @@
 
     <select id="selectLogPage" resultType="com.example.log.pojo.vo.systemLog.SystemLogVo">
         SELECT *
-        FROM fjycxt_log
+        FROM system_log
         <where>
             <if test="dto.userId != null and dto.userId != ''">
                 AND user_id = #{dto.userId}
@@ -45,7 +45,7 @@
 
     <select id="selectLogList" resultType="com.example.log.pojo.vo.systemLog.SystemLogVo">
         SELECT *
-        FROM fjycxt_log
+        FROM system_log
         <where>
             <if test="userId != null and userId != ''">
                 AND user_id = #{userId}
