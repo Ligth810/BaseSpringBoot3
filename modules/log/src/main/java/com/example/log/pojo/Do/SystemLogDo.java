@@ -1,27 +1,20 @@
-package com.example.user.pojo.dto.log;
+package com.example.log.pojo.Do;
 
-import com.example.common.log.domain.LogEvent;
-import com.example.common.mybatisPlus.page.PageParam;
-import com.example.user.pojo.Do.SystemLogDo;
-import io.github.linpeilie.annotations.AutoMapper;
-import io.github.linpeilie.annotations.AutoMappers;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import java.io.Serializable;
 import java.util.Date;
 
 @Data
-@Schema(description = "查询操作日志记录表Bo")
-@AutoMappers({
-        @AutoMapper(target = SystemLogDo.class, reverseConvertGenerate = false),
-        @AutoMapper(target = LogEvent.class)
-})
-public class SystemLogDto extends PageParam implements Serializable {
-
-    private static final long serialVersionUID = 1L;
+@TableName("system_log")
+@Schema(description = "操作日志记录表")
+public class SystemLogDo {
 
     @Schema(description = "日志主键")
+    @TableId(value = "id", type = IdType.ASSIGN_ID)
     private Long id;
 
     @Schema(description = "用户id")
@@ -45,7 +38,7 @@ public class SystemLogDto extends PageParam implements Serializable {
     @Schema(description = "请求方式")
     private String requestMethod;
 
-    @Schema(description = "操作类别")
+    @Schema(description = "操作类别",example = "操作类别（0其它 1后台用户 2手机端用户")
     private Integer operatorType;
 
     @Schema(description = "请求url")
@@ -63,7 +56,7 @@ public class SystemLogDto extends PageParam implements Serializable {
     @Schema(description = "返回参数")
     private String jsonResult;
 
-    @Schema(description = "操作状态")
+    @Schema(description = "操作状态",example = "操作状态（0正常 1异常）")
     private Integer status;
 
     @Schema(description = "错误消息")
@@ -74,13 +67,4 @@ public class SystemLogDto extends PageParam implements Serializable {
 
     @Schema(description = "消耗时间")
     private Long costTime;
-
-    @Schema(description = "开始时间")
-    private Date startTime;
-
-    @Schema(description = "结束时间")
-    private Date endTime;
-
-    @Schema(description = "查询关键词")
-    private String keyword;
 }

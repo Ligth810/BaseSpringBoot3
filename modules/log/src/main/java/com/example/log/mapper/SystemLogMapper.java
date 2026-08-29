@@ -1,12 +1,11 @@
-package com.example.user.mapper;
+package com.example.log.mapper;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
-import com.example.user.pojo.Do.SystemLogDo;
-import com.example.user.pojo.dto.log.SystemLogDto;
-import com.example.user.pojo.vo.log.SystemLogVo;
+import com.example.log.pojo.Do.SystemLogDo;
+import com.example.log.pojo.dto.systemLog.SystemLogDto;
+import com.example.log.pojo.vo.systemLog.SystemLogVo;
 import org.apache.ibatis.annotations.Mapper;
-
 import java.util.List;
 
 @Mapper

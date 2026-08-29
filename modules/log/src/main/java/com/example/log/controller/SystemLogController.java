@@ -1,4 +1,4 @@
-package com.example.user.controller;
+package com.example.log.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
@@ -7,10 +7,10 @@ import com.example.common.excel.utils.ExcelUtil;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.user.mapper.SystemLogMapper;
-import com.example.user.pojo.dto.log.SystemLogDto;
-import com.example.user.pojo.vo.log.SystemLogVo;
-import com.example.user.service.SystemLogService;
+import com.example.log.pojo.dto.systemLog.SystemLogDto;
+import com.example.log.pojo.vo.systemLog.SystemLogVo;
+import com.example.log.service.SystemLogService;
+import com.example.log.mapper.SystemLogMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
@@ -56,6 +56,7 @@ public class SystemLogController {
 
     @GetMapping("/{id}")
     @Operation(summary = "获取操作日志记录详情")
+    @Log(title = "操作日志", businessType = BusinessType.OTHER)
     public R<SystemLogVo> detail(@PathVariable Long id) {
         return R.ok(systemLogService.selectLogById(id));
     }

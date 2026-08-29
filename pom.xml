@@ -15,6 +15,7 @@
         <module>modules</module>
         <module>modules/user</module>
         <module>auth</module>
+        <module>modules/log</module>
     </modules>
 
     <parent>

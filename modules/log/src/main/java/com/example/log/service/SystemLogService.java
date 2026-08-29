@@ -1,9 +1,9 @@
-package com.example.user.service;
+package com.example.log.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.user.pojo.dto.log.SystemLogDto;
-import com.example.user.pojo.vo.log.SystemLogVo;
+import com.example.log.pojo.dto.systemLog.SystemLogDto;
+import com.example.log.pojo.vo.systemLog.SystemLogVo;
 
 public interface SystemLogService {
 

@@ -1,5 +1,10 @@
-package com.example.user.pojo.vo.log;
+package com.example.log.pojo.dto.systemLog;
 
+import com.example.common.log.domain.LogEvent;
+import com.example.common.mybatisPlus.page.PageParam;
+import com.example.log.pojo.Do.SystemLogDo;
+import io.github.linpeilie.annotations.AutoMapper;
+import io.github.linpeilie.annotations.AutoMappers;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -7,8 +12,12 @@ import java.io.Serializable;
 import java.util.Date;
 
 @Data
-@Schema(description = "获取操作日志记录Vo")
-public class SystemLogVo implements Serializable {
+@Schema(description = "查询操作日志记录表Bo")
+@AutoMappers({
+        @AutoMapper(target = SystemLogDo.class, reverseConvertGenerate = false),
+        @AutoMapper(target = LogEvent.class)
+})
+public class SystemLogDto extends PageParam implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -65,4 +74,13 @@ public class SystemLogVo implements Serializable {
 
     @Schema(description = "消耗时间")
     private Long costTime;
+
+    @Schema(description = "开始时间")
+    private Date startTime;
+
+    @Schema(description = "结束时间")
+    private Date endTime;
+
+    @Schema(description = "查询关键词")
+    private String keyword;
 }
