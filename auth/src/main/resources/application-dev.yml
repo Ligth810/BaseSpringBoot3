@@ -123,6 +123,9 @@ springdoc:
     - group: 'log'
       paths-to-match: '/**'
       packages-to-scan: com.example.log
+    - group: 'utilsApi'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.utilsApi
 # knife4j的增强配置，不需要增强可以不配
 knife4j:
   enable: true
