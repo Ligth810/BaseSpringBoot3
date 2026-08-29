@@ -2,6 +2,8 @@ package com.example.log.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.example.common.core.domain.R;
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
 import com.example.log.mapper.EventLogMapper;
 import com.example.log.pojo.dto.eventLog.GetEventLogPageListDto;
 import com.example.log.pojo.vo.eventLog.GetEventLogPageListVo;
@@ -32,6 +34,7 @@ public class EventLogController {
 
     @PostMapping("/getLogPageList")
     @Operation(summary = "获取日志列表")
+    @Log(title = "获取日志列表", businessType = BusinessType.OTHER)
     public R<IPage<GetEventLogPageListVo>> getLogPageList(@Validated @RequestBody GetEventLogPageListDto dto) {
         IPage<GetEventLogPageListVo> page = eventLogService.getEventLogPageList(dto);
         return R.ok(page);

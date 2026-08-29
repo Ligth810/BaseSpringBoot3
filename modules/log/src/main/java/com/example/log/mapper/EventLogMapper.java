@@ -7,6 +7,7 @@ import com.example.log.pojo.dto.eventLog.GetEventLogPageListDto;
 import com.example.log.pojo.vo.eventLog.GetEventLogPageListVo;
 import com.example.log.pojo.vo.eventLog.MostPopularAreaVO;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import java.util.List;
 
@@ -20,7 +21,7 @@ public interface EventLogMapper extends BaseMapperPlus<EventLogMapper, EventLogD
      * @param dto
      * @return IPage<GetLogPageListVo>
      */
-    IPage<GetEventLogPageListVo> getEventLogPageList(IPage<GetEventLogPageListVo> page, GetEventLogPageListDto dto, String username, Long userTypeDm);
+    IPage<GetEventLogPageListVo> getEventLogPageList(IPage<GetEventLogPageListVo> page, @Param("dto") GetEventLogPageListDto dto, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
     
     /**  
      * @description 获取最受欢迎的地区
