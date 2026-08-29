@@ -58,7 +58,7 @@ public class SystemLogController {
     @Operation(summary = "获取操作日志记录详情")
     @Log(title = "操作日志", businessType = BusinessType.OTHER)
     public R<SystemLogVo> detail(@PathVariable Long id) {
-        return R.ok(systemLogService.selectLogById(id));
+        return systemLogService.selectLogById(id);
     }
 
     @Log(title = "操作日志", businessType = BusinessType.CLEAN)

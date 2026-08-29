@@ -2,6 +2,7 @@ package com.example.log.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.common.core.domain.R;
 import com.example.common.core.utils.BeanCopyUtils;
 import com.example.common.core.utils.MapstructUtils;
 import com.example.common.core.utils.ip.AddressUtils;
@@ -51,11 +52,14 @@ public class SystemLogServiceImpl implements SystemLogService {
     }
 
     @Override
-    public SystemLogVo selectLogById(Long id) {
+    public R<SystemLogVo> selectLogById(Long id) {
         SystemLogDo systemLogDo = baseMapper.selectById(id);
+        if (systemLogDo == null) {
+            return R.fail("操作日志不存在");
+        }
         SystemLogVo systemLogVo = new SystemLogVo();
         BeanCopyUtils.copy(systemLogDo, systemLogVo);
-        return systemLogVo;
+        return R.ok(systemLogVo);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.example.log.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.common.core.domain.R;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.log.pojo.dto.systemLog.SystemLogDto;
 import com.example.log.pojo.vo.systemLog.SystemLogVo;
@@ -40,7 +41,7 @@ public interface SystemLogService {
      * @param id 操作日志ID
      * @return 操作日志对象
      */
-    SystemLogVo selectLogById(Long id);
+    R<SystemLogVo> selectLogById(Long id);
 
     /**
      * @description 清空操作日志
