@@ -1,11 +1,12 @@
 package com.example.log.pojo.Do;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
 import java.util.Date;
 
 @Data
@@ -16,6 +17,7 @@ import java.util.Date;
 public class EventLogDo {
 
     @Schema(description = "日志id")
+    @TableId(type = IdType.ASSIGN_UUID)
     private String id;
 
     @Schema(description = "操作用户id")
@@ -38,4 +40,7 @@ public class EventLogDo {
 
     @Schema(description = "日志类型")
     private String type;
+
+    @Schema(description = "日志级别")
+    private String rate;
 }
