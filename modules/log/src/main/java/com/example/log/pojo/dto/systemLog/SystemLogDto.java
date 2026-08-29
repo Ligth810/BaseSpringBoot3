@@ -12,7 +12,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 @Data
-@Schema(description = "查询操作日志记录表Bo")
+@Schema(description = "新增操作日志记录表Dto")
 @AutoMappers({
         @AutoMapper(target = SystemLogDo.class, reverseConvertGenerate = false),
         @AutoMapper(target = SystemLog.class)
@@ -45,7 +45,7 @@ public class SystemLogDto extends PageParam implements Serializable {
     @Schema(description = "请求方式")
     private String requestMethod;
 
-    @Schema(description = "操作类别")
+    @Schema(description = "操作类别",example = "操作类别（0其它 1后台用户 2手机端用户")
     private Integer operatorType;
 
     @Schema(description = "请求url")
@@ -63,7 +63,7 @@ public class SystemLogDto extends PageParam implements Serializable {
     @Schema(description = "返回参数")
     private String jsonResult;
 
-    @Schema(description = "操作状态")
+    @Schema(description = "操作状态",example = "操作状态（0正常 1异常）")
     private Integer status;
 
     @Schema(description = "错误消息")
@@ -75,12 +75,6 @@ public class SystemLogDto extends PageParam implements Serializable {
     @Schema(description = "消耗时间")
     private Long costTime;
 
-    @Schema(description = "开始时间")
-    private Date startTime;
-
-    @Schema(description = "结束时间")
-    private Date endTime;
-
-    @Schema(description = "查询关键词")
-    private String keyword;
+    @Schema(description = "日志级别")
+    private String rate;
 }
