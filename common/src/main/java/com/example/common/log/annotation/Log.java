@@ -1,6 +1,7 @@
 package com.example.common.log.annotation;
 
 import com.example.common.log.enums.BusinessType;
+import com.example.common.log.enums.LogRateEnum;
 import com.example.common.log.enums.OperatorType;
 
 import java.lang.annotation.*;
@@ -21,6 +22,9 @@ public @interface Log {
      * 功能
      */
     BusinessType businessType() default BusinessType.OTHER;
+
+    //日志级别
+    LogRateEnum logRate() default LogRateEnum.INFO;
 
     /**
      * 操作人类别

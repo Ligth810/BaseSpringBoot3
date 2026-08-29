@@ -74,4 +74,7 @@ public class SystemLog extends PageParam implements Serializable {
 
     @Schema(description = "查询关键词")
     private String keyword;
+
+    @Schema(description = "日志级别")
+    private String rate;
 }

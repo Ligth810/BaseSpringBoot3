@@ -127,6 +127,8 @@ public class LogAspect {
     public void getControllerMethodDescription(JoinPoint joinPoint, Log log, SystemLog systemLog, Object jsonResult) throws Exception {
         // 设置action动作
         systemLog.setBusinessType(log.businessType().ordinal());
+        // 设置日志级别
+        systemLog.setRate(log.logRate().getRate());
         // 设置标题
         systemLog.setTitle(log.title());
         // 设置操作人类别
