@@ -14,7 +14,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.util.UriComponentsBuilder;
-
 import java.util.Map;
 
 @Service
@@ -27,6 +26,7 @@ public class TencentDWFServiceImpl implements TencentDWFService {
     @Resource
     private TencentDWProperties tencentDWProperties;
 
+    @Resource
     @Qualifier("tencentDWWebClient")
     private WebClient tencentDWWebClient;
 
