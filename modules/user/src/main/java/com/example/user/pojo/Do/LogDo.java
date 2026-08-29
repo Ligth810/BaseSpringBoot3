@@ -29,9 +29,6 @@ public class LogDo {
     @Schema(description = "操作模块")
     private String title;
 
-    @Schema(description = "操作的具体描述")
-    private String actStr;
-
     @Schema(description = "业务类型")
     private Integer businessType;
 
