@@ -10,6 +10,7 @@ import com.example.common.log.domain.SystemLog;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.log.mapper.SystemLogMapper;
 import com.example.log.pojo.Do.SystemLogDo;
+import com.example.log.pojo.dto.systemLog.GetSystemLogPageDto;
 import com.example.log.pojo.dto.systemLog.SystemLogDto;
 import com.example.log.pojo.vo.systemLog.SystemLogVo;
 import com.example.log.service.SystemLogService;
@@ -42,7 +43,7 @@ public class SystemLogServiceImpl implements SystemLogService {
     }
 
     @Override
-    public Page<SystemLogVo> selectPageLogList(SystemLogDto dto, PageParam pageParam) {
+    public Page<SystemLogVo> selectPageLogList(GetSystemLogPageDto dto, PageParam pageParam) {
         return baseMapper.selectLogPage(pageParam.build(), dto);
     }
 

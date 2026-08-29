@@ -65,4 +65,7 @@ public class SystemLogVo implements Serializable {
 
     @Schema(description = "消耗时间")
     private Long costTime;
+
+    @Schema(description = "日志级别")
+    private String rate;
 }
