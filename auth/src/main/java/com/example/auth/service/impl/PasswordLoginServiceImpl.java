@@ -7,7 +7,7 @@ import com.example.common.core.enums.*;
 import com.example.common.core.utils.DateUtils;
 import com.example.common.log.enums.LogRateEnum;
 import com.example.common.log.enums.LogTypeEnum;
-import com.example.log.util.LogUtil;
+import com.example.common.log.util.LogUtil;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.saToken.domain.LoginUserDO;
 import com.example.common.saToken.utils.LoginHelper;

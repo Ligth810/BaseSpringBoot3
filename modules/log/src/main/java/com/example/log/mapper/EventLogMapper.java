@@ -2,7 +2,7 @@ package com.example.log.mapper;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
-import com.example.log.pojo.Do.EventLogDo;
+import com.example.api.log.domain.Do.EventLogDo;
 import com.example.log.pojo.dto.eventLog.GetEventLogPageListDto;
 import com.example.log.pojo.vo.eventLog.GetEventLogPageListVo;
 import com.example.log.pojo.vo.eventLog.MostPopularAreaVO;
