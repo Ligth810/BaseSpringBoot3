@@ -1,4 +1,4 @@
-package com.example.auth.bloomFilter;
+package com.example.user.bloomFilter;
 
 import com.example.common.bloomFilter.BloomFilterEnums;
 import com.example.common.bloomFilter.BloomFilterUtil;
