@@ -41,7 +41,7 @@
         <aliyun.oss.version>3.17.4</aliyun.oss.version>
         <hutool.version>5.8.38</hutool.version>
         <jbcrypt.version>0.4</jbcrypt.version>
-        <sm4.version>1.78.1</sm4.version>
+        <sm4.version>1.84</sm4.version>
         <springdoc.version>2.8.13</springdoc.version>
         <velocity.version>2.3</velocity.version>
         <knife4j.version>4.4.0</knife4j.version>

@@ -3,7 +3,7 @@ package com.example.common.core.utils.encrypt.SM3;
 import org.bouncycastle.crypto.digests.SM3Digest;
 import org.bouncycastle.crypto.macs.HMac;
 import org.bouncycastle.crypto.params.KeyParameter;
-import org.bouncycastle.pqc.legacy.math.linearalgebra.ByteUtils;
+import org.bouncycastle.util.encoders.Hex;
 import java.io.UnsupportedEncodingException;
 
 public class Sm3Util {
@@ -14,7 +14,7 @@ public class Sm3Util {
     public static String  Sm3EncryptText(String content) throws UnsupportedEncodingException {
         byte[] bytes = content.getBytes();
         byte[] hash = hash(bytes);
-        String sm3 = ByteUtils.toHexString(hash);
+        String sm3 = Hex.toHexString(hash);
         System.out.println("[Sm3EncryptText]sm3 hex:" + sm3);
         return sm3;
     }
@@ -33,7 +33,7 @@ public class Sm3Util {
      * @return 加密后固定长度64的16进制字符串
      */
     public static String encryptByKey(String keyText, String plainText) {
-        return ByteUtils.toHexString(encryptByKey(keyText.getBytes(), plainText.getBytes()));
+        return Hex.toHexString(encryptByKey(keyText.getBytes(), plainText.getBytes()));
     }
 
     /**
