@@ -83,8 +83,6 @@ public class UserFun {
 
     /**
      * 把一个double数值转换为带有中文单位的字符串
-     * @author 雷日初
-     * @date 2020年1月17日 上午09:56:52
      * @param num 待转换的double数值
      * @param digit 添加计量单位后要保留的最长小数位数（注：小于一万的数值，原小数部分将全部保留）
      * 如：10000.1234转换得“1万”，9999.1234转换得“9999.1234”
@@ -160,8 +158,6 @@ public class UserFun {
 
     /**
      * @description 从listA里删除listB里有的数据
-     * @author 方安伦
-     * @date 2021/5/27 10:32
      * @param listA
      * @param listB
      * @return List<String>
@@ -196,8 +192,6 @@ public class UserFun {
 
     /**
      * @description 根据异常对象，取得异常的第一行信息
-     * @author 方安伦
-     * @date 2025/9/2 16:19
      * @param e
      * @return String
      **/
@@ -218,8 +212,6 @@ public class UserFun {
 
     /**
      * @description 根据异常对象，取得异常堆栈信息
-     * @author 方安伦
-     * @date 2021/11/22 17:14
      * @param e
      * @return String
      **/
@@ -304,8 +296,6 @@ public class UserFun {
 
     /**
      * @description 根据属性，调用get方法
-     * @author 方安伦
-     * @date 2021/12/10 14:30
      **/
     public static Object doGetMethod(Object ob , String name)throws Exception{
         Method[] m = ob.getClass().getMethods();
