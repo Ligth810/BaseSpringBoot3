@@ -1,4 +1,4 @@
-package com.example.common.bloomFilter;
+package com.example.common.core.utils.bloomFilter;
 
 public enum BloomFilterEnums {
 

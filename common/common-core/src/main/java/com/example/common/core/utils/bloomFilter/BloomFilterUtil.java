@@ -1,4 +1,4 @@
-package com.example.common.bloomFilter;
+package com.example.common.core.utils.bloomFilter;
 
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
