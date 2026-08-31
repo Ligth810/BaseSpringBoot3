@@ -1,4 +1,4 @@
-package com.example.logAPi.pojo.vo.eventLog;
+package com.example.logApi.pojo.vo.eventLog;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

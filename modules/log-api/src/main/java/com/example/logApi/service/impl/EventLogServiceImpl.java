@@ -1,13 +1,13 @@
-package com.example.logAPi.service.impl;
+package com.example.logApi.service.impl;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.satoken.utils.LoginHelper;
-import com.example.logAPi.mapper.EventLogMapper;
-import com.example.logAPi.pojo.dto.eventLog.GetEventLogPageListDto;
-import com.example.logAPi.pojo.vo.eventLog.GetEventLogPageListVo;
-import com.example.logAPi.service.EventLogService;
+import com.example.logApi.mapper.EventLogMapper;
+import com.example.logApi.pojo.dto.eventLog.GetEventLogPageListDto;
+import com.example.logApi.pojo.vo.eventLog.GetEventLogPageListVo;
+import com.example.logApi.service.EventLogService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

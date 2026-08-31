@@ -1,10 +1,10 @@
-package com.example.logAPi.mapper;
+package com.example.logApi.mapper;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
-import com.example.logAPi.pojo.Do.SystemLogDo;
-import com.example.logAPi.pojo.dto.systemLog.GetSystemLogPageDto;
-import com.example.logAPi.pojo.vo.systemLog.SystemLogVo;
+import com.example.logApi.pojo.Do.SystemLogDo;
+import com.example.logApi.pojo.dto.systemLog.GetSystemLogPageDto;
+import com.example.logApi.pojo.vo.systemLog.SystemLogVo;
 import org.apache.ibatis.annotations.Mapper;
 import java.util.List;
 

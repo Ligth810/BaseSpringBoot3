@@ -1,4 +1,4 @@
-package com.example.logAPi.service.impl;
+package com.example.logApi.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -8,12 +8,12 @@ import com.example.common.core.utils.MapstructUtils;
 import com.example.common.core.utils.ip.AddressUtils;
 import com.example.common.log.domain.SystemLog;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.logAPi.mapper.SystemLogMapper;
-import com.example.logAPi.pojo.Do.SystemLogDo;
-import com.example.logAPi.pojo.dto.systemLog.GetSystemLogPageDto;
-import com.example.logAPi.pojo.dto.systemLog.SystemLogDto;
-import com.example.logAPi.pojo.vo.systemLog.SystemLogVo;
-import com.example.logAPi.service.SystemLogService;
+import com.example.logApi.mapper.SystemLogMapper;
+import com.example.logApi.pojo.Do.SystemLogDo;
+import com.example.logApi.pojo.dto.systemLog.GetSystemLogPageDto;
+import com.example.logApi.pojo.dto.systemLog.SystemLogDto;
+import com.example.logApi.pojo.vo.systemLog.SystemLogVo;
+import com.example.logApi.service.SystemLogService;
 import jakarta.annotation.Resource;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Async;

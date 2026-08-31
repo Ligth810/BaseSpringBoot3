@@ -3,7 +3,6 @@ package com.example.common.log.annotation;
 import com.example.common.log.enums.BusinessType;
 import com.example.common.log.enums.LogRateEnum;
 import com.example.common.log.enums.OperatorType;
-
 import java.lang.annotation.*;
 
 /**

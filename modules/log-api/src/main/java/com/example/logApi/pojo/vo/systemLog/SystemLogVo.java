@@ -1,10 +1,5 @@
-package com.example.logAPi.pojo.dto.systemLog;
+package com.example.logApi.pojo.vo.systemLog;
 
-import com.example.common.log.domain.SystemLog;
-import com.example.common.mybatisPlus.page.PageParam;
-import com.example.logAPi.pojo.Do.SystemLogDo;
-import io.github.linpeilie.annotations.AutoMapper;
-import io.github.linpeilie.annotations.AutoMappers;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -12,12 +7,8 @@ import java.io.Serializable;
 import java.util.Date;
 
 @Data
-@Schema(description = "新增操作日志记录表Dto")
-@AutoMappers({
-        @AutoMapper(target = SystemLogDo.class, reverseConvertGenerate = false),
-        @AutoMapper(target = SystemLog.class)
-})
-public class SystemLogDto extends PageParam implements Serializable {
+@Schema(description = "获取操作日志记录Vo")
+public class SystemLogVo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -45,7 +36,7 @@ public class SystemLogDto extends PageParam implements Serializable {
     @Schema(description = "请求方式")
     private String requestMethod;
 
-    @Schema(description = "操作类别",example = "操作类别（0其它 1后台用户 2手机端用户")
+    @Schema(description = "操作类别")
     private Integer operatorType;
 
     @Schema(description = "请求url")
@@ -63,7 +54,7 @@ public class SystemLogDto extends PageParam implements Serializable {
     @Schema(description = "返回参数")
     private String jsonResult;
 
-    @Schema(description = "操作状态",example = "操作状态（0正常 1异常）")
+    @Schema(description = "操作状态")
     private Integer status;
 
     @Schema(description = "错误消息")

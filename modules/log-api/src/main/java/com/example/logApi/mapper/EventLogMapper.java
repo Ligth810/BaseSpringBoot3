@@ -1,11 +1,11 @@
-package com.example.logAPi.mapper;
+package com.example.logApi.mapper;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
 import com.example.api.log.domain.Do.EventLogDo;
-import com.example.logAPi.pojo.dto.eventLog.GetEventLogPageListDto;
-import com.example.logAPi.pojo.vo.eventLog.GetEventLogPageListVo;
-import com.example.logAPi.pojo.vo.eventLog.MostPopularAreaVO;
+import com.example.logApi.pojo.dto.eventLog.GetEventLogPageListDto;
+import com.example.logApi.pojo.vo.eventLog.GetEventLogPageListVo;
+import com.example.logApi.pojo.vo.eventLog.MostPopularAreaVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;

@@ -1,4 +1,4 @@
-package com.example.logAPi.controller;
+package com.example.logApi.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
@@ -7,10 +7,10 @@ import com.example.common.excel.utils.ExcelUtil;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.logAPi.pojo.dto.systemLog.GetSystemLogPageDto;
-import com.example.logAPi.pojo.vo.systemLog.SystemLogVo;
-import com.example.logAPi.service.SystemLogService;
-import com.example.logAPi.mapper.SystemLogMapper;
+import com.example.logApi.pojo.dto.systemLog.GetSystemLogPageDto;
+import com.example.logApi.pojo.vo.systemLog.SystemLogVo;
+import com.example.logApi.service.SystemLogService;
+import com.example.logApi.mapper.SystemLogMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;

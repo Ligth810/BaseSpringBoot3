@@ -1,4 +1,4 @@
-package com.example.logAPi.pojo.Do;
+package com.example.logApi.pojo.Do;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;

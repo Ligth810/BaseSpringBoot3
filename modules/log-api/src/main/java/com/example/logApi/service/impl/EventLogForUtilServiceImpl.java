@@ -1,9 +1,9 @@
-package com.example.logAPi.service.impl;
+package com.example.logApi.service.impl;
 
 import com.example.common.core.utils.MapstructUtils;
 import com.example.api.log.domain.dto.EventLogDto;
 import com.example.api.log.service.EventLogForUtilService;
-import com.example.logAPi.mapper.EventLogMapper;
+import com.example.logApi.mapper.EventLogMapper;
 import com.example.api.log.domain.Do.EventLogDo;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;

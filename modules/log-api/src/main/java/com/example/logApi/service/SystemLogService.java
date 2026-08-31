@@ -1,11 +1,11 @@
-package com.example.logAPi.service;
+package com.example.logApi.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.logAPi.pojo.dto.systemLog.GetSystemLogPageDto;
-import com.example.logAPi.pojo.dto.systemLog.SystemLogDto;
-import com.example.logAPi.pojo.vo.systemLog.SystemLogVo;
+import com.example.logApi.pojo.dto.systemLog.GetSystemLogPageDto;
+import com.example.logApi.pojo.dto.systemLog.SystemLogDto;
+import com.example.logApi.pojo.vo.systemLog.SystemLogVo;
 
 public interface SystemLogService {
 

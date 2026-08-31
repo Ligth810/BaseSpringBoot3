@@ -1,4 +1,4 @@
-package com.example.logAPi.pojo.dto.eventLog;
+package com.example.logApi.pojo.dto.eventLog;
 
 import com.example.common.mybatisPlus.page.PageParam;
 import io.swagger.v3.oas.annotations.media.Schema;

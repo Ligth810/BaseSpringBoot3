@@ -1,8 +1,8 @@
-package com.example.logAPi.service;
+package com.example.logApi.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.example.logAPi.pojo.dto.eventLog.GetEventLogPageListDto;
-import com.example.logAPi.pojo.vo.eventLog.GetEventLogPageListVo;
+import com.example.logApi.pojo.dto.eventLog.GetEventLogPageListDto;
+import com.example.logApi.pojo.vo.eventLog.GetEventLogPageListVo;
 
 public interface EventLogService {
 
