@@ -23,7 +23,8 @@
 - [模块结构](#模块结构)
   - [模块概览](#模块概览)
   - [依赖关系](#依赖关系)
-  - [模块详解](#模块详解)
+  - [common 子模块详解](#common-子模块详解)
+  - [业务模块详解](#业务模块详解)
 - [核心特性](#核心特性)
   - [权限认证 Sa-Token](#权限认证-sa-token)
   - [分布式锁](#分布式锁)
@@ -47,7 +48,7 @@
 
 ## 项目简介
 
-**SaTokenModules** 是一个基于 Spring Boot 3.5.7 + JDK 21 的多模块企业级后端脚手架，采用前后端分离架构。项目集成了 Sa-Token 权限认证、MyBatis-Plus ORM、DeepSeek AI 大模型、RocketMQ 消息队列、Redisson 分布式锁、接口限流、幂等性防重、布隆过滤器、操作日志记录、阿里云短信/OSS、邮箱服务、多种加解密工具（国密 SM2/SM3/SM4）、Excel 导入导出、IP 地理定位等常用开发组件，所有能力开箱即用，适合作为毕业设计项目或中小型企业级后端服务的基础框架。
+**SaTokenModules** 是一个基于 Spring Boot 3.5.7 + JDK 21 的多模块企业级后端脚手架，采用前后端分离架构。项目以**精细化模块拆分**为设计理念，将公共能力拆分为 20+ 独立子模块（每个子模块职责单一、可独立复用），业务模块按需依赖。集成了 Sa-Token 权限认证、MyBatis-Plus ORM、DeepSeek AI 大模型、RocketMQ 消息队列、Redisson 分布式锁、接口限流、幂等性防重、布隆过滤器、操作日志记录、阿里云短信/OSS、邮箱服务、多种加解密工具（国密 SM2/SM3/SM4）、Excel 导入导出、IP 地理定位等常用开发组件，所有能力开箱即用，适合作为毕业设计项目或中小型企业级后端服务的基础框架。
 
 ---
 
@@ -84,78 +85,287 @@
 ### 模块概览
 
 ```
-SaTokenModules/                      # 父工程（聚合 POM）
-├── common/                          # 公共工具模块 — 核心工具类、配置、加密、缓存、日志等
-├── system/                          # 系统配置模块 — Sa-Token 路由配置、认证异常处理
-├── api/                             # 基础 API 模块 — 事件日志领域对象与服务接口
-├── modules/                         # 业务模块聚合
-│   ├── user/                        # 用户业务模块 — 用户 CRUD、跨语言调用、布隆过滤器、MQ 消费者
-│   ├── log/                         # 日志管理模块 — 系统日志、事件日志记录与查询
-│   └── common-utils/                # 通用工具模块 — 验证码/短信/邮件/AI/定位/上传/MQ 等通用接口
-├── auth/                            # 启动模块 — 认证登录 + 主启动类 + 全局配置
-├── pom.xml                          # 父 POM（统一依赖版本管理）
-└── README.md                        # 项目说明文档
+SaTokenModules/                          # 父工程（聚合 POM + 统一依赖版本管理）
+├── common/                              # 公共能力聚合模块（含 20 个子模块）
+│   ├── common-bom/                      #   BOM 依赖版本管理
+│   ├── common-core/                     #   核心工具类（常量、枚举、异常、加密、JWT、OSS、IP定位、布隆过滤器）
+│   ├── common-captcha/                  #   Kaptcha 验证码配置
+│   ├── common-deepseek/                 #   DeepSeek AI 配置 + WebClient
+│   ├── common-mail/                     #   邮件服务（SMTP / SSL）
+│   ├── common-excel/                    #   EasyExcel 增强封装
+│   ├── common-file/                     #   文件工具 / MIME 类型
+│   ├── common-idempotent/               #   幂等性防重（注解 + AOP）
+│   ├── common-knife4j/                  #   Knife4j / SpringDoc 接口文档配置
+│   ├── common-log/                     #   操作日志记录（注解 + AOP + 异步服务）
+│   ├── common-mybatisPlus/              #   MyBatis-Plus 配置与增强
+│   ├── common-redis/                    #   Redis / Redisson 配置与工具
+│   ├── common-ratelimiter/               #   接口限流（注解 + AOP）
+│   ├── common-satoken/                  #   Sa-Token 配置、登录助手
+│   ├── common-security/                 #   安全属性配置
+│   ├── common-sms/                      #   阿里云短信
+│   ├── common-ssl/                      #   HTTPS 证书配置
+│   ├── common-tencent/                  #   腾讯地图 WebService
+│   ├── common-thread/                   #   线程池、虚拟线程、Undertow 服务器
+│   └── common-web/                      #   XSS 过滤、全局异常处理、Web 拦截器
+├── system/                              # 系统配置模块 — Sa-Token 路由白名单、认证异常处理
+├── api/                                 # 基础 API 模块 — 事件日志领域对象与服务接口
+├── modules/                             # 业务模块聚合
+│   ├── user/                            #   用户业务模块 — 用户 CRUD、跨语言调用、布隆过滤器、MQ 消费者
+│   ├── log-api/                         #   日志管理模块 — 系统日志、事件日志记录与查询
+│   └── utils-api/                       #   通用工具 API 模块 — 验证码/短信/邮件/AI/定位/上传/MQ 等
+├── auth/                                # 启动模块 — 认证登录 + 主启动类 + 全局配置
+├── pom.xml                              # 父 POM（统一依赖版本管理）
+└── README.md                            # 项目说明文档
 ```
 
 ### 依赖关系
 
 ```
-auth (启动模块) ──┬─> common-utils ─┬─> api ──> common
-                  ├─> user        ─┬─> common
+auth (启动模块) ──┬─> common-bom ──> 所有 common-* 子模块
+                  ├─> utils-api ──┬─> common-bom
                   │               ├─> system
                   │               └─> api
-                  ├─> log         ─┬─> common
+                  ├─> user      ──┬─> common-bom
                   │               ├─> system
                   │               └─> api
-                  └─> system      ──> common
+                  ├─> log-api   ──┬─> common-bom
+                  │               ├─> system
+                  │               └─> api
+                  └─> system    ──> api
+
+common (聚合) ──> api
+modules (聚合) ──> common-bom + system
 ```
 
 - **auth** 模块作为主启动类所在模块，聚合集成所有子模块
-- **common** 为最底层模块，提供公共工具能力，无任何业务依赖
-- **system**、**api** 均仅依赖 common，作为上层模块的基础
-- **user**、**log**、**common-utils** 为业务/功能模块，统一依赖 common + system + api
-- **common-utils** 模块聚合了原 api 模块的通用接口能力（验证码、短信、邮件、AI 等）
+- **common-bom** 作为 BOM 模块，统一管理 common 下所有子模块的依赖版本，业务模块只需引入 common-bom 即可获得全部 common 能力
+- **api** 为最底层业务 API 模块，提供事件日志领域对象和服务接口，无业务依赖
+- **system** 仅依赖 api，提供 Sa-Token 路由配置和认证异常处理
+- **user**、**log-api**、**utils-api** 为业务模块，统一依赖 common-bom + system + api
 
-### 模块详解
+### common 子模块详解
 
-#### common — 公共工具模块
+#### common-bom — BOM 依赖管理
 
-> 位置：`common/src/main/java/com/example/common/`
+> 位置：`common/common-bom/`
+
+统一管理所有 common-* 子模块的依赖版本，业务模块只需引入此 BOM 即可获得全部公共能力，无需逐个声明子模块依赖。
+
+#### common-core — 核心工具模块
+
+> 位置：`common/common-core/src/main/java/com/example/common/core/`
+
+| 包路径 | 说明 |
+|--------|------|
+| `constant/` | 全局常量（`Constants`、`GlobalConstants`、`RegexConstants`） |
+| `domain/` | 统一响应体 `R<T>` |
+| `enums/` | 通用枚举（状态码、消息、验证码类型、设备类型、AI 聊天等） |
+| `exception/base/` | 异常体系基类 `BaseException` |
+| `exception/file/` | 文件相关异常（`FileException`、文件名/大小超限） |
+| `exception/user/` | 用户相关异常（`UserException`、`CaptchaException`、`CaptchaExpireException`） |
+| `exception/` | 通用异常（`ServiceException`、`SseException`、`UtilException`） |
+| `factory/` | YAML 属性源工厂 |
+| `utils/` | 通用工具集合（Bean 拷贝、日期、JSON、Stream、反射、正则、树形构建、字符串、线程本地、雪花 ID、无符号数生成、Spring 上下文等） |
+| `utils/bloomFilter/` | 布隆过滤器工具（`BloomFilterUtil` + 枚举） |
+| `utils/encrypt/` | 加密工具（详见 [加密算法](#加密算法)） |
+| `utils/ip/` | IP 地理定位工具（`AddressUtils`、`RegionUtils`） |
+| `utils/jwt/` | JWT 工具（`JwtUtil`） |
+| `utils/oss/` | 阿里云 OSS 工具（`AliOssUtil`） |
+
+#### common-redis — Redis / Redisson
+
+> 位置：`common/common-redis/src/main/java/com/example/common/redis/`
 
 | 子包 | 说明 |
 |------|------|
-| `bloomFilter/` | 布隆过滤器工具（枚举 + 工具类） |
-| `captcha/` | Kaptcha 验证码配置（数学/字符/多种干扰类型） |
-| `core/constant/` | 全局常量（`GlobalConstants`、`RegexConstants`） |
-| `core/domain/` | 统一响应体 `R<T>` |
-| `core/enums/` | 通用枚举（状态码、消息、验证码类型、设备类型、AI 聊天等） |
-| `core/exception/` | 异常体系（业务异常、文件异常、用户异常、SSE 异常、服务异常等） |
-| `core/factory/` | YAML 属性源工厂 |
-| `core/utils/` | 通用工具集合 → 加密工具、IP 定位、JWT、OSS、雪花 ID、反射、正则、日期、JSON、Bean 拷贝、树形构建、字符串、线程本地、无符号数生成等 |
-| `deepseek/` | DeepSeek AI 配置 + WebClient 响应式配置 |
-| `email/` | 邮件配置、属性、发送工具、业务类型枚举 |
-| `excel/` | EasyExcel 增强封装 — 注解合并、字典格式化、监听器、下拉选项、导入导出工具 |
-| `file/` | 文件工具、MIME 类型、Servlet 工具 |
-| `idempotent/` | 接口幂等性防重复提交（注解 + AOP） |
-| `knife4j/` | Knife4j 接口文档分组配置、OpenApi 处理器 |
-| `log/` | 操作日志记录（注解 `@Log` + AOP 切面 + 异步日志服务） |
-| `mybatisPlus/` | MP 配置、增强 `BaseMapperPlus`、分页参数 `PageParam`、异常处理 |
-| `ratelimiter/` | 接口限流（注解 + AOP，支持按用户/IP/默认限流） |
-| `redis/` | Redis/Redisson 配置、缓存管理器、工具类 `RedisUtils`/`CacheUtils` |
-| `saToken/` | Sa-Token 配置、登录用户 `LoginUserDO`、登录助手 `LoginHelper`、自定义 DAO |
-| `security/` | 安全属性配置 |
-| `sms/` | 阿里云短信配置、AccessKey 属性、短信发送助手、异常处理 |
-| `ssl/` | HTTPS 配置（证书属性、自动配置） |
-| `tencentDW/` | 腾讯地图 WebService 配置与枚举 |
-| `thread/` | 异步线程池、Undertow 高性能服务器、虚拟线程配置 |
-| `web/` | XSS 过滤、重复请求包装、全局异常处理、Web 拦截器 |
+| `config/` | Redis 基础配置、Redisson 配置、缓存配置 |
+| `config/properties/` | Redisson 自定义属性 |
+| `handler/` | Key 前缀处理器、Redis 异常处理器 |
+| `manager/` | Spring Cache 管理器增强 |
+| `utils/` | Redis 操作工具 `RedisUtils`、缓存工具 `CacheUtils` |
+
+#### common-satoken — Sa-Token 权限认证
+
+> 位置：`common/common-satoken/src/main/java/com/example/common/satoken/`
+
+| 子包 | 说明 |
+|------|------|
+| `config/` | Sa-Token 基础配置 `SaTokenConfiguration` |
+| `core/dao/` | 自定义 Token DAO `PlusSaTokenDao` |
+| `domain/` | 登录用户模型 `LoginUserDO` |
+| `utils/` | 登录助手 `LoginHelper`（封装登录/登出/获取当前用户操作） |
+
+#### common-log — 操作日志
+
+> 位置：`common/common-log/src/main/java/com/example/common/log/`
+
+| 子包 | 说明 |
+|------|------|
+| `annotation/` | `@Log` 操作日志注解 |
+| `aspect/` | `LogAspect` AOP 切面（自动拦截标注注解的方法） |
+| `domain/` | 系统日志领域对象 `SystemLog` |
+| `enums/` | 日志类型、业务类型、操作类型、业务状态、日志频率枚举 |
+| `service/` | 异步日志服务 `AsyncLogService` |
+| `util/` | 日志工具 `LogUtil` |
+
+#### common-mybatisPlus — MyBatis-Plus 增强
+
+> 位置：`common/common-mybatisPlus/src/main/java/com/example/common/mybatisPlus/`
+
+| 子包 | 说明 |
+|------|------|
+| `config/` | MP 基础配置 `MyBatisPlusConfig` |
+| `handler/` | MyBatis 异常处理器 |
+| `mapper/` | 增强 `BaseMapperPlus`（扩展 MP 自带 Mapper） |
+| `page/` | 分页参数 `PageParam` |
+
+#### common-web — Web 通用
+
+> 位置：`common/common-web/src/main/java/com/example/common/web/`
+
+| 子包 | 说明 |
+|------|------|
+| `config/` | 过滤器配置 `FilterConfig`、静态资源配置 `ResourcesConfig` |
+| `config/properties/` | XSS 过滤属性 |
+| `filter/` | XSS 过滤器（`XssFilter` + `XssHttpServletRequestWrapper`）、重复请求包装、可重复读取过滤器 |
+| `handler/` | 全局异常处理器 `GlobalExceptionHandler` |
+| `interceptor/` | Web 调用耗时拦截器 |
+
+#### common-ratelimiter — 接口限流
+
+> 位置：`common/common-ratelimiter/src/main/java/com/example/common/ratelimiter/`
+
+| 子包 | 说明 |
+|------|------|
+| `annotation/` | `@RateLimiter` 限流注解 |
+| `aspectj/` | `RateLimiterAspect` AOP 切面 |
+| `config/` | 限流配置 |
+| `enums/` | 限流类型枚举（IP / USER / DEFAULT） |
+
+#### common-idempotent — 幂等性防重
+
+> 位置：`common/common-idempotent/src/main/java/com/example/common/idempotent/`
+
+| 子包 | 说明 |
+|------|------|
+| `annotation/` | `@RepeatSubmit` 防重注解 |
+| `aspectj/` | `RepeatSubmitAspect` AOP 切面 |
+| `config/` | 幂等性配置 |
+
+#### common-captcha — 验证码
+
+> 位置：`common/common-captcha/src/main/java/com/example/common/captcha/`
+
+| 类 | 说明 |
+|----|------|
+| `CaptchaConfig` | Kaptcha 基础配置（字符/多种干扰类型） |
+| `CalculateKaptchaConfig` | 数学计算验证码配置 |
+| `CaptchaProperties` | 验证码类型/长度自定义属性 |
+
+#### common-sms — 阿里云短信
+
+> 位置：`common/common-sms/src/main/java/com/example/common/sms/`
+
+| 子包 | 说明 |
+|------|------|
+| `config/` | 短信自动配置、客户端配置 |
+| `core/dao/` | 短信 DAO 接口与默认实现 |
+| `handler/` | 短信异常处理器 |
+| `utils/` | 短信发送助手 `AliyunSmsHelper` |
+| `properties/` | AccessKey 属性 |
+
+#### common-mail — 邮件服务
+
+> 位置：`common/common-mail/src/main/java/com/example/common/mail/`
+
+| 子包 | 说明 |
+|------|------|
+| `config/` | SMTP / SSL 邮件配置 |
+| `constant/` | 邮件业务类型枚举 |
+| `properties/` | 邮件属性配置 |
+| `utils/` | 邮件发送工具 `MailUtils` |
+
+#### common-deepseek — DeepSeek AI
+
+> 位置：`common/common-deepseek/src/main/java/com/example/common/deepseek/`
+
+| 类 | 说明 |
+|----|------|
+| `DeepSeekProperties` | AI 模型配置属性（API Key、Base URL、Model） |
+| `WebClientConfig` | WebClient 响应式配置 |
+
+#### common-redis — Redis / Redisson
+
+> 位置：`common/common-redis/`（详见上文）
+
+#### common-excel — EasyExcel 封装
+
+> 位置：`common/common-excel/src/main/java/com/example/common/excel/`
+
+| 子包 | 说明 |
+|------|------|
+| `annotation/` | `@CellMerge`（单元格合并）、`@ExcelDictFormat`（字典格式化）、`@ExcelEnumFormat`（枚举格式化） |
+| `convert/` | 自定义转换器（大数字、字典、枚举） |
+| `core/` | 核心组件（监听器、结果封装、下拉选项、合并策略、导出处理器） |
+| `utils/` | 导入导出工具 `ExcelUtil` |
+
+#### common-knife4j — 接口文档
+
+> 位置：`common/common-knife4j/src/main/java/com/example/common/knife4j/`
+
+| 子包 | 说明 |
+|------|------|
+| `config/` | SpringDoc / Knife4j 配置（按模块分组展示） |
+| `config/properties/` | Swagger 自定义属性 |
+| `handler/` | OpenAPI 处理器（自动补充接口元信息） |
+
+#### common-thread — 线程与服务器
+
+> 位置：`common/common-thread/src/main/java/com/example/common/thread/`
+
+| 类 | 说明 |
+|----|------|
+| `AsyncConfig` | 异步线程池配置 |
+| `ThreadPoolConfig` | 普通线程池配置 |
+| `ThreadPoolProperties` | 线程池参数属性 |
+| `VirtualThreadConfig` / `VirtualThreadUtils` | 虚拟线程配置与工具（JDK 21 新特性） |
+| `UndertowConfig` | Undertow 高性能服务器配置 |
+| `ApplicationConfig` | 应用级综合配置 |
+
+#### common-file — 文件工具
+
+> 位置：`common/common-file/src/main/java/com/example/common/file/`
+
+包含 `FileUtils`（文件操作）、`MimeTypeUtils`（MIME 类型判断）、`ServletUtils`（Servlet 请求相关）。
+
+#### common-ssl — HTTPS 配置
+
+> 位置：`common/common-ssl/src/main/java/com/example/common/ssl/`
+
+包含 `HttpsProperties`（证书路径/密码配置）和 `HttpsConfig`（自动 HTTPS 配置）。
+
+#### common-security — 安全配置
+
+> 位置：`common/common-security/src/main/java/com/example/common/security/`
+
+包含 `SecurityConfig` 和 `SecurityProperties`（自定义排除路径等安全属性）。
+
+#### common-tencent — 腾讯地图
+
+> 位置：`common/common-tencent/src/main/java/com/example/common/tencent/`
+
+包含 `TencentDWProperties`（Key 配置）和 `TencentDWEnum`（WebService 接口枚举）。
+
+---
+
+### 业务模块详解
 
 #### system — 系统配置模块
 
 > 位置：`system/src/main/java/com/example/system/`
 
-| 子包 | 说明 |
-|------|------|
+| 类 | 说明 |
+|----|------|
 | `config/SaTokenConfig.java` | Sa-Token 路由拦截白名单配置 |
 | `exception/SaTokenExceptionHandler.java` | Sa-Token 认证异常统一处理 |
 
@@ -175,47 +385,56 @@ auth (启动模块) ──┬─> common-utils ─┬─> api ──> common
 
 | 子包 | 说明 |
 |------|------|
-| `bloomFilter/` | 布隆过滤器配置（`BloomFilterConfig`） |
+| `bloomFilter/` | 布隆过滤器配置 `BloomFilterConfig` |
 | `consumer/` | `JYUserConsumerService` — RocketMQ 消息消费者示例 |
 | `controller/` | `UserController`（用户 CRUD）、`CalculateController`（Python FastAPI 跨语言调用） |
 | `mapper/` | `UserMapper` + `UserTypeMapper`（MyBatis-Plus 数据访问层） |
 | `pojo/Do/` | 领域对象（`UserDo`、`UserTypeDo`） |
-| `pojo/dto/` | 数据传输对象（用户查询、注册、更新、FastAPI 参数） |
-| `pojo/vo/` | 视图对象（用户详情、FastAPI 响应） |
-| `service/` | `UserService`/`PythonService` 接口及实现 |
+| `pojo/dto/user/` | 用户 DTO（查询、注册、更新） |
+| `pojo/dto/fastApi/` | FastAPI 参数 DTO |
+| `pojo/vo/user/` | 用户视图对象 |
+| `pojo/vo/fastApi/` | FastAPI 响应视图对象 |
+| `service/` | `UserService` / `PythonService` 接口及实现 |
 
-#### modules/log — 日志管理模块
+#### modules/log-api — 日志管理模块
 
-> 位置：`modules/log/src/main/java/com/example/log/`
+> 位置：`modules/log-api/src/main/java/com/example/logApi/`
 
 | 子包 | 说明 |
 |------|------|
 | `controller/` | `SystemLogController`（系统日志查询）、`EventLogController`（事件日志查询） |
 | `mapper/` | `SystemLogMapper` + `EventLogMapper`（MyBatis-Plus 数据访问层） |
 | `pojo/Do/` | `SystemLogDo` 系统日志领域对象 |
-| `pojo/dto/systemLog/` | `GetSystemLogPageDto`、`SystemLogDto` 数据传输对象 |
-| `pojo/dto/eventLog/` | `GetEventLogPageListDto` 事件日志查询 DTO |
-| `pojo/vo/systemLog/` | `SystemLogVo` 系统日志视图对象 |
-| `pojo/vo/eventLog/` | `GetEventLogPageListVo`、`MostPopularAreaVO` 事件日志视图对象 |
+| `pojo/dto/systemLog/` | 系统日志查询/录入 DTO |
+| `pojo/dto/eventLog/` | 事件日志查询 DTO |
+| `pojo/vo/systemLog/` | 系统日志视图对象 |
+| `pojo/vo/eventLog/` | 事件日志视图对象（含热门区域统计） |
 | `service/` | `SystemLogService`、`EventLogService`、`EventLogForUtilServiceImpl` 接口及实现 |
 
-#### modules/common-utils — 通用工具模块
+#### modules/utils-api — 通用工具 API 模块
 
-> 位置：`modules/common-utils/src/main/java/com/example/utilsApi/`
+> 位置：`modules/utils-api/src/main/java/com/example/apiUtils/`
 
 | 子包 | Controller / Service | 功能 |
 |------|---------------------|------|
 | `AIChat/controller/` | `AIController` | DeepSeek AI 对话接口 |
 | `AIChat/service/` | `AIService` / `AIServiceImpl` | AI 对话业务逻辑 |
+| `AIChat/dto/` | `ChatRequest` | AI 请求 DTO |
+| `AIChat/vo/` | `ChatResponse` | AI 响应视图对象 |
 | `captcha/controller/` | `CaptchaController` | 基础字符验证码 |
 | | `MathCaptchaController` | 数学计算验证码 |
 | | `LineCaptchaController` | 线段干扰验证码 |
 | | `CircleCaptchaController` | 圆圈干扰验证码 |
 | | `ShearCaptchaController` | 扭曲干扰验证码 |
+| `captcha/service/` | 对应 Service 接口及 Impl | 各类验证码生成逻辑 |
 | `sms/controller/` | `SmsController` | 阿里云短信验证码发送 |
+| `sms/service/` | `SmsService` / `SmsServiceImpl` | 短信发送业务逻辑 |
 | `email/controller/` | `EmailController` | 邮箱验证码发送（支持 HTML 模板） |
+| `email/service/` | `EmailService` / `EmailServiceImpl` | 邮件发送业务逻辑 |
+| `email/util/` | `EmailTemplateUtil` | 邮件 HTML 模板渲染工具 |
 | `ip/controller/` | `IPController` | IP 地理定位查询 |
 | `tencentDWF/controller/` | `TencentDWFController` | 腾讯地图 IP 地理定位 |
+| `tencentDWF/service/` | `TencentDWFService` / `TencentDWFServiceImpl` | 腾讯地图调用逻辑 |
 | `upload/` | `FileUploadController` | 文件上传（阿里云 OSS） |
 | `rocketmq/` | `MessageSendController` / `ConsumerService` / `ProducerService` | RocketMQ 消息发送与消费 |
 
@@ -252,10 +471,10 @@ sa-token:
   jwt-secret-key: your-secret    # JWT 签名密钥
 ```
 
-- **登录用户模型**：`LoginUserDO` 封装用户 ID、权限等信息
+- **登录用户模型**：`LoginUserDO`（`common-satoken` 模块）封装用户 ID、权限等信息
 - **Redis 存储**：Token 存储于 Redis + Redisson，支持分布式会话
 - **权限控制**：通过 `system/config/SaTokenConfig.java` 配置路由拦截白名单
-- **登录助手**：`LoginHelper` 封装登录/登出/获取当前用户操作
+- **登录助手**：`LoginHelper`（`common-satoken` 模块）封装登录/登出/获取当前用户操作
 - **自定义 DAO**：`PlusSaTokenDao` 自定义 Token 持久化
 
 ### 分布式锁
@@ -303,17 +522,17 @@ public R<?> save() { ... }
 
 ### 加密算法
 
-内置多种加解密工具，覆盖主流安全场景：
+内置多种加解密工具，覆盖主流安全场景，代码位于 `common-core/common/utils/encrypt/`：
 
-| 算法 | 工具类 | 用途 |
-|------|--------|------|
-| AES | `AESUtils` / `AESEncrypt` | 对称加密，支持配置密钥/IV（CBC 模式） |
-| MD5 | `Md5Util` | 不可逆散列摘要 |
-| RSA | `RsaUtil` / `RsaUtils` | 非对称加密、签名验签、密钥对生成 |
-| SM2 | `SM2Util` | 国密非对称加密（BouncyCastle） |
-| SM3 | `Sm3Util` | 国密哈希摘要 |
-| SM4 | `Sm4Utils` | 国密对称加密（BouncyCastle） |
-| BCrypt | `PwdUtils` | 密码哈希存储（自适应加盐） |
+| 算法 | 工具类 | 路径 | 用途 |
+|------|--------|------|------|
+| AES | `AESUtils` / `AESEncrypt` | `encrypt/AES/` | 对称加密，支持配置密钥/IV（CBC 模式） |
+| MD5 | `Md5Util` | `encrypt/MD5/` | 不可逆散列摘要 |
+| RSA | `RsaUtil` / `RsaUtils` | `encrypt/RSA/` | 非对称加密、签名验签、密钥对生成 |
+| SM2 | `SM2Util` | `encrypt/SM2/` | 国密非对称加密（BouncyCastle） |
+| SM3 | `Sm3Util` | `encrypt/SM3/` | 国密哈希摘要 |
+| SM4 | `Sm4Utils` | `encrypt/SM4/` | 国密对称加密（BouncyCastle） |
+| BCrypt | `PwdUtils` | `encrypt/` | 密码哈希存储（自适应加盐） |
 
 ### AI 大模型集成
 
@@ -335,7 +554,7 @@ deepseek:
 
 - 支持 WebClient 响应式调用
 - 支持流式对话接口
-- 提供 `AIChatEnum` 枚举管理 AI 相关常量
+- 代码位于 `common-deepseek` 模块
 
 ### 消息服务
 
@@ -358,7 +577,7 @@ spring.mail:
 
 ### 对象存储
 
-通过 `AliOssUtil` 实现阿里云 OSS 文件上传/删除：
+通过 `AliOssUtil`（`common-core/common/utils/oss/`）实现阿里云 OSS 文件上传/删除：
 
 ```java
 @Autowired
@@ -387,7 +606,7 @@ rocketmq:
 
 ### 日志记录
 
-基于 `@Log` 注解 + AOP 切面 + 异步日志服务的操作日志方案：
+基于 `@Log` 注解 + AOP 切面 + 异步日志服务的操作日志方案（代码位于 `common-log` 模块）：
 
 ```java
 @Log(title = "新增用户", businessType = BusinessType.INSERT)
@@ -398,7 +617,7 @@ public R<?> addUser() { ... }
 - `@Log` 注解：支持操作标题、业务类型、操作类型等元数据
 - `LogAspect` 切面：自动拦截标注注解的方法，记录操作日志
 - `AsyncLogService`：异步写入日志，不阻塞业务主流程
-- 系统日志管理：`modules/log` 模块提供系统日志与事件日志的分页查询接口
+- 系统日志管理：`modules/log-api` 模块提供系统日志与事件日志的分页查询接口
 
 ---
 
@@ -421,7 +640,7 @@ public R<?> addUser() { ... }
 | `server.port` | 服务端口（默认 8084） |
 | `server.undertow.*` | Undertow 容器参数 |
 | `server.ssl.*` | HTTPS 证书配置（默认关闭） |
-| `spring.threads.virtual` | 虚拟线程开关（默认开启） |
+| `spring.threads.virtual` | 虚拟线程开关（默认开启，JDK 21 新特性） |
 | `spring.datasource.*` | MySQL HikariCP 连接池 |
 | `spring.data.redis.*` | Redis Lettuce 连接池 |
 | `spring.servlet.multipart.*` | 文件上传大小限制 |
@@ -513,10 +732,10 @@ mvn spring-boot:run
 | `http://localhost:8084/v3/api-docs` | OpenAPI JSON 规范 |
 
 文档分组：
-- **common-utils** — 通用接口（验证码、短信、邮件、AI、定位、上传、MQ）
+- **utils-api** — 通用接口（验证码、短信、邮件、AI、定位、上传、MQ）
 - **Auth** — 认证接口（密码登录、短信登录）
 - **user** — 业务接口（用户管理、跨语言调用）
-- **log** — 日志接口（系统日志、事件日志查询）
+- **log-api** — 日志接口（系统日志、事件日志查询）
 
 ---
 
@@ -524,34 +743,36 @@ mvn spring-boot:run
 
 | 想找什么 | 文件位置 |
 |---------|---------|
-| 统一返回体 | `common/core/domain/R.java` |
-| 全局异常处理 | `common/web/handler/GlobalExceptionHandler.java` |
-| Sa-Token 路由白名单 | `system/config/SaTokenConfig.java` |
-| 登录入口（密码） | `auth/controller/PasswordLoginController.java` |
-| 登录入口（短信） | `auth/controller/SmsLoginController.java` |
-| Sa-Token 核心配置 | `common/saToken/config/SaTokenConfiguration.java` |
-| 登录助手 | `common/saToken/utils/LoginHelper.java` |
-| 用户 CRUD | `modules/user/controller/UserController.java` |
-| AI 对话接口 | `modules/common-utils/AIChat/controller/AIController.java` |
-| 验证码接口 | `modules/common-utils/captcha/controller/` |
-| 短信接口 | `modules/common-utils/sms/controller/SmsController.java` |
-| 邮件接口 | `modules/common-utils/email/controller/EmailController.java` |
-| IP 定位接口 | `modules/common-utils/ip/controller/IPController.java` |
-| 文件上传接口 | `modules/common-utils/upload/FileUploadController.java` |
-| RocketMQ 示例 | `modules/common-utils/rocketmq/MessageSendController.java` |
-| 系统日志接口 | `modules/log/controller/SystemLogController.java` |
-| 事件日志接口 | `modules/log/controller/EventLogController.java` |
-| 操作日志注解 | `common/log/annotation/Log.java` |
-| 分布式锁 | `@Lock4j` 注解 + `common/redis/` |
-| 接口限流 | `common/ratelimiter/annotation/RateLimiter.java` |
-| 幂等性防重 | `common/idempotent/annotation/RepeatSubmit.java` |
-| 加密工具汇总 | `common/core/utils/encrypt/EncryptUtils.java` |
-| Redis 工具 | `common/redis/utils/RedisUtils.java` |
-| IP 定位工具 | `common/core/utils/ip/AddressUtils.java` |
-| 布隆过滤器 | `common/bloomFilter/BloomFilterUtil.java` |
-| Excel 工具 | `common/excel/utils/ExcelUtil.java` |
-| XSS 过滤 | `common/web/filter/XssFilter.java` |
-| 主启动类 | `auth/SaTokenApplication.java` |
+| 统一返回体 | `common/common-core/.../core/domain/R.java` |
+| 全局异常处理 | `common/common-web/.../handler/GlobalExceptionHandler.java` |
+| Sa-Token 路由白名单 | `system/.../config/SaTokenConfig.java` |
+| 登录入口（密码） | `auth/.../controller/PasswordLoginController.java` |
+| 登录入口（短信） | `auth/.../controller/SmsLoginController.java` |
+| Sa-Token 核心配置 | `common/common-satoken/.../config/SaTokenConfiguration.java` |
+| 登录助手 | `common/common-satoken/.../utils/LoginHelper.java` |
+| 用户 CRUD | `modules/user/.../controller/UserController.java` |
+| AI 对话接口 | `modules/utils-api/.../AIChat/controller/AIController.java` |
+| 验证码接口 | `modules/utils-api/.../captcha/controller/` |
+| 短信接口 | `modules/utils-api/.../sms/controller/SmsController.java` |
+| 邮件接口 | `modules/utils-api/.../email/controller/EmailController.java` |
+| IP 定位接口 | `modules/utils-api/.../ip/controller/IPController.java` |
+| 文件上传接口 | `modules/utils-api/.../upload/FileUploadController.java` |
+| RocketMQ 示例 | `modules/utils-api/.../rocketmq/MessageSendController.java` |
+| 系统日志接口 | `modules/log-api/.../controller/SystemLogController.java` |
+| 事件日志接口 | `modules/log-api/.../controller/EventLogController.java` |
+| 操作日志注解 | `common/common-log/.../annotation/Log.java` |
+| 分布式锁 | `@Lock4j` 注解（lock4j-redisson-starter） |
+| 接口限流 | `common/common-ratelimiter/.../annotation/RateLimiter.java` |
+| 幂等性防重 | `common/common-idempotent/.../annotation/RepeatSubmit.java` |
+| 加密工具汇总 | `common/common-core/.../utils/encrypt/EncryptUtils.java` |
+| Redis 工具 | `common/common-redis/.../utils/RedisUtils.java` |
+| IP 定位工具 | `common/common-core/.../utils/ip/AddressUtils.java` |
+| 布隆过滤器 | `common/common-core/.../utils/bloomFilter/BloomFilterUtil.java` |
+| Excel 工具 | `common/common-excel/.../utils/ExcelUtil.java` |
+| XSS 过滤 | `common/common-web/.../filter/XssFilter.java` |
+| MyBatis-Plus 增强 | `common/common-mybatisPlus/.../mapper/BaseMapperPlus.java` |
+| 虚拟线程配置 | `common/common-thread/.../VirtualThreadConfig.java` |
+| 主启动类 | `auth/.../SaTokenApplication.java` |
 | 主配置文件 | `auth/src/main/resources/application.yml` |
 
 ---
