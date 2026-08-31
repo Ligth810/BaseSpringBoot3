@@ -13,10 +13,7 @@
         <module>common</module>
         <module>system</module>
         <module>modules</module>
-        <module>modules/user</module>
         <module>auth</module>
-        <module>modules/log</module>
-        <module>modules/common-utils</module>
     </modules>
 
     <parent>

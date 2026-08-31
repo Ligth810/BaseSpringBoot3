@@ -12,6 +12,19 @@
     <groupId>com.example</groupId>
     <artifactId>modules</artifactId>
     <packaging>pom</packaging>
+    <modules>
+        <module>utils-api</module>
+        <module>log-api</module>
+        <module>user</module>
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.example.common-bom</groupId>
+            <artifactId>common-bom</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+    </dependencies>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
