@@ -1,9 +1,9 @@
-package com.example.utilsApi.tencentDWF.controller;
+package com.example.apiUtils.tencentDWF.controller;
 
-import com.example.utilsApi.tencentDWF.service.TencentDWFService;
-import com.example.utilsApi.tencentDWF.vo.TencentDWFWVo;
-import com.example.utilsApi.tencentDWF.vo.TencentDWResponse;
-import com.example.utilsApi.tencentDWF.vo.TencentDWVo;
+import com.example.apiUtils.tencentDWF.service.TencentDWFService;
+import com.example.apiUtils.tencentDWF.vo.TencentDWFWVo;
+import com.example.apiUtils.tencentDWF.vo.TencentDWResponse;
+import com.example.apiUtils.tencentDWF.vo.TencentDWVo;
 import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

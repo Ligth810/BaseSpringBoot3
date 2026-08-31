@@ -1,8 +1,8 @@
-package com.example.utilsApi.tencentDWF.service;
+package com.example.apiUtils.tencentDWF.service;
 
-import com.example.utilsApi.tencentDWF.vo.TencentDWFWVo;
-import com.example.utilsApi.tencentDWF.vo.TencentDWResponse;
-import com.example.utilsApi.tencentDWF.vo.TencentDWVo;
+import com.example.apiUtils.tencentDWF.vo.TencentDWFWVo;
+import com.example.apiUtils.tencentDWF.vo.TencentDWResponse;
+import com.example.apiUtils.tencentDWF.vo.TencentDWVo;
 import com.example.common.core.domain.R;
 
 public interface TencentDWFService {

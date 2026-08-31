@@ -1,12 +1,12 @@
-package com.example.utilsApi.tencentDWF.service.impl;
+package com.example.apiUtils.tencentDWF.service.impl;
 
-import com.example.utilsApi.tencentDWF.service.TencentDWFService;
-import com.example.utilsApi.tencentDWF.vo.TencentDWFWVo;
-import com.example.utilsApi.tencentDWF.vo.TencentDWResponse;
-import com.example.utilsApi.tencentDWF.vo.TencentDWVo;
+import com.example.apiUtils.tencentDWF.service.TencentDWFService;
+import com.example.apiUtils.tencentDWF.vo.TencentDWFWVo;
+import com.example.apiUtils.tencentDWF.vo.TencentDWResponse;
+import com.example.apiUtils.tencentDWF.vo.TencentDWVo;
 import com.example.common.core.domain.R;
-import com.example.common.tencentDW.TencentDWEnum;
-import com.example.common.tencentDW.TencentDWProperties;
+import com.example.common.tencent.TencentDWEnum;
+import com.example.common.tencent.TencentDWProperties;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Resource;

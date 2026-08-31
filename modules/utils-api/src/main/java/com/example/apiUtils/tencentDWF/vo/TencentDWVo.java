@@ -1,4 +1,4 @@
-package com.example.utilsApi.tencentDWF.vo;
+package com.example.apiUtils.tencentDWF.vo;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;

@@ -1,4 +1,4 @@
-package com.example.common.tencentDW;
+package com.example.common.tencent;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
