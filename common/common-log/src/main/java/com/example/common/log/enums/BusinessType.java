@@ -10,6 +10,11 @@ public enum BusinessType {
     OTHER,
 
     /**
+     * 登录
+     */
+    LOGIN,
+
+    /**
      * 查询
      */
     SELECT,

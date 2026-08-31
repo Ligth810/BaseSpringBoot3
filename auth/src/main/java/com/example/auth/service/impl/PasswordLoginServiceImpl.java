@@ -69,7 +69,7 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         user.setLastLoginTime(new Date());
         userMapper.updateById(user);
         VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
-            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "账密登录系统";
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "通过账密登录系统";
             LogUtil.eventLog(loginUser, LogTypeEnum.LOGIN.getType(), logStr, LogRateEnum.INFO.getRate());
         });
         // 返回 Token 信息
@@ -121,6 +121,10 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         // 更新最后登录时间
         user.setLastLoginTime(new Date());
         userMapper.updateById(user);
+        VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "通过账密登录系统";
+            LogUtil.eventLog(loginUser, LogTypeEnum.LOGIN.getType(), logStr, LogRateEnum.INFO.getRate());
+        });
         return R.ok(MsgEnum.LOGIN_SUCCESS.getMsg(), StpUtil.getTokenInfo());    //  StpUtil.getTokenValue();
     }
 }

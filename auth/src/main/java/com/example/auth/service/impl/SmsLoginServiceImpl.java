@@ -3,12 +3,17 @@ package com.example.auth.service.impl;
 import cn.dev33.satoken.stp.StpUtil;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.*;
+import com.example.common.core.utils.DateUtils;
+import com.example.common.log.enums.LogRateEnum;
+import com.example.common.log.enums.LogTypeEnum;
+import com.example.common.log.util.LogUtil;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.satoken.utils.LoginHelper;
 import com.example.common.core.utils.BeanCopyUtils;
 import com.example.auth.service.SmsLoginService;
 import com.example.auth.utils.PhoneLoginUtil;
+import com.example.common.thread.VirtualThreadUtils;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
 import com.example.auth.dto.PhoneLoginDto;
@@ -71,6 +76,10 @@ public class SmsLoginServiceImpl implements SmsLoginService {
         Date now = new Date();
         user.setLastLoginTime(now);
         userMapper.updateById(user);
+        VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "通过手机号登录系统";
+            LogUtil.eventLog(loginUser, LogTypeEnum.LOGIN.getType(), logStr, LogRateEnum.INFO.getRate());
+        });
         return R.ok(MsgEnum.LOGIN_SUCCESS.getMsg(), StpUtil.getTokenInfo());
     }
 }

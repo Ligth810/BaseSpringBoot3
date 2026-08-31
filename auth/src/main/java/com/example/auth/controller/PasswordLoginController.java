@@ -29,19 +29,21 @@ public class PasswordLoginController {
 
      @PostMapping("/login")
      @Operation(summary = "用户登录")
+     @Log(title = "用户登录", businessType = BusinessType.LOGIN, logRate = LogRateEnum.INFO)
      public R<String> passwordLogin(@Valid @RequestBody PasswordLoginDto dto) {
          return passwordLoginService.passwordLogin(dto);
      }
 
     @PostMapping("/simpleLogin")
     @Operation(summary = "用户登录（简单模式）")
-    @Log(title = "用户登录", businessType = BusinessType.OTHER, logRate = LogRateEnum.WARN)
+    @Log(title = "用户登录", businessType = BusinessType.LOGIN, logRate = LogRateEnum.INFO)
     public R<String> simpleLogin(String username, String password) {
         return passwordLoginService.simpleLogin(username, password);
     }
 
     @PostMapping("/getLineCaptcha")
     @Operation(summary = "获取线段干扰验证码（图片流方式）")
+    @Log(title = "获取线段干扰验证码（图片流方式）", businessType = BusinessType.OTHER, logRate = LogRateEnum.INFO)
     public void getLineCaptchaStream(HttpServletResponse response) {
         lineCaptchaService.getLineCaptchaStream(response);
     }
