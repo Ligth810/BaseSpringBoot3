@@ -2,7 +2,6 @@ package com.example.logApi.pojo.vo.systemLog;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-
 import java.io.Serializable;
 import java.util.Date;
 
