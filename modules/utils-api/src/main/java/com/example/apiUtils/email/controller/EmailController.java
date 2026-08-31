@@ -1,10 +1,10 @@
-package com.example.utilsApi.email.controller;
+package com.example.apiUtils.email.controller;
 
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.extra.mail.MailException;
-import com.example.utilsApi.email.EmailDto.SendEmailCodeDto;
-import com.example.utilsApi.email.service.EmailService;
-import com.example.common.email.utils.MailUtils;
+import com.example.apiUtils.email.EmailDto.SendEmailCodeDto;
+import com.example.apiUtils.email.service.EmailService;
+import com.example.common.mail.utils.MailUtils;
 import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

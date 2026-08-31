@@ -1,4 +1,4 @@
-package com.example.utilsApi.upload;
+package com.example.apiUtils.upload;
 
 import com.example.common.core.domain.R;
 import com.example.common.core.utils.oss.AliOssUtil;

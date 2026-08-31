@@ -1,14 +1,14 @@
-package com.example.utilsApi.email.service.impl;
+package com.example.apiUtils.email.service.impl;
 
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
-import com.example.utilsApi.email.EmailDto.SendEmailCodeDto;
-import com.example.utilsApi.email.service.EmailService;
-import com.example.utilsApi.email.util.EmailTemplateUtil;
+import com.example.apiUtils.email.EmailDto.SendEmailCodeDto;
+import com.example.apiUtils.email.service.EmailService;
+import com.example.apiUtils.email.util.EmailTemplateUtil;
 import com.example.common.core.domain.R;
-import com.example.common.email.constant.EmailBusinessType;
-import com.example.common.email.utils.MailUtils;
-import com.example.common.file.Constants;
+import com.example.common.mail.constant.EmailBusinessType;
+import com.example.common.mail.utils.MailUtils;
+import com.example.common.core.constant.Constants;
 import com.example.common.redis.utils.RedisUtils;
 import org.springframework.stereotype.Service;
 import java.time.Duration;

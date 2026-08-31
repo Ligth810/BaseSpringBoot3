@@ -1,6 +1,6 @@
-package com.example.utilsApi.email.util;
+package com.example.apiUtils.email.util;
 
-import com.example.common.email.constant.EmailBusinessType;
+import com.example.common.mail.constant.EmailBusinessType;
 import com.example.common.core.enums.KeysEnum;
 
 public class EmailTemplateUtil {

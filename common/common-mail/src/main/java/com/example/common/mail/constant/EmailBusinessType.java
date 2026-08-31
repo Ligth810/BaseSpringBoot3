@@ -1,4 +1,4 @@
-package com.example.common.email.constant;
+package com.example.common.mail.constant;
 
 /**
  * 邮件业务类型常量
