@@ -1,6 +1,6 @@
-package com.example.utilsApi.AIChat.service;
+package com.example.apiUtils.AIChat.service;
 
-import com.example.utilsApi.AIChat.vo.ChatResponse;
+import com.example.apiUtils.AIChat.vo.ChatResponse;
 
 public interface AIService {
 

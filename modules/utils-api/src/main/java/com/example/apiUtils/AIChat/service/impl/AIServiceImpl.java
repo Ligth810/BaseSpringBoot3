@@ -1,8 +1,8 @@
-package com.example.utilsApi.AIChat.service.impl;
+package com.example.apiUtils.AIChat.service.impl;
 
-import com.example.utilsApi.AIChat.dto.ChatRequest;
-import com.example.utilsApi.AIChat.service.AIService;
-import com.example.utilsApi.AIChat.vo.ChatResponse;
+import com.example.apiUtils.AIChat.dto.ChatRequest;
+import com.example.apiUtils.AIChat.service.AIService;
+import com.example.apiUtils.AIChat.vo.ChatResponse;
 import com.example.common.deepseek.DeepSeekProperties;
 import com.example.common.core.enums.AIChatEnum;
 import jakarta.annotation.Resource;

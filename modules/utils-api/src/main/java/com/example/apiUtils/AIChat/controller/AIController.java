@@ -1,7 +1,7 @@
-package com.example.utilsApi.AIChat.controller;
+package com.example.apiUtils.AIChat.controller;
 
-import com.example.utilsApi.AIChat.service.AIService;
-import com.example.utilsApi.AIChat.vo.ChatResponse;
+import com.example.apiUtils.AIChat.service.AIService;
+import com.example.apiUtils.AIChat.vo.ChatResponse;
 import com.example.common.deepseek.DeepSeekProperties;
 import io.github.pigmesh.ai.deepseek.core.DeepSeekClient;
 import io.github.pigmesh.ai.deepseek.core.chat.ChatCompletionRequest;
