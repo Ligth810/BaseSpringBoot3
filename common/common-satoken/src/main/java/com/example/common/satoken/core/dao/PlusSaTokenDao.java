@@ -1,11 +1,10 @@
-package com.example.common.saToken.core.dao;
+package com.example.common.satoken.core.dao;
 
 import cn.dev33.satoken.dao.auto.SaTokenDaoBySessionFollowObject;
 import cn.dev33.satoken.util.SaFoxUtil;
 import com.example.common.redis.utils.RedisUtils;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;

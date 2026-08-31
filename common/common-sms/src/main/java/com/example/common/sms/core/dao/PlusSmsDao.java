@@ -2,7 +2,6 @@ package com.example.common.sms.core.dao;
 
 import com.example.common.core.constant.GlobalConstants;
 import com.example.common.redis.utils.RedisUtils;
-
 import java.time.Duration;
 
 /**

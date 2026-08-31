@@ -9,7 +9,7 @@
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
-    <groupId>org.example.auth</groupId>
+    <groupId>com.example.auth</groupId>
     <artifactId>auth</artifactId>
 
     <properties>
@@ -20,34 +20,24 @@
     <dependencies>
         <dependency>
             <groupId>com.example</groupId>
-            <artifactId>common</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>com.example</groupId>
             <artifactId>system</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.example</groupId>
-            <artifactId>api</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.example.user</groupId>
+            <groupId>com.example.user</groupId>
             <artifactId>user</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>org.example.log</groupId>
-            <artifactId>log</artifactId>
+            <groupId>com.example.log-api</groupId>
+            <artifactId>log-api</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>org.example.common-utils</groupId>
-            <artifactId>common-utils</artifactId>
+            <groupId>com.example.api-utils</groupId>
+            <artifactId>utils-api</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>

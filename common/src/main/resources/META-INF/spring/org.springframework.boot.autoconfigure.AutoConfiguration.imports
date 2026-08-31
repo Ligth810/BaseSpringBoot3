@@ -1,4 +1,0 @@
-com.example.common.sms.config.SmsAutoConfiguration
-com.example.common.knife4j.config.SpringDocConfig
-com.example.common.idempotent.config.IdempotentConfig
-com.example.common.ratelimiter.config.RateLimiterConfig

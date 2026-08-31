@@ -3,7 +3,7 @@ package com.example.auth.utils;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.KeysEnum;
 import com.example.common.core.enums.SystemEnums;
-import com.example.common.file.Constants;
+import com.example.common.core.constant.Constants;
 import com.example.common.redis.utils.RedisUtils;
 import java.time.Duration;
 
