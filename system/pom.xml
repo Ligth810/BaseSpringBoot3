@@ -19,8 +19,8 @@
     </properties>
     <dependencies>
         <dependency>
-            <groupId>com.example</groupId>
-            <artifactId>common</artifactId>
+            <groupId>com.example.common-bom</groupId>
+            <artifactId>common-bom</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
