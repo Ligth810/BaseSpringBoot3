@@ -20,8 +20,6 @@ public class UserFun {
     }
     /**
      * 新建Cookie对象(无加密，根路径)
-     * @最后修改人	方安伦
-     * @修改时间	2014-12-12 下午3:12:38
      * @param name
      * @param value
      * @return
@@ -44,8 +42,6 @@ public class UserFun {
 
     /**
      * 获取一定位数的随机字符串(A-z0-9)
-     * @最后修改人	方安伦
-     * @修改时间	2014-12-22 下午3:58:20
      * @param len
      * @return
      */
