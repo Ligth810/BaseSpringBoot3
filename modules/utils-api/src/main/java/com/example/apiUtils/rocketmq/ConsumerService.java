@@ -1,4 +1,4 @@
-package com.example.utilsApi.rocketmq;
+package com.example.apiUtils.rocketmq;
 
 import org.apache.rocketmq.spring.annotation.ConsumeMode;
 import org.apache.rocketmq.spring.annotation.MessageModel;

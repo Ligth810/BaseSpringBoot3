@@ -1,10 +1,10 @@
-package com.example.utilsApi.captcha.service.impl;
+package com.example.apiUtils.captcha.service.impl;
 
 import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.CircleCaptcha;
-import com.example.utilsApi.captcha.service.CircleCaptchaService;
+import com.example.apiUtils.captcha.service.CircleCaptchaService;
 import com.example.common.core.domain.R;
-import com.example.common.file.Constants;
+import com.example.common.core.constant.Constants;
 import com.example.common.redis.utils.RedisUtils;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Service;

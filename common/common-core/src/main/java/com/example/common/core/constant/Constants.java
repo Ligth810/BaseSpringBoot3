@@ -1,4 +1,4 @@
-package com.example.common.file;
+package com.example.common.core.constant;
 
 /**
  * 通用常量信息

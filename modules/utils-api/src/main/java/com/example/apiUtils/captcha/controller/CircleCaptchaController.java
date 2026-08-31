@@ -1,6 +1,6 @@
-package com.example.utilsApi.captcha.controller;
+package com.example.apiUtils.captcha.controller;
 
-import com.example.utilsApi.captcha.service.CircleCaptchaService;
+import com.example.apiUtils.captcha.service.CircleCaptchaService;
 import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

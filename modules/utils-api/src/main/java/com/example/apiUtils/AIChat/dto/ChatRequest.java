@@ -1,4 +1,4 @@
-package com.example.utilsApi.AIChat.dto;
+package com.example.apiUtils.AIChat.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;

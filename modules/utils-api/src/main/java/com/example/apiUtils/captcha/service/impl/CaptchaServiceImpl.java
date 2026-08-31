@@ -1,17 +1,17 @@
-package com.example.utilsApi.captcha.service.impl;
+package com.example.apiUtils.captcha.service.impl;
 
 import cn.hutool.captcha.AbstractCaptcha;
 import cn.hutool.captcha.generator.CodeGenerator;
 import cn.hutool.core.util.RandomUtil;
-import com.example.utilsApi.captcha.service.CaptchaService;
+import com.example.apiUtils.captcha.service.CaptchaService;
 import com.example.common.captcha.CaptchaProperties;
 import com.example.common.core.constant.GlobalConstants;
 import com.example.common.core.domain.R;
 import com.example.common.core.exception.ServiceException;
-import com.example.common.email.properties.MailProperties;
-import com.example.common.email.utils.MailUtils;
+import com.example.common.mail.properties.MailProperties;
+import com.example.common.mail.utils.MailUtils;
 import com.example.common.core.enums.CaptchaType;
-import com.example.common.file.Constants;
+import com.example.common.core.constant.Constants;
 import com.example.common.ratelimiter.annotation.RateLimiter;
 import com.example.common.ratelimiter.enums.LimitType;
 import com.example.common.redis.utils.RedisUtils;

@@ -1,4 +1,4 @@
-package com.example.utilsApi.captcha.service;
+package com.example.apiUtils.captcha.service;
 
 import com.example.common.core.domain.R;
 import jakarta.servlet.http.HttpServletResponse;

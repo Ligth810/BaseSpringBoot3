@@ -1,7 +1,7 @@
-package com.example.utilsApi.captcha.controller;
+package com.example.apiUtils.captcha.controller;
 
 import cn.dev33.satoken.annotation.SaIgnore;
-import com.example.utilsApi.captcha.service.CaptchaService;
+import com.example.apiUtils.captcha.service.CaptchaService;
 import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
