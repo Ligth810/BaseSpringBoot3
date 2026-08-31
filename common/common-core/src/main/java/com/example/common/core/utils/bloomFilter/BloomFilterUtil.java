@@ -1,23 +1,20 @@
 package com.example.common.core.utils.bloomFilter;
 
-import jakarta.annotation.Resource;
+import com.example.common.core.utils.SpringUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RBloomFilter;
 import org.redisson.api.RedissonClient;
-import org.springframework.stereotype.Component;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
 @Slf4j
-@Component
 public class BloomFilterUtil {
 
-    @Resource
-    private RedissonClient redissonClient;
+    private static final RedissonClient CLIENT = SpringUtils.getBean(RedissonClient.class);
 
-    private final Map<String, RBloomFilter<String>> bloomFilterMap = new HashMap<>();
+    private static final Map<String, RBloomFilter<String>> bloomFilterMap = new HashMap<>();
 
     /**
      * 创建布隆过滤器
@@ -26,18 +23,18 @@ public class BloomFilterUtil {
      * @param expectedInsertions 预测插入数量
      * @param falsePositiveRate  误判率
      */
-    public <T> RBloomFilter<T> create(String filterName, long expectedInsertions, double falsePositiveRate) {
+    public static <T> RBloomFilter<T> create(String filterName, long expectedInsertions, double falsePositiveRate) {
         if (filterName == null || filterName.isEmpty()) {
             return initBloomFilter(expectedInsertions, falsePositiveRate);
         }
-        RBloomFilter<T> bloomFilter = redissonClient.getBloomFilter(filterName);
+        RBloomFilter<T> bloomFilter = CLIENT.getBloomFilter(filterName);
         bloomFilter.tryInit(expectedInsertions, falsePositiveRate);
         return bloomFilter;
     }
 
     // 初始化布隆过滤器
-    public <T> RBloomFilter<T> initBloomFilter(long expectedInsertions, double falseProbability) {
-        RBloomFilter<T> bloomFilter = redissonClient.getBloomFilter(BloomFilterEnums.SYSTEM.getKey());
+    public static <T> RBloomFilter<T> initBloomFilter(long expectedInsertions, double falseProbability) {
+        RBloomFilter<T> bloomFilter = CLIENT.getBloomFilter(BloomFilterEnums.SYSTEM.getKey());
         bloomFilter.tryInit(expectedInsertions, falseProbability);
         return bloomFilter;
     }
@@ -45,8 +42,8 @@ public class BloomFilterUtil {
     /**
      * 删除布隆过滤器（慎用，会清空所有数据）
      */
-    public void delete(String filterName) {
-        RBloomFilter<?> filter = redissonClient.getBloomFilter(filterName);
+    public static void delete(String filterName) {
+        RBloomFilter<?> filter = CLIENT.getBloomFilter(filterName);
         filter.delete();
         log.warn("布隆过滤器 [{}] 已被删除", filterName);
     }
@@ -57,9 +54,9 @@ public class BloomFilterUtil {
      * @param filterName 过滤器名称
      * @return true-存在，false-不存在
      */
-    public boolean exists(String filterName) {
+    public static boolean exists(String filterName) {
         try {
-            RBloomFilter<Object> bloomFilter = redissonClient.getBloomFilter(filterName);
+            RBloomFilter<Object> bloomFilter = CLIENT.getBloomFilter(filterName);
             return bloomFilter.isExists();
         } catch (Exception e) {
             log.error("检查布隆过滤器是否存在异常: {}", filterName, e);
@@ -73,7 +70,7 @@ public class BloomFilterUtil {
      *
      * @param dataProviders 数据提供者映射，key为枚举，value为数据提供函数
      */
-    public void initAllBloomFilters(Map<BloomFilterEnums, Supplier<List<String>>> dataProviders) {
+    public static void initAllBloomFilters(Map<BloomFilterEnums, Supplier<List<String>>> dataProviders) {
         log.info("开始初始化所有布隆过滤器，共 {} 个", dataProviders.size());
         for (Map.Entry<BloomFilterEnums, Supplier<List<String>>> entry : dataProviders.entrySet()) {
             BloomFilterEnums enumConfig = entry.getKey();
@@ -88,15 +85,15 @@ public class BloomFilterUtil {
      * @param enumConfig  布隆过滤器枚举配置
      * @param dataSupplier 数据提供者
      */
-    private void initSingleBloomFilter(BloomFilterEnums enumConfig, Supplier<List<String>> dataSupplier) {
+    private static void initSingleBloomFilter(BloomFilterEnums enumConfig, Supplier<List<String>> dataSupplier) {
         String filterName = enumConfig.getKey();
         // 1. 检查并删除已存在的过滤器
-        RBloomFilter<String> existingFilter = redissonClient.getBloomFilter(filterName);
+        RBloomFilter<String> existingFilter = CLIENT.getBloomFilter(filterName);
         if (existingFilter.isExists()) {
             existingFilter.delete();
         }
         // 2. 创建新的布隆过滤器
-        RBloomFilter<String> bloomFilter = redissonClient.getBloomFilter(filterName);
+        RBloomFilter<String> bloomFilter = CLIENT.getBloomFilter(filterName);
         bloomFilter.tryInit(enumConfig.getExpectedInsertions(), enumConfig.getFalseProbability());
         // 3. 加载数据
         List<String> dataList = dataSupplier.get();

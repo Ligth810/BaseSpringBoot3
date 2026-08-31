@@ -15,9 +15,6 @@ import java.util.List;
 public class BloomFilterConfig {
 
     @Resource
-    private BloomFilterUtil bloomFilterUtil;
-
-    @Resource
     private UserMapper userMapper;
 
     /**
@@ -33,7 +30,7 @@ public class BloomFilterConfig {
     }
 
     private void initUserBloomFilter() {
-        RBloomFilter<String> bloomFilter = bloomFilterUtil.create(BloomFilterEnums.USER.getKey(), BloomFilterEnums.USER.getExpectedInsertions(), BloomFilterEnums.USER.getFalseProbability());
+        RBloomFilter<String> bloomFilter = BloomFilterUtil.create(BloomFilterEnums.USER.getKey(), BloomFilterEnums.USER.getExpectedInsertions(), BloomFilterEnums.USER.getFalseProbability());
         List<String> userIdList = userMapper.selectUserIdList();
         userIdList.forEach(bloomFilter::add);
 //        for (String userId : userIdList) {
@@ -42,7 +39,7 @@ public class BloomFilterConfig {
     }
 
     private void initSystemBloomFilter() {
-        RBloomFilter<String> bloomFilter = bloomFilterUtil.initBloomFilter(BloomFilterEnums.SYSTEM.getExpectedInsertions(), BloomFilterEnums.SYSTEM.getFalseProbability());
+        RBloomFilter<String> bloomFilter = BloomFilterUtil.initBloomFilter(BloomFilterEnums.SYSTEM.getExpectedInsertions(), BloomFilterEnums.SYSTEM.getFalseProbability());
         List<String> userIdList = userMapper.selectUserIdList();
         userIdList.forEach(bloomFilter::add);
 //        for (String userId : userIdList) {
@@ -60,7 +57,7 @@ public class BloomFilterConfig {
 //        dataProviders.put(BloomFilterEnums.USER, () -> userMapper.selectUserIdList());
 //        dataProviders.put(BloomFilterEnums.SYSTEM, () -> userMapper.selectUserIdList());
 //        // 调用Util的初始化方法
-//        bloomFilterUtil.initAllBloomFilters(dataProviders);
+//        BloomFilterUtil.initAllBloomFilters(dataProviders);
 //        log.info("所有布隆过滤器初始化完成");
 //    }
 }
