@@ -12,6 +12,21 @@ server:
   servlet:
     # 应用的访问路径
     context-path: /
+  tomcat:
+    # URI 编码
+    uri-encoding: UTF-8
+    # 连接超时时间
+    connection-timeout: 10000
+    #最大链接数
+    max-connections: 8192
+    #最大等待队列长度
+    accept-count: 1000
+    # 线程池配置
+    threads:
+      # 最小空闲线程数
+      min-spare: 300
+      # 最大线程数
+      max: 600
 #  # undertow 配置
 #  undertow:
 #    # HTTP post内容的最大大小。当值为-1时，默认值为大小是无限的
