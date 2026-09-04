@@ -125,8 +125,10 @@ public class UserServiceImpl implements UserService {
         if(admin.getUserTypeDm()<= user.getUserTypeDm()){
             return R.fail(SystemEnums.NO_PERMISSION_ERROR.getMsg());
         }
-        user.setDisable(0L);
-        userMapper.updateById(user);
+        synchronized (user){
+            user.setDisable(0L);
+            userMapper.updateById(user);
+        }
         return R.ok(SystemEnums.ENABLE_USER_SUCCESS.getMsg());
     }
 
