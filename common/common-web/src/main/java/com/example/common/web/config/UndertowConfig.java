@@ -1,4 +1,4 @@
-package com.example.common.thread.config;
+package com.example.common.web.config;
 
 import com.example.common.core.utils.SpringUtils;
 import io.undertow.server.DefaultByteBufferPool;
