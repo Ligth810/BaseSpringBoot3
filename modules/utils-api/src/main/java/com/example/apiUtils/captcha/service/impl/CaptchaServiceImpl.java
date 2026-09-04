@@ -4,7 +4,7 @@ import cn.hutool.captcha.AbstractCaptcha;
 import cn.hutool.captcha.generator.CodeGenerator;
 import cn.hutool.core.util.RandomUtil;
 import com.example.apiUtils.captcha.service.CaptchaService;
-import com.example.common.captcha.CaptchaProperties;
+import com.example.common.captcha.properties.CaptchaProperties;
 import com.example.common.core.constant.GlobalConstants;
 import com.example.common.core.domain.R;
 import com.example.common.core.exception.ServiceException;

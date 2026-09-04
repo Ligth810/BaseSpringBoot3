@@ -1,4 +1,4 @@
-package com.example.common.captcha;
+package com.example.common.captcha.config;
 
 import com.google.code.kaptcha.impl.DefaultKaptcha;
 import com.google.code.kaptcha.util.Config;

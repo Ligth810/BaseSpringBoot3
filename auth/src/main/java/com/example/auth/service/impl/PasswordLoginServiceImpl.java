@@ -14,7 +14,7 @@ import com.example.common.satoken.utils.LoginHelper;
 import com.example.common.core.utils.BeanCopyUtils;
 import com.example.auth.service.PasswordLoginService;
 import com.example.auth.utils.PasswordLoginUtil;
-import com.example.common.thread.VirtualThreadUtils;
+import com.example.common.thread.utils.VirtualThreadUtils;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
 import jakarta.annotation.Resource;

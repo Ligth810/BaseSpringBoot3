@@ -13,7 +13,7 @@ import com.example.common.satoken.utils.LoginHelper;
 import com.example.common.core.utils.BeanCopyUtils;
 import com.example.auth.service.SmsLoginService;
 import com.example.auth.utils.PhoneLoginUtil;
-import com.example.common.thread.VirtualThreadUtils;
+import com.example.common.thread.utils.VirtualThreadUtils;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
 import com.example.auth.dto.PhoneLoginDto;

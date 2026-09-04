@@ -1,7 +1,8 @@
-package com.example.common.thread;
+package com.example.common.thread.config;
 
 import com.example.common.core.utils.SpringUtils;
 import com.example.common.core.utils.Threads;
+import com.example.common.thread.properties.ThreadPoolProperties;
 import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;

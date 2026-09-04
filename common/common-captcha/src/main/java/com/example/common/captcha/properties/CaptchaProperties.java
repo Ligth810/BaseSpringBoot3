@@ -1,4 +1,4 @@
-package com.example.common.captcha;
+package com.example.common.captcha.properties;
 
 import com.example.common.core.enums.CaptchaCategory;
 import com.example.common.core.enums.CaptchaType;
