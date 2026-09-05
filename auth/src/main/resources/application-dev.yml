@@ -158,12 +158,15 @@ springdoc:
     - group: 'log'
       paths-to-match: '/**'
       packages-to-scan: com.example.logApi
+    - group: 'mcp'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.mcp
     - group: 'apiUtils'
       paths-to-match: '/**'
       packages-to-scan: com.example.apiUtils
 # knife4j的增强配置，不需要增强可以不配
 knife4j:
-  enable: true
+  enable: false
   setting:
     language: zh_cn
 

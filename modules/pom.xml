@@ -16,6 +16,7 @@
         <module>utils-api</module>
         <module>log-api</module>
         <module>user</module>
+        <module>mcp</module>
     </modules>
 
     <dependencies>
