@@ -12,12 +12,12 @@ import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.http.codec.ServerSentEvent;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 import reactor.core.scheduler.Schedulers;
 import java.time.Duration;
@@ -26,6 +26,7 @@ import java.time.Duration;
 @RestController
 @RequestMapping("/deepseek")
 @Tag(name = "deepseek对话接口")
+@Slf4j
 public class AIController {
 
     @Autowired
@@ -53,6 +54,41 @@ public class AIController {
     })
     public String generateMarkdown(@Valid @NotBlank(message = "内容不能为空") String request) {
         return aiService.generateMarkdown(request);
+    }
+
+    /**
+     * 流式对话接口 - SSE (Server-Sent Events) 方式
+     */
+    @GetMapping(value = "/ChatStream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @Operation(summary = "流式生成对话响应")
+    @Parameters({
+            @Parameter(name = "prompt", description = "对话内容", required = true)
+    })
+    public Flux<ServerSentEvent<String>> generateStream(@Valid @NotBlank(message = "内容不能为空") String prompt) {
+        return aiService.generateStream(prompt)
+                .map(content -> ServerSentEvent.<String>builder()
+                        .data(content)
+                        .event("message")
+                        .build())
+                .concatWith(Flux.just(ServerSentEvent.<String>builder()
+                        .event("complete")
+                        .data("[DONE]")
+                        .build()));
+    }
+
+    /**
+     * 流式对话接口 - 纯文本流方式
+     */
+    @GetMapping(value = "/ChatStreamText", produces = MediaType.TEXT_PLAIN_VALUE)
+    @Operation(summary = "流式生成对话响应（纯文本）")
+    @Parameters({
+            @Parameter(name = "prompt", description = "对话内容", required = true)
+    })
+    public Flux<String> generateStreamText(@Valid @NotBlank(message = "内容不能为空") String prompt) {
+        return aiService.generateStream(prompt)
+                .map(chunk -> "data: " + chunk + "\n\n")
+                .doOnNext(chunk -> log.debug("发送分块数据: {}", chunk))
+                .concatWith(Flux.just("data: [DONE]\n\n"));
     }
 
     @PostMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
