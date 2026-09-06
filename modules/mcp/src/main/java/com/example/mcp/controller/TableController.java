@@ -1,5 +1,6 @@
 package com.example.mcp.controller;
 
+import com.example.common.core.domain.R;
 import com.example.mcp.service.TableService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -21,25 +22,25 @@ public class TableController {
 
     @PostMapping("/getTableNames")
     @Operation(summary = "获取数据库表名称列表")
-    public List<String> getTableNames() {
+    public R<List<String>> getTableNames() {
         return tableService.getTableNames();
     }
 
     @PostMapping("/getTableInfo")
     @Operation(summary = "获取数据库表结构信息")
-    public List<Map<String, Object>> getTableInfo(@RequestParam(value = "tableName", required = false) String tableName) {
+    public R<List<Map<String, Object>>> getTableInfo(@RequestParam(value = "tableName", required = false) String tableName) {
         return tableService.getTableInfo(tableName);
     }
 
     @PostMapping("/getDataBySql")
     @Operation(summary = "根据SQL查询数据")
-    public Map<String, Object> getDataBySql(@RequestParam(value = "sql") String sql) {
+    public R<Map<String, Object>> getDataBySql(@RequestParam(value = "sql") String sql) {
         return tableService.getDataBySql(sql);
     }
 
     @PostMapping("/executeUpdateBySql")
     @Operation(summary = "根据SQL执行更新操作")
-    public Map<String, Object> executeUpdateBySql(@RequestParam(value = "sql") String sql) {
+    public R<Map<String, Object>> executeUpdateBySql(@RequestParam(value = "sql") String sql) {
         return tableService.executeUpdateBySql(sql);
     }
 }

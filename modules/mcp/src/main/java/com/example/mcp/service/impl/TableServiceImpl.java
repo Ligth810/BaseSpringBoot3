@@ -1,5 +1,6 @@
 package com.example.mcp.service.impl;
 
+import com.example.common.core.domain.R;
 import com.example.mcp.service.TableService;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,20 +18,20 @@ public class TableServiceImpl implements TableService {
 
     @Override
     @Tool(name = "getTableNames", description = "获取数据库表名列表")
-    public List<String> getTableNames() {
+    public R<List<String>> getTableNames() {
         try {
             // 获取当前连接的数据库名称
             String databaseName = jdbcTemplate.getDataSource().getConnection().getCatalog();
             String sql = "SHOW TABLES";
-            return jdbcTemplate.queryForList(sql, String.class, databaseName);
+            return R.ok(jdbcTemplate.queryForList(sql, String.class, databaseName));
         } catch (SQLException e) {
-            throw new RuntimeException("获取数据库名称失败: " + e.getMessage(), e);
+            return R.fail("获取数据库名称失败: " + e.getMessage());
         }
     }
 
     @Override
     @Tool(name = "getTableInfo", description = "获取数据库表结构信息")
-    public List<Map<String, Object>> getTableInfo(String tableName) {
+    public R<List<Map<String, Object>>> getTableInfo(String tableName) {
         try {
             // 获取当前连接的数据库名称
             String databaseName = jdbcTemplate.getDataSource().getConnection().getCatalog();
@@ -59,30 +60,22 @@ public class TableServiceImpl implements TableService {
                 columnInfoList.add(columnInfo);
             }
             JdbcUtils.closeResultSet(columns);
-            return columnInfoList;
+            return R.ok(columnInfoList);
         } catch (SQLException e) {
-            throw new RuntimeException("获取表结构信息失败: " + e.getMessage(), e);
+            return R.fail("获取表结构信息失败: " + e.getMessage());
         }
     }
 
     @Tool(name = "getDataBySql",description = "使用SQL语句直接获取数据")
-    public Map<String, Object> getDataBySql(String sql) {
+    public R<Map<String, Object>> getDataBySql(String sql) {
         try {
             String upperSql = sql.toUpperCase();
             // 必须是SELECT开头
             if (!upperSql.startsWith("SELECT")) {
                 return null;
             }
-            // 检查是否包含危险操作
-            String[] dangerousKeywords = {"DROP", "TRUNCATE", "ALTER", "CREATE", "EXEC", "EXECUTE", "SHUTDOWN", "GRANT", "REVOKE", "MERGE", "CALL", "DESCRIBE"};
-            for (String keyword : dangerousKeywords) {
-                if (upperSql.contains(keyword + " ") || upperSql.contains(keyword + "(")) {
-                    return null;
-                }
-            }
             // 执行查询
             List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql);
-
             // 获取列信息
             List<String> columnNames = new ArrayList<>();
             if (!rows.isEmpty()) {
@@ -95,29 +88,19 @@ public class TableServiceImpl implements TableService {
             result.put("data", rows);
             // 返回总行数
             result.put("totalCount", rows.size());
-            return result;
+            return R.ok(result);
         } catch (Exception e) {
-            Map<String, Object> errorResult = new HashMap<>();
-            errorResult.put("success", false);
-            errorResult.put("message", "查询数据失败: " + e.getMessage());
-            return errorResult;
+            return R.fail("查询数据失败: " + e.getMessage());
         }
     }
 
     @Tool(name = "executeUpdateBySql",description = "执行SQL（INSERT/UPDATE/DELETE），返回影响的行数")
-    public Map<String, Object> executeUpdateBySql(String sql) {
+    public R<Map<String, Object>> executeUpdateBySql(String sql) {
         try {
             String upperSql = sql.toUpperCase();
             // 必须是INSERT、UPDATE、DELETE开头
             if (!upperSql.startsWith("INSERT") && !upperSql.startsWith("UPDATE") && !upperSql.startsWith("DELETE")) {
                 return null;
-            }
-            // 检查是否包含危险操作
-            String[] dangerousKeywords = {"DROP", "TRUNCATE", "ALTER", "CREATE", "EXEC", "EXECUTE", "SHUTDOWN"};
-            for (String keyword : dangerousKeywords) {
-                if (upperSql.contains(keyword + " ") || upperSql.contains(keyword + "(")) {
-                    return null;
-                }
             }
             // 执行更新操作
             int affectedRows = jdbcTemplate.update(sql);
@@ -125,12 +108,9 @@ public class TableServiceImpl implements TableService {
             result.put("success", true);
             result.put("affectedRows", affectedRows);
             result.put("message", "执行成功，影响 " + affectedRows + " 行");
-            return result;
+            return R.ok(result);
         } catch (Exception e) {
-            Map<String, Object> errorResult = new HashMap<>();
-            errorResult.put("success", false);
-            errorResult.put("message", "执行更新失败: " + e.getMessage());
-            return errorResult;
+            return R.fail("执行更新失败: " + e.getMessage());
         }
     }
 }

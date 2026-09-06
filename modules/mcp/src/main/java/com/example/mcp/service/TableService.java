@@ -1,5 +1,6 @@
 package com.example.mcp.service;
 
+import com.example.common.core.domain.R;
 import java.util.List;
 import java.util.Map;
 
@@ -11,7 +12,7 @@ public interface TableService {
     *@date 2026/1/14 15:55
     *@return List<String>
     */
-    List<String> getTableNames();
+    R<List<String>> getTableNames();
 
     /**
     *@Description 获取数据库表结构信息
@@ -20,7 +21,7 @@ public interface TableService {
     *@date 2026/1/14 15:55
     *@return List<Map<String, Object>>
     */
-    List<Map<String, Object>> getTableInfo(String tableName);
+    R<List<Map<String, Object>>> getTableInfo(String tableName);
 
     /**
      *@Description 使用SQL语句直接获取数据
@@ -29,7 +30,7 @@ public interface TableService {
      *@date 2026/1/14 16:00
      *@return Map<String, Object>
      */
-    Map<String, Object> getDataBySql(String sql);
+    R<Map<String, Object>> getDataBySql(String sql);
 
     /**
      *@Description 执行SQL更新操作（INSERT/UPDATE/DELETE），返回影响的行数
@@ -38,5 +39,5 @@ public interface TableService {
      *@date 2026/1/14 16:00
      *@return Map<String, Object>
      */
-    Map<String, Object> executeUpdateBySql(String sql);
+    R<Map<String, Object>> executeUpdateBySql(String sql);
 }
