@@ -12,4 +12,12 @@
     <description>
         security模块
     </description>
+    <dependencies>
+        <dependency>
+            <groupId>com.example.common-satoken</groupId>
+            <artifactId>common-satoken</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
 </project>
