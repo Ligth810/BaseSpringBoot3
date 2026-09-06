@@ -72,7 +72,7 @@ public class TableServiceImpl implements TableService {
             String upperSql = sql.toUpperCase();
             // 必须是SELECT开头
             if (!upperSql.startsWith("SELECT")) {
-                return null;
+                return R.fail("查询数据失败: SQL语句必须以SELECT开头");
             }
             // 执行查询
             List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql);
@@ -100,7 +100,7 @@ public class TableServiceImpl implements TableService {
             String upperSql = sql.toUpperCase();
             // 必须是INSERT、UPDATE、DELETE开头
             if (!upperSql.startsWith("INSERT") && !upperSql.startsWith("UPDATE") && !upperSql.startsWith("DELETE")) {
-                return null;
+                return R.fail("执行更新失败: SQL语句必须以INSERT、UPDATE或DELETE开头");
             }
             // 执行更新操作
             int affectedRows = jdbcTemplate.update(sql);
