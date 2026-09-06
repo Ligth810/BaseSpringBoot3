@@ -137,6 +137,25 @@
                 <artifactId>deepseek-spring-boot-starter</artifactId>
                 <version>${deepseek.version}</version>
             </dependency>
+            <!-- Source: https://mvnrepository.com/artifact/com.aliyun/dypnsapi20170525 -->
+            <dependency>
+                <groupId>com.aliyun</groupId>
+                <artifactId>dypnsapi20170525</artifactId>
+                <version>${sms.version}</version>
+                <scope>compile</scope>
+            </dependency>
+            <!-- MyBatis Plus -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <!-- dynamic-datasource 多数据源-->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>dynamic-datasource-spring-boot3-starter</artifactId>
+                <version>${dynamic-ds.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -211,18 +230,6 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
-        <!-- MyBatis Plus -->
-        <dependency>
-            <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-            <version>${mybatis-plus.version}</version>
-        </dependency>
-        <!-- dynamic-datasource 多数据源-->
-        <dependency>
-            <groupId>com.baomidou</groupId>
-            <artifactId>dynamic-datasource-spring-boot3-starter</artifactId>
-            <version>${dynamic-ds.version}</version>
-        </dependency>
         <!-- Jakarta Servlet API (Spring Boot 3 使用 Jakarta) -->
         <dependency>
             <groupId>jakarta.servlet</groupId>
@@ -246,13 +253,6 @@
             <groupId>org.apache.velocity</groupId>
             <artifactId>velocity-engine-core</artifactId>
             <version>${velocity.version}</version>
-        </dependency>
-        <!-- Source: https://mvnrepository.com/artifact/com.aliyun/dypnsapi20170525 -->
-        <dependency>
-            <groupId>com.aliyun</groupId>
-            <artifactId>dypnsapi20170525</artifactId>
-            <version>${sms.version}</version>
-            <scope>compile</scope>
         </dependency>
         <!-- commons-io -->
         <dependency>
