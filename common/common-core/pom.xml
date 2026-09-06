@@ -43,6 +43,11 @@
             <groupId>io.github.linpeilie</groupId>
             <artifactId>mapstruct-plus-processor</artifactId>
         </dependency>
+        <!-- BCrypt 加密 -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+        </dependency>
     </dependencies>
 
 </project>
