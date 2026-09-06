@@ -168,6 +168,12 @@
                 <version>${mapstruct-plus.version}</version>
                 <scope>provided</scope>
             </dependency>
+            <!-- lock4j 分布式锁 -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>lock4j-redisson-spring-boot-starter</artifactId>
+                <version>${lock4j.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -214,12 +220,6 @@
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
-        </dependency>
-        <!-- lock4j 分布式锁 -->
-        <dependency>
-            <groupId>com.baomidou</groupId>
-            <artifactId>lock4j-redisson-spring-boot-starter</artifactId>
-            <version>${lock4j.version}</version>
         </dependency>
         <!-- caffeine 本地缓存处理器 -->
         <dependency>
