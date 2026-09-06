@@ -19,16 +19,16 @@ public class TableController {
     @Autowired
     private TableService tableService;
 
-    @PostMapping("/getTableInfo")
-    @Operation(summary = "获取数据库表结构信息")
-    public List<Map<String, Object>> getTableInfo(@RequestParam(value = "tableName", required = false) String tableName) {
-        return tableService.getTableInfo(tableName);
-    }
-
     @PostMapping("/getTableNames")
     @Operation(summary = "获取数据库表名称列表")
     public List<String> getTableNames() {
         return tableService.getTableNames();
+    }
+
+    @PostMapping("/getTableInfo")
+    @Operation(summary = "获取数据库表结构信息")
+    public List<Map<String, Object>> getTableInfo(@RequestParam(value = "tableName", required = false) String tableName) {
+        return tableService.getTableInfo(tableName);
     }
 
     @PostMapping("/getDataBySql")
