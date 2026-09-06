@@ -22,11 +22,11 @@ import reactor.core.publisher.Flux;
 import reactor.core.scheduler.Schedulers;
 import java.time.Duration;
 
+@Slf4j
 @Validated
 @RestController
 @RequestMapping("/deepseek")
 @Tag(name = "deepseek对话接口")
-@Slf4j
 public class AIController {
 
     @Autowired

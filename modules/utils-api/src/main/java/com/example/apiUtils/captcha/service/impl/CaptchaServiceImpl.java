@@ -12,8 +12,6 @@ import com.example.common.mail.properties.MailProperties;
 import com.example.common.mail.utils.MailUtils;
 import com.example.common.core.enums.CaptchaType;
 import com.example.common.core.constant.Constants;
-import com.example.common.ratelimiter.annotation.RateLimiter;
-import com.example.common.ratelimiter.enums.LimitType;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.core.utils.SpringUtils;
 import com.example.common.core.utils.StringUtils;
@@ -43,7 +41,6 @@ public class CaptchaServiceImpl implements CaptchaService {
     private MailProperties mailProperties;
 
     @Override
-    @RateLimiter(key = "#email", time = 60, count = 1)
     public R<Void> emailCode(String email) {
         if (!mailProperties.getEnabled()) {
             return R.fail("当前系统没有开启邮箱功能！");
@@ -61,7 +58,6 @@ public class CaptchaServiceImpl implements CaptchaService {
     }
 
     @Override
-    @RateLimiter(time = 60, count = 10, limitType = LimitType.IP)
     public R<Map<String, String>> generateCaptcha() {
         // 检查验证码是否开启
         if (!captchaProperties.getEnable()) {
