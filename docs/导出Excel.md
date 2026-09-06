@@ -9,7 +9,7 @@ public void exportAllGcmcwcData(@Valid @RequestBody SlgcwcymaztzqkhzPageListBo b
     Page<GcmcwcVo> page = ymazwctzService.getAllGcmcwcList(null,bo);
     List<GcmcwcVo> data = page.getRecords();
     try {
-        final javax.servlet.http.HttpServletResponse response = ServletUtils.getResponse();
+        final HttpServletResponse response = ServletUtils.getResponse();
         FileUtils.setAttachmentResponseHeader(response, "水利工程完成移民安置投资情况汇总台账"+ DateUtil.format(new Date(), DatePattern.PURE_DATETIME_PATTERN)+".xls");
         EasyExcel.write(response.getOutputStream(),GcmcwcVo.class)
                 .excelType(ExcelTypeEnum.XLS)

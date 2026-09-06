@@ -3,13 +3,13 @@ package com.example.system.exception;
 import cn.dev33.satoken.exception.*;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.CodeEnum;
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import javax.servlet.http.HttpServletRequest;
 
 /**
  * 全局异常处理器
