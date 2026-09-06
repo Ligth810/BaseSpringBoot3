@@ -30,7 +30,7 @@ public class SmsServiceImpl implements SmsService {
         boolean isFrequent = RedisUtils.hasKey(frequencyKey);
         if (isFrequent) {
             // 获取剩余时间
-            Long expireTime = RedisUtils.getTimeToLive(frequencyKey);
+            long expireTime = RedisUtils.getTimeToLive(frequencyKey);
             return R.fail("发送太频繁，请" + expireTime + "秒后再试");
         }
 
@@ -68,7 +68,7 @@ public class SmsServiceImpl implements SmsService {
             // 调用短信接口
             aliyunSmsHelper.sendMessage(signName, templateCode, phone, templateParam);
 
-            // 5. 发送成功，存储验证码（有效期2分钟）
+            // 5. 发送成功，存储验证码（有效期3分钟）
             RedisUtils.setCacheObject(codeKey, verificationCode, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
 
             // 6. 设置频率限制标记（有效期1分钟）
