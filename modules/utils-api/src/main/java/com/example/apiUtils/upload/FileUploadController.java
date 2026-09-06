@@ -1,7 +1,7 @@
 package com.example.apiUtils.upload;
 
 import com.example.common.core.domain.R;
-import com.example.common.core.utils.oss.AliOssUtil;
+import com.example.common.oss.AliOssUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.validation.annotation.Validated;
