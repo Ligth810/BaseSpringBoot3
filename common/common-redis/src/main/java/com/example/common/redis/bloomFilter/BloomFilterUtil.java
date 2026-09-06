@@ -1,4 +1,4 @@
-package com.example.common.core.utils.bloomFilter;
+package com.example.common.redis.bloomFilter;
 
 import com.example.common.core.utils.SpringUtils;
 import lombok.extern.slf4j.Slf4j;

@@ -1,7 +1,7 @@
 package com.example.user.bloomFilter;
 
-import com.example.common.core.utils.bloomFilter.BloomFilterEnums;
-import com.example.common.core.utils.bloomFilter.BloomFilterUtil;
+import com.example.common.redis.bloomFilter.BloomFilterEnums;
+import com.example.common.redis.bloomFilter.BloomFilterUtil;
 import com.example.user.mapper.UserMapper;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.Resource;

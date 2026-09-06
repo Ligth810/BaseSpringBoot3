@@ -5,7 +5,7 @@ import cn.hutool.crypto.digest.BCrypt;
 import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.example.common.core.utils.bloomFilter.BloomFilterEnums;
+import com.example.common.redis.bloomFilter.BloomFilterEnums;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.FormatsType;
 import com.example.common.core.enums.KeysEnum;
