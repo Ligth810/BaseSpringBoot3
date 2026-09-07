@@ -1,5 +1,8 @@
 package com.example.common.file;
 
+import cn.hutool.core.io.FileUtil;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
@@ -13,7 +16,8 @@ import java.util.Objects;
 /**
  * 文件类型工具类 (如无特别需要，请用 hutool 的文件工具类 FileUtil)
  */
-public class FileUtils {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public class FileUtils extends FileUtil {
 
     /**
      * 获取文件类型
