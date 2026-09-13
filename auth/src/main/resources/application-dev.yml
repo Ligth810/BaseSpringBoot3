@@ -185,7 +185,7 @@ deepseek:
   base-url: https://api-inference.modelscope.cn/v1
   model: deepseek-ai/DeepSeek-V4-Pro
   chat-endpoint: /chat/completions
-  max-tokens: 2000
+  max-tokens: 50000
   temperature: 0.7
 
 #deepseek官方api
@@ -194,7 +194,7 @@ deepseek:
 #  base-url: https://api.deepseek.com/v1
 #  model: deepseek-v4-flash
 #  chat-endpoint: /chat/completions
-#  max-tokens: 2000
+#  max-tokens: 50000
 #  temperature: 0.7
 
 aliyun:
