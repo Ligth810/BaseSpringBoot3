@@ -15,6 +15,11 @@ public enum BusinessType {
     LOGIN,
 
     /**
+     * 登出
+     */
+    LOGOUT,
+
+    /**
      * 查询
      */
     SELECT,

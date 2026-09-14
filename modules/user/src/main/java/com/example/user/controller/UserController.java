@@ -52,9 +52,13 @@ public class UserController {
 
     @PostMapping("/logout")
     @Operation(summary = "用户登出")
+    @Log(title = "用户登出", businessType = BusinessType.LOGOUT)
     public R<String> logout() {
-        StpUtil.logout();
-        return R.ok(MsgEnum.LOGOUT_SUCCESS.getMsg());
+        if (StpUtil.isLogin()) {
+            StpUtil.logout();
+            return R.ok(MsgEnum.LOGOUT_SUCCESS.getMsg());
+        }
+        return R.fail("用户未登录");
     }
 
     @PostMapping("/info")
