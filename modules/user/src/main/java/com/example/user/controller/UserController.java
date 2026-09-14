@@ -55,7 +55,7 @@ public class UserController {
     @Log(title = "用户登出", businessType = BusinessType.LOGOUT)
     public R<String> logout() {
         if (StpUtil.isLogin()) {
-            StpUtil.logout();
+            StpUtil.logout(StpUtil.getLoginId());//删除当前登录人的所有有效token
             return R.ok(MsgEnum.LOGOUT_SUCCESS.getMsg());
         }
         return R.fail("用户未登录");
