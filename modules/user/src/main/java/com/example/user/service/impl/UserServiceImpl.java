@@ -36,11 +36,11 @@ import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.ReentrantLock;
 
 @Service
 @Transactional
@@ -69,21 +69,28 @@ public class UserServiceImpl implements UserService {
         if (user != null) {
             return R.fail("用户名已存在");
         }
-        Long userTypeDm = 1L;
-        UserTypeDo userType= userTypeMapper.selectById(userTypeDm);
-        user = new UserDo();
-        Date now = new Date();
-        BeanUtils.copyProperties(dto, user);
-        String uuid = UUID.randomUUID().toString();
-        user.setId(uuid);
-        user.setUserTypeName(userType.getTypeName());
-        user.setUsername(dto.getUsername());
-        user.setPassword(BCrypt.hashpw(dto.getPassword(), BCrypt.gensalt()));
-        user.setSex(2L);
-        user.setCreateTime(now);
-        user.setUpdateTime(now);
-        user.setUserTypeDm(userTypeDm);
-        userMapper.insert(user);
+        ReentrantLock lock = new ReentrantLock(); //传入true表示公平锁
+        lock.lock();
+        try {
+            lock.lock();  // ReentrantLock 重入锁
+            Long userTypeDm = 1L;
+            UserTypeDo userType= userTypeMapper.selectById(userTypeDm);
+            user = new UserDo();
+            Date now = new Date();
+            BeanUtils.copyProperties(dto, user);
+            String uuid = UUID.randomUUID().toString();
+            user.setId(uuid);
+            user.setUserTypeName(userType.getTypeName());
+            user.setUsername(dto.getUsername());
+            user.setPassword(BCrypt.hashpw(dto.getPassword(), BCrypt.gensalt()));
+            user.setSex(2L);
+            user.setCreateTime(now);
+            user.setUpdateTime(now);
+            user.setUserTypeDm(userTypeDm);
+            userMapper.insert(user);
+        } finally {
+            lock.unlock();
+        }
         return R.ok("注册成功");
     }
 
