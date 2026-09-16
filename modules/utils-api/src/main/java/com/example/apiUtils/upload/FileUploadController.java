@@ -44,12 +44,6 @@ public class FileUploadController {
     @PostMapping("/uploadTwoWay")
     @Operation(summary = "上传文件(二)")
     public String uploadTwoWay(MultipartFile file) throws IOException {
-        return AliOssUtil.uploadFile(file);
-    }
-
-    @PostMapping("/uploadThreeWay")
-    @Operation(summary = "上传文件(三)")
-    public String uploadThreeWay(MultipartFile file) throws IOException {
         return AliOssUtil.upload(file);
     }
 
@@ -61,7 +55,7 @@ public class FileUploadController {
 
     @PostMapping("deleteByObjectName")
     @Operation(summary = "根据objectName删除文件")
-    public R<String> deleteByObjectName(String objectName) throws Exception {
+    public R<String> deleteByObjectName(String objectName) {
         AliOssUtil.delete(objectName);
         return R.ok("删除成功");
     }
