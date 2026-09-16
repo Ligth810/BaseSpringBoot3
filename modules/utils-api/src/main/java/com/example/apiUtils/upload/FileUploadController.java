@@ -41,12 +41,6 @@ public class FileUploadController {
         return R.ok(url);
     }
 
-    @PostMapping("/uploadTwoWay")
-    @Operation(summary = "上传文件(二)")
-    public String uploadTwoWay(MultipartFile file) throws IOException {
-        return AliOssUtil.upload(file);
-    }
-
     @PostMapping("/uploads")
     @Operation(summary = "批量上传文件")
     public List<String> uploads(MultipartFile[] files) throws IOException {
