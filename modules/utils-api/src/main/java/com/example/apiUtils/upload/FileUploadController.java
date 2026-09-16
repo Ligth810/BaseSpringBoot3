@@ -14,8 +14,11 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -50,23 +53,60 @@ public class FileUploadController {
         return AliOssUtil.upload(file);
     }
 
-    @PostMapping("/batch")
+    @PostMapping("/uploads")
+    @Operation(summary = "批量上传文件")
     public List<String> uploads(MultipartFile[] files) throws IOException {
         return AliOssUtil.uploads(files);
     }
 
-    @PostMapping("file/delete")
-    @Operation(summary = "删除文件")
-    public R<String> delete(String objectName) throws Exception {
+    @PostMapping("deleteByObjectName")
+    @Operation(summary = "根据objectName删除文件")
+    public R<String> deleteByObjectName(String objectName) throws Exception {
         AliOssUtil.delete(objectName);
         return R.ok("删除成功");
     }
 
-    @PostMapping("/deletes")
-    @Operation(summary = "删除多个文件")
-    public R<String> delete(@RequestBody List<String> keys) {
+    @PostMapping("deleteByUrl")
+    @Operation(summary = "根据url删除文件")
+    public R<String> deleteByUrl(String url) throws Exception {
+        String objectName = new URI(url).getPath().substring(1);
+//        String objectName = url.substring(url.lastIndexOf("/") + 1);
+        AliOssUtil.delete(objectName);
+        return R.ok("删除成功");
+    }
+
+    @PostMapping("/deletesByObjectNameList")
+    @Operation(summary = "根据objectName删除多个文件")
+    public R<String> deletesByObjectNameList(@RequestBody List<String> objectNames) {
+        AliOssUtil.deletes(objectNames);
+        return R.ok("删除成功,共删除"+objectNames.size()+"个文件");
+    }
+
+    @PostMapping("/deletesByUrlList")
+    @Operation(summary = "根据url删除多个文件")
+    public R<String> deletesByUrlList(@RequestBody List<String> urls) throws Exception {
+        List<String> objectNames = new ArrayList<>();
+        for (String url : urls) {
+            objectNames.add(new URI(url).getPath().substring(1));
+        }
+        AliOssUtil.deletes(objectNames);
+        return R.ok("删除成功,共删除" + objectNames.size() + "个文件");
+    }
+
+    @PostMapping("/deletesByUrlListTwoWay")
+    @Operation(summary = "根据url删除多个文件")
+    public R<String> deletesByUrlListTwoWay(@RequestBody List<String> urls) {
+        List<String> keys = urls.stream()
+                .map(url -> {
+                    try {
+                        return new URI(url).getPath().substring(1);
+                    } catch (URISyntaxException e) {
+                        throw new RuntimeException("非法的URL: " + url, e);
+                    }
+                })
+                .toList();
         AliOssUtil.deletes(keys);
-        return R.ok("删除成功,共删除"+keys.size()+"个文件");
+        return R.ok("删除成功,共删除" + keys.size() + "个文件");
     }
 
     @PostMapping("filelist")
@@ -76,13 +116,11 @@ public class FileUploadController {
         return AliOssUtil.list();
     }
 
-    @PostMapping("file/download")
-    @Operation(summary = "根据文件名下载oss上的文件")
-    public void download(@RequestParam("fileName") String objectName, HttpServletResponse response) throws IOException {
-        String encodedName = URLEncoder.encode(objectName, StandardCharsets.UTF_8.name())
-                .replaceAll("\\+", "%20");
+    @PostMapping("downloadByObjectName")
+    @Operation(summary = "根据objectName下载oss上的文件")
+    public void downloadByObjectName(String objectName, HttpServletResponse response) throws IOException {
         response.setContentType(MediaType.APPLICATION_OCTET_STREAM_VALUE);
-        response.setHeader("Content-Disposition", "attachment; filename=\"" + encodedName + "\"");
+        response.setHeader("Content-Disposition", "attachment; filename=\"" + objectName + "\"");
         response.setCharacterEncoding("UTF-8");
         try (InputStream is = AliOssUtil.exportOssFile(objectName);
              OutputStream os = response.getOutputStream()) {
@@ -90,15 +128,12 @@ public class FileUploadController {
         }
     }
 
-    @PostMapping("file/download2")
-    @Operation(summary = "根据文件名下载oss上的文件")
-    public ResponseEntity<InputStreamResource> download(@RequestParam("fileName") String objectName) throws IOException {
+    @PostMapping("downloadByObjectNameTwoWay")
+    @Operation(summary = "根据objectName下载oss上的文件")
+    public ResponseEntity<InputStreamResource> downloadByObjectNameTwoWay(String objectName) throws IOException {
         InputStream is = AliOssUtil.exportOssFile(objectName);
-        // 处理中文文件名乱码
-        String encodedName = URLEncoder.encode(objectName, StandardCharsets.UTF_8.name())
-                .replaceAll("\\+", "%20");
         ContentDisposition cd = ContentDisposition.attachment()
-                .filename(encodedName, StandardCharsets.UTF_8)
+                .filename(objectName, StandardCharsets.UTF_8)
                 .build();
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
