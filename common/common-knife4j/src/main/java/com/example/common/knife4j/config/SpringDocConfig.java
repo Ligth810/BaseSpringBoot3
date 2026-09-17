@@ -35,20 +35,6 @@ import java.util.Set;
 @ConditionalOnProperty(name = "springdoc.api-docs.enabled", havingValue = "true", matchIfMissing = true)
 public class SpringDocConfig {
 
-//    @Bean
-//    public OpenAPI springOpenAPI() {
-//        return new OpenAPI().info(new Info()
-//                .title("接口文档")
-//                .description("Sa-token项目接口文档")
-//                .version("0.0.1")
-//                .termsOfService("https://doc.xiaominfo.com")
-//                .contact(new io.swagger.v3.oas.models.info.Contact()
-//                        .name("黄家力")
-//                        .email("3398000671@qq.com")
-//                        .url("http://localhost:8084/"))
-//        );
-//    }
-
     private final ServerProperties serverProperties;
 
     @Bean
@@ -132,6 +118,20 @@ public class SpringDocConfig {
     }
 
 }
+
+//    @Bean
+//    public OpenAPI springOpenAPI() {
+//        return new OpenAPI().info(new Info()
+//                .title("接口文档")
+//                .description("Sa-token项目接口文档")
+//                .version("0.0.1")
+//                .termsOfService("https://doc.xiaominfo.com")
+//                .contact(new io.swagger.v3.oas.models.info.Contact()
+//                        .name("黄家力")
+//                        .email("3398000671@qq.com")
+//                        .url("http://localhost:8084/"))
+//        );
+//    }
 
 
 //    @Bean
