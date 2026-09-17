@@ -21,7 +21,7 @@ public class AliOssUtil {
     private static final String ACCESS_KEY_ID = "LTAI5tNi2tPrECmZ9JRvBQHK";
     private static final String ACCESS_KEY_SECRET = "zWFIZWeC5NTamXeBCKOX9H1nxIjhL5";
     // 填写Bucket名称，例如examplebucket。
-    private static final String BUCKET_NAME = "hhhh4106";
+    private static final String BUCKET_NAME = "fjycxt";
 
 
     public static String uploadFile(String objectName, InputStream in) {
