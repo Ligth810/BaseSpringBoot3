@@ -1,4 +1,5 @@
 server:
+  address: ${SERVER_ADDRESS:172.20.10.5} # 监听的主机地址，默认是localhost
   port: 8989
 
 spring:
