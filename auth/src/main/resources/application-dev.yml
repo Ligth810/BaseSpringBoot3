@@ -1,6 +1,6 @@
 server:
   address: 172.20.10.5 # 监听的主机地址，默认是localhost
-  port: 8084
+  port: 8084  # 监听的端口号
 
 spring:
   datasource:
