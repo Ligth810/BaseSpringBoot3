@@ -78,6 +78,60 @@ redisson:
     # 发布和订阅连接池大小
     subscriptionConnectionPoolSize: 50
 
+# springdoc-openapi项目配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    # 是否开启接口文档
+    enabled: true
+    path: /v3/api-docs
+  info:
+    # 标题
+    title: '接口文档'
+    # 描述
+    description: 'Sa-token项目接口文档'
+    # 版本
+    version: '1.0.0'
+    # 服务条款
+    termsOfService: 'https://doc.xiaominfo.com'
+    # 作者信息
+    contact:
+      name: 黄家力
+      email: hfdjl628@163.com
+      url: https://gitee.com/qwertyuiop22222/sa-token-project.git
+  components:
+    # 鉴权方式配置
+    security-schemes:
+      apiKey:
+        type: APIKEY
+        in: HEADER
+        name: ${sa-token.token-name}
+  group-configs:
+    #    - group: 'default'
+    #      packages-to-scan: com.example
+    - group: 'Auth'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.auth
+    - group: 'user'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.user
+    - group: 'log'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.logApi
+    - group: 'mcp'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.mcp
+    - group: 'apiUtils'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.apiUtils
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  setting:
+    language: zh_cn
+
 rocketmq:
   # ===== 生产者全局配置 =====
   producer:

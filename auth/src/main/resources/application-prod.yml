@@ -116,6 +116,13 @@ spring:
     charset: UTF-8 # 文件编码
     template-loader-path: classpath:/templates/  # 存放模板的文件夹，以resource文件夹为相对路径
 
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  # knife4j的增强配置
+  enable: true
+  # 标识是否生产环境：true-生产环境关闭文档，false-显示文档,一定要先开启knife4j增强才会生效
+  production: true
+
 rocketmq:
   # NameServer集群地址（必需）
   name-server: ${ROCKETMQ_NAMESERVER:127.0.0.1:9876}
