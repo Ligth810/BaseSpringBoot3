@@ -84,3 +84,9 @@ docker run -d \
   -e "JAVA_OPTS=-Drocketmq.namesrv.addr=rmqnamesrv:9876" \
   apacherocketmq/rocketmq-dashboard:latest
 ```
+
+### 设置容器自启
+
+```
+docker update --restart=always 容器名
+```
