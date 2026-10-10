@@ -9,6 +9,7 @@ docker network create rocketmq
 
 ```
 docker run -d \
+  --restart=always \
   --name rmqnamesrv \
   --network rocketmq \
   -p 9876:9876 \
@@ -34,6 +35,7 @@ echo "brokerIP1=192.168.106.128" > /home/rocketmq/broker/conf/broker.conf
 
 ```
 docker run -d \
+  --restart=always \
   --name rmqbroker \
   --network rocketmq \
   -p 10911:10911 -p 10909:10909 \
@@ -75,6 +77,7 @@ firewall-cmd --reload
 docker pull apacherocketmq/rocketmq-dashboard:latest
 
 docker run -d \
+  --restart=always \
   --name rocketmq-dashboard \
   --network rocketmq \
   -p 8080:8082 \
