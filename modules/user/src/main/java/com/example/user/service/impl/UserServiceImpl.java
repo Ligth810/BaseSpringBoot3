@@ -91,6 +91,7 @@ public class UserServiceImpl implements UserService {
         } finally {
             lock.unlock();
         }
+        lock.unlock();  // 释放锁次数要和lock.lock次数一致
         return R.ok("注册成功");
     }
 
