@@ -28,7 +28,7 @@ docker logs -f rmqnamesrv
 
 ```
 mkdir -p /home/rocketmq/broker/conf
-echo "brokerIP1=192.168.106.128" > /home/rocketmq/broker/conf/broker.conf
+echo "brokerIP1=172.20.10.7" > /home/rocketmq/broker/conf/broker.conf
 ```
 
 ### 第四步：启动 Broker

@@ -1,5 +1,4 @@
 server:
-  address: ${SERVER_ADDRESS:172.20.10.5} # 监听的主机地址，默认是localhost
   port: 8989
 
 spring:
@@ -18,9 +17,9 @@ spring:
         master:
           type: ${spring.datasource.type}
           driver-class-name: com.mysql.cj.jdbc.Driver
-          url: jdbc:mysql://<生产数据库地址>:3306/bishe?useUnicode=true&characterEncoding=utf-8&useSSL=true&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+          url: jdbc:mysql://172.20.10.7:3306/bishe?useUnicode=true&characterEncoding=utf-8&useSSL=true&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
           username: ${DB_USERNAME:root}
-          password: ${DB_PASSWORD:root}
+          password: ${DB_PASSWORD:123456}
       #        # 从库数据源
       #        slave:
       #          lazy: true
@@ -62,7 +61,7 @@ spring:
       # Redis数据库索引（默认为0）
       database: 1
       # Redis服务器地址
-      host: ${REDIS_HOST:127.0.0.1}
+      host: ${REDIS_HOST:172.20.10.7}
       # Redis服务器连接端口
       port: 6379
       # Redis服务器连接密码（默认为空）
@@ -125,7 +124,7 @@ knife4j:
 
 rocketmq:
   # NameServer集群地址（必需）
-  name-server: ${ROCKETMQ_NAMESERVER:127.0.0.1:9876}
+  name-server: ${ROCKETMQ_NAMESERVER:172.20.10.7:9876}
 
 mybatis-plus:
   configuration:
