@@ -62,7 +62,7 @@ spring:
       # Redis数据库索引（默认为0）
       database: 1
       # Redis服务器地址
-      host: 127.0.0.1
+      host: localhost
       # Redis服务器连接端口
       port: 6379
       # Redis服务器连接密码（默认为空）
@@ -125,7 +125,7 @@ knife4j:
 
 rocketmq:
   # NameServer集群地址（必需）
-  name-server: 127.0.0.1:9876
+  name-server: localhost:9876
 
 mybatis-plus:
   configuration:
