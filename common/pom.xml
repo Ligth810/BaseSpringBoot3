@@ -33,6 +33,7 @@
         <module>common-thread</module>
         <module>common-web</module>
         <module>common-bom</module>
+        <module>common-json</module>
     </modules>
 
     <properties>
