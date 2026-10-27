@@ -5,6 +5,10 @@ import cn.hutool.crypto.digest.BCrypt;
 import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.common.core.utils.DateUtils;
+import com.example.common.log.enums.LogRateEnum;
+import com.example.common.log.enums.LogTypeEnum;
+import com.example.common.log.util.LogUtil;
 import com.example.common.redis.bloomFilter.BloomFilterEnums;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.FormatsType;
@@ -16,6 +20,7 @@ import com.example.common.redis.utils.RedisUtils;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.satoken.utils.LoginHelper;
 import com.example.common.core.utils.BeanCopyUtils;
+import com.example.common.thread.utils.VirtualThreadUtils;
 import com.example.user.mapper.UserMapper;
 import com.example.user.mapper.UserTypeMapper;
 import com.example.user.pojo.Do.UserDo;
@@ -120,6 +125,10 @@ public class UserServiceImpl implements UserService {
                 .build();
 
         rocketMQTemplate.syncSend(topic, msg);
+        VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "禁用用户" + user.getUsername()+"["+id+"]";
+            LogUtil.eventLog(loginUser, LogTypeEnum.SYSTEM.getType(), logStr, LogRateEnum.WARN.getRate());
+        });
         return R.ok(SystemEnums.DISABLE_USER_SUCCESS.getMsg());
     }
 
@@ -137,6 +146,10 @@ public class UserServiceImpl implements UserService {
             user.setDisable(0L);
             userMapper.updateById(user);
         }
+        VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "启用用户" + user.getUsername()+"["+id+"]";
+            LogUtil.eventLog(loginUser, LogTypeEnum.SYSTEM.getType(), logStr, LogRateEnum.WARN.getRate());
+        });
         return R.ok(SystemEnums.ENABLE_USER_SUCCESS.getMsg());
     }
 
