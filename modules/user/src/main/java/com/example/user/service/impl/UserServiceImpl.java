@@ -117,6 +117,9 @@ public class UserServiceImpl implements UserService {
         if (admin.getUserTypeDm() <= user.getUserTypeDm()) {
             return R.fail("权限不足，无法禁用用户: " + id);
         }
+        if (user.getDisable() == 1L) {
+            return R.fail("用户已禁用");
+        }
         String jsonPayload = JSON.toJSONString(user);
 
         String topic = "jy-topic:jy-tag";
@@ -141,6 +144,9 @@ public class UserServiceImpl implements UserService {
         UserDo user = userMapper.selectById(id);
         if(admin.getUserTypeDm()<= user.getUserTypeDm()){
             return R.fail(SystemEnums.NO_PERMISSION_ERROR.getMsg());
+        }
+        if (user.getDisable() == 0L) {
+            return R.fail("用户未禁用,无需启用");
         }
         synchronized (user){
             user.setDisable(0L);
