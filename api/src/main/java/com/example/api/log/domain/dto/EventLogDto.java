@@ -18,7 +18,7 @@ public class EventLogDto implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Schema(description = "日志id")
-    private String id;
+    private Long id;
 
     @Schema(description = "操作用户id")
     private String userId;

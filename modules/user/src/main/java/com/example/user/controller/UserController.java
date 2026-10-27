@@ -46,6 +46,7 @@ public class UserController {
 
     @PostMapping("/register")
     @Operation(summary = "用户注册")
+    @Log(title = "用户注册", businessType = BusinessType.INSERT)
     public R<String> register(@Valid @RequestBody UserRegisterDto dto) {
         return userService.register(dto);
     }
@@ -74,6 +75,7 @@ public class UserController {
     @Parameters({
             @Parameter(name = "id", description = "用户id")
     })
+    @Log(title = "禁用用户", businessType = BusinessType.UPDATE)
     public R<String> disableUser(@Valid @NotBlank(message = "用户id不能为空") String id) {
         return userService.disableUser(id);
     }
@@ -83,6 +85,7 @@ public class UserController {
     @Parameters({
             @Parameter(name = "id", description = "用户id")
     })
+    @Log(title = "取消禁用用户", businessType = BusinessType.UPDATE)
     public R<String> cancelDisableUser(@Valid @NotBlank(message = "用户id不能为空") String id) {
         return userService.cancelDisableUser(id);
     }
@@ -94,12 +97,14 @@ public class UserController {
             @Parameter(name = "newPassword", description = "新密码", required = true),
             @Parameter(name = "confirmPassword", description = "确认密码", required = true)
     })
+    @Log(title = "更新用户密码", businessType = BusinessType.UPDATE)
     public R<String> updatePassword(String oldPassword, String newPassword, String confirmPassword) {
         return userService.updatePassword(oldPassword, newPassword, confirmPassword);
     }
 
     @PostMapping("/list")
     @Operation(summary = "获取用户列表")
+    @Log(title = "获取用户列表", businessType = BusinessType.OTHER)
     public R<Page<UserDo>> getUserList(@Valid @RequestBody SelectUserListDto dto) {
         PageParam pageParam = BeanCopyUtils.copy(dto,new PageParam());
         Page<UserDo> page = userService.selectUserList(pageParam,dto);
@@ -108,6 +113,7 @@ public class UserController {
 
     @PostMapping("/exportList")
     @Operation(summary = "导出用户列表")
+    @Log(title = "导出用户列表", businessType = BusinessType.OTHER)
     public void exportUserList(@Valid @RequestBody SelectUserListDto dto) {
         Page<UserDo> page = userService.selectUserList(null,dto);
         List<UserDo> data = page.getRecords();
@@ -128,30 +134,35 @@ public class UserController {
 
     @PostMapping("/getUserById")
     @Operation(summary = "根据id获取用户信息")
+    @Log(title = "根据id获取用户信息", businessType = BusinessType.OTHER)
     public R<GetUserByIdVo> getUserById(@Valid @NotBlank(message = "用户id不能为空") String id) {
         return userService.getUserById(id);
     }
 
     @PostMapping("/addUserToRedis")
     @Operation(summary = "添加用户到redis")
+    @Log(title = "添加用户到redis", businessType = BusinessType.OTHER)
     public R<String> addUserToRedis() {
         return userService.addUserToRedis();
     }
 
     @PostMapping("/getUserListFromRedis")
     @Operation(summary = "从redis中获取用户列表")
+    @Log(title = "从redis中获取用户列表", businessType = BusinessType.OTHER)
     public R<List<UserDo>> getUserListFromRedis() {
         return userService.getUserListFromRedis();
     }
 
     @PostMapping("/getUserByIdFromRedis")
     @Operation(summary = "从redis中根据用户id获取用户信息")
+    @Log(title = "从redis中根据用户id获取用户信息", businessType = BusinessType.OTHER)
     public R<UserDo> getUserByIdFromRedis(@Valid @NotBlank(message = "用户id不能为空") String id) {
         return userService.getUserByIdFromRedis(id);
     }
 
     @PostMapping("/updateInfo")
     @Operation(summary = "更新用户信息")
+    @Log(title = "更新用户信息", businessType = BusinessType.UPDATE)
     public R<String> updateInfo(@Valid @RequestBody UpdateInfoDto dto) {
         return userService.updateUserInfo(dto);
     }

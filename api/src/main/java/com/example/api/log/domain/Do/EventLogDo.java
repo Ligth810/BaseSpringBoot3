@@ -17,8 +17,8 @@ import java.util.Date;
 public class EventLogDo {
 
     @Schema(description = "日志id")
-    @TableId(type = IdType.ASSIGN_UUID)
-    private String id;
+    @TableId(type = IdType.ASSIGN_ID)
+    private Long id;
 
     @Schema(description = "操作用户id")
     private String userId;

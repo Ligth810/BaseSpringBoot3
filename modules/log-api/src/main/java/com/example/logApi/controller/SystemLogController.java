@@ -34,22 +34,23 @@ public class SystemLogController {
 
     @PostMapping("/list")
     @Operation(summary = "获取操作日志记录列表")
+    @Log(title = "操作日志", businessType = BusinessType.OTHER)
     public Page<SystemLogVo> list(@RequestBody GetSystemLogPageDto dto) {
         PageParam pageParam = BeanCopyUtils.copy(dto,new PageParam());
         return systemLogService.selectPageLogList(dto, pageParam);
     }
 
-    @Log(title = "操作日志", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     @Operation(summary = "导出操作日志记录")
+    @Log(title = "操作日志", businessType = BusinessType.EXPORT)
     public void export(@RequestBody GetSystemLogPageDto operLog, HttpServletResponse response) {
         List<SystemLogVo> list = systemLogMapper.selectLogList(operLog);
         ExcelUtil.exportExcel(list, "操作日志", SystemLogVo.class, response);
     }
 
-    @Log(title = "操作日志", businessType = BusinessType.DELETE)
     @PostMapping("/{operIds}")
     @Operation(summary = "删除操作日志记录")
+    @Log(title = "操作日志", businessType = BusinessType.DELETE)
     public R<Void> remove(@PathVariable @RequestBody Long[] operIds) {
         return R.ok(systemLogService.deleteLogByIds(operIds));
     }
@@ -61,9 +62,9 @@ public class SystemLogController {
         return systemLogService.selectLogById(id);
     }
 
-    @Log(title = "操作日志", businessType = BusinessType.CLEAN)
     @PostMapping("/clean")
     @Operation(summary = "清空操作日志记录")
+    @Log(title = "操作日志", businessType = BusinessType.CLEAN)
     public R<Void> clean() {
         systemLogService.cleanLog();
         return R.ok();
