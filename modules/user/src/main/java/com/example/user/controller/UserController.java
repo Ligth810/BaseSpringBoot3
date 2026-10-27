@@ -14,6 +14,8 @@ import com.example.common.idempotent.annotation.RepeatSubmit;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.common.mybatisPlus.page.PageParam;
+import com.example.common.ratelimiter.annotation.RateLimiter;
+import com.example.common.ratelimiter.enums.LimitType;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.core.utils.BeanCopyUtils;
 import com.example.user.pojo.Do.UserDo;
@@ -105,6 +107,7 @@ public class UserController {
     @PostMapping("/list")
     @Operation(summary = "获取用户列表")
     @Log(title = "获取用户列表", businessType = BusinessType.OTHER)
+    @RateLimiter(time = 2, count = 1, limitType = LimitType.IP)
     public R<Page<UserDo>> getUserList(@Valid @RequestBody SelectUserListDto dto) {
         PageParam pageParam = BeanCopyUtils.copy(dto,new PageParam());
         Page<UserDo> page = userService.selectUserList(pageParam,dto);
