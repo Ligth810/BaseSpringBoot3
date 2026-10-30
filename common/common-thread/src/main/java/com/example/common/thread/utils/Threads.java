@@ -1,4 +1,4 @@
-package com.example.common.core.utils;
+package com.example.common.thread.utils;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;

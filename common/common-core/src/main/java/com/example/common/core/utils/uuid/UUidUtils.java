@@ -1,4 +1,4 @@
-package com.example.common.core.utils;
+package com.example.common.core.utils.uuid;
 
 import cn.hutool.core.lang.UUID;
 

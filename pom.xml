@@ -25,6 +25,7 @@
 
     <properties>
         <java.version>21</java.version>
+        <uuidv7.version>6.1.1</uuidv7.version>
         <rocketmq.version>2.3.6</rocketmq.version>
         <mapstruct-plus.version>1.5.2</mapstruct-plus.version>
         <redisson.version>3.50.0</redisson.version>
@@ -55,6 +56,12 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Source: https://mvnrepository.com/artifact/com.github.f4b6a3/uuid-creator -->
+            <dependency>
+                <groupId>com.github.f4b6a3</groupId>
+                <artifactId>uuid-creator</artifactId>
+                <version>${uuidv7.version}</version>
+            </dependency>
             <!-- springdoc -->
             <dependency>
                 <groupId>org.springdoc</groupId>

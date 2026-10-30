@@ -1,4 +1,4 @@
-package com.example.common.core.utils.Snowflake;
+package com.example.common.core.utils.snowflake.generator;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;

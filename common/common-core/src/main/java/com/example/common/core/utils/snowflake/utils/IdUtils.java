@@ -1,4 +1,4 @@
-package com.example.common.core.utils.Snowflake;
+package com.example.common.core.utils.snowflake.utils;
 
 import cn.hutool.core.lang.Snowflake;
 import cn.hutool.core.util.IdUtil;
@@ -7,7 +7,7 @@ import cn.hutool.core.util.IdUtil;
  * ID生成工具类
  * 提供静态方法方便调用
  */
-public class idUtils {
+public class IdUtils {
 
     private static Snowflake snowflake = IdUtil.getSnowflake();
 

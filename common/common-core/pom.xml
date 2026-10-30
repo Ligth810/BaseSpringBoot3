@@ -19,6 +19,10 @@
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-all</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.github.f4b6a3</groupId>
+            <artifactId>uuid-creator</artifactId>
+        </dependency>
         <!-- Jakarta Servlet API (Spring Boot 3 使用 Jakarta) -->
         <dependency>
             <groupId>jakarta.servlet</groupId>

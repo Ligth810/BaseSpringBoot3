@@ -1,5 +1,6 @@
-package com.example.common.core.utils.Snowflake;
+package com.example.common.core.utils.snowflake.utils;
 
+import com.example.common.core.utils.snowflake.generator.SnowflakeIdGenerator;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
