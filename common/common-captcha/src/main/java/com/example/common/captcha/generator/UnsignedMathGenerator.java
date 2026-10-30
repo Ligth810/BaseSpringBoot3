@@ -1,9 +1,10 @@
-package com.example.common.core.utils;
+package com.example.common.captcha.generator;
 
 import cn.hutool.captcha.generator.CodeGenerator;
 import cn.hutool.core.math.Calculator;
 import cn.hutool.core.util.CharUtil;
 import cn.hutool.core.util.RandomUtil;
+import com.example.common.core.utils.StringUtils;
 import java.io.Serial;
 
 /**

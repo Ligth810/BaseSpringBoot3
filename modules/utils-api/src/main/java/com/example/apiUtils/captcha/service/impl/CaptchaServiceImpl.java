@@ -10,7 +10,7 @@ import com.example.common.core.domain.R;
 import com.example.common.core.exception.ServiceException;
 import com.example.common.mail.properties.MailProperties;
 import com.example.common.mail.utils.MailUtils;
-import com.example.common.core.enums.CaptchaType;
+import com.example.common.captcha.enums.CaptchaType;
 import com.example.common.core.constant.Constants;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.core.utils.SpringUtils;

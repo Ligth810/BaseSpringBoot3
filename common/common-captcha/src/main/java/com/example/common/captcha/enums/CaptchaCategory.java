@@ -1,4 +1,4 @@
-package com.example.common.core.enums;
+package com.example.common.captcha.enums;
 
 import cn.hutool.captcha.AbstractCaptcha;
 import cn.hutool.captcha.CircleCaptcha;

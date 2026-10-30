@@ -1,8 +1,8 @@
-package com.example.common.core.enums;
+package com.example.common.captcha.enums;
 
 import cn.hutool.captcha.generator.CodeGenerator;
 import cn.hutool.captcha.generator.RandomGenerator;
-import com.example.common.core.utils.UnsignedMathGenerator;
+import com.example.common.captcha.generator.UnsignedMathGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
