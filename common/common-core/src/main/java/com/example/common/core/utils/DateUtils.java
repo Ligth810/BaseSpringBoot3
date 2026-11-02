@@ -1,5 +1,6 @@
 package com.example.common.core.utils;
 
+import cn.hutool.core.date.DateUnit;
 import com.example.common.core.exception.ServiceException;
 import com.example.common.core.enums.FormatsType;
 import org.apache.commons.lang3.time.DateFormatUtils;
@@ -9,6 +10,7 @@ import java.text.SimpleDateFormat;
 import java.time.*;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
+import static cn.hutool.core.date.DateUtil.*;
 
 /**
  * 时间工具类
@@ -294,4 +296,78 @@ public class DateUtils extends org.apache.commons.lang3.time.DateUtils {
         }
     }
 
+    /**
+     * 根据指定日期时间获取时间段（凌晨 / 上午 / 中午 / 下午 / 晚上）
+     *
+     * @param date 日期时间
+     * @return 时间段描述
+     */
+    public static String getTodayHour(Date date) {
+        int hour = hour(date, true);
+        if (hour <= 6) {
+            return "凌晨";
+        } else if (hour < 12) {
+            return "上午";
+        } else if (hour == 12) {
+            return "中午";
+        } else if (hour <= 18) {
+            return "下午";
+        } else {
+            return "晚上";
+        }
+    }
+
+    /**
+     * 将日期格式化为仿微信的友好时间
+     * <p>
+     * 规则说明：
+     * 1. 未来时间：yyyy-MM-dd HH:mm
+     * 2. 今天：
+     * - 1 分钟内：刚刚
+     * - 1 小时内：X 分钟前
+     * - 超过 1 小时：凌晨/上午/中午/下午/晚上 HH:mm
+     * 3. 昨天：昨天 HH:mm
+     * 4. 本周：周X HH:mm
+     * 5. 今年内：MM-dd HH:mm
+     * 6. 非今年：yyyy-MM-dd HH:mm
+     *
+     * @param date 日期时间
+     * @return 格式化后的时间描述
+     */
+    public static String formatFriendlyTime(Date date) {
+        if (date == null) {
+            return "";
+        }
+        Date now = new Date();
+
+        // 未来时间或非今年
+        if (date.after(now) || year(date) != year(now)) {
+            return formatDateTime(date);
+        }
+
+        // 今天
+        if (isSameDay(date, now)) {
+            long minutes = between(date, now, DateUnit.MINUTE);
+            if (minutes < 1) {
+                return "刚刚";
+            }
+            if (minutes < 60) {
+                return minutes + "分钟前";
+            }
+            return getTodayHour(date) + " " + format(date, "HH:mm");
+        }
+
+        // 昨天
+        if (isSameDay(date, yesterday())) {
+            return "昨天 " + format(date, "HH:mm");
+        }
+
+        // 本周
+        if (isSameWeek(date, now, true)) {
+            return dayOfWeekEnum(date).toChinese("周") + " " + format(date, "HH:mm");
+        }
+
+        // 今年内其它时间
+        return format(date, "MM-dd HH:mm");
+    }
 }
