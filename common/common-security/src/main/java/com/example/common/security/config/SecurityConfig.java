@@ -3,6 +3,8 @@ package com.example.common.security.config;
 import cn.dev33.satoken.interceptor.SaInterceptor;
 import cn.dev33.satoken.router.SaRouter;
 import cn.dev33.satoken.stp.StpUtil;
+import com.example.common.core.utils.SpringUtils;
+import com.example.common.security.config.handler.AllUrlHandler;
 import com.example.common.security.config.properties.SecurityProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
@@ -25,12 +27,13 @@ public class SecurityConfig implements WebMvcConfigurer {
      */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+        AllUrlHandler allUrlHandler = SpringUtils.getBean(AllUrlHandler.class);
         // 注册路由拦截器，自定义验证规则
         registry.addInterceptor(new SaInterceptor(handler -> {
             // 登录验证 -- 排除多个路径
             SaRouter
                 // 获取所有的
-                .match("/**")
+                .match(allUrlHandler.getUrls())
                 // 排除白名单地址
                 .notMatch(securityProperties.getExcludes())
                 // 对未排除的路径进行检查

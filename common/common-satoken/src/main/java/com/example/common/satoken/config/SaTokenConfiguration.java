@@ -4,6 +4,7 @@ import cn.dev33.satoken.dao.SaTokenDao;
 import cn.dev33.satoken.jwt.StpLogicJwtForSimple;
 import cn.dev33.satoken.stp.StpLogic;
 import com.example.common.satoken.core.dao.PlusSaTokenDao;
+import com.example.common.satoken.handler.SaTokenExceptionHandler;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
 
@@ -24,5 +25,13 @@ public class SaTokenConfiguration {
     @Bean
     public SaTokenDao saTokenDao() {
         return new PlusSaTokenDao();
+    }
+
+    /**
+     * 异常处理器
+     */
+    @Bean
+    public SaTokenExceptionHandler saTokenExceptionHandler() {
+        return new SaTokenExceptionHandler();
     }
 }

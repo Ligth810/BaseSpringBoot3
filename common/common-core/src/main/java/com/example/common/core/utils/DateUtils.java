@@ -3,9 +3,12 @@ package com.example.common.core.utils;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.date.BetweenFormatter;
 import cn.hutool.core.date.DateUnit;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.lang.Assert;
 import com.example.common.core.exception.ServiceException;
 import com.example.common.core.enums.FormatsType;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.time.DateFormatUtils;
 import java.lang.management.ManagementFactory;
 import java.text.ParseException;
@@ -13,20 +16,12 @@ import java.text.SimpleDateFormat;
 import java.time.*;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
-import static cn.hutool.core.date.DateUtil.*;
 
 /**
  * 时间工具类
  */
-public class DateUtils extends org.apache.commons.lang3.time.DateUtils {
-    private static final String[] PARSE_PATTERNS = {
-        "yyyy-MM-dd", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM",
-        "yyyy/MM/dd", "yyyy/MM/dd HH:mm:ss", "yyyy/MM/dd HH:mm", "yyyy/MM",
-        "yyyy.MM.dd", "yyyy.MM.dd HH:mm:ss", "yyyy.MM.dd HH:mm", "yyyy.MM"};
-
-    @Deprecated
-    private DateUtils() {
-    }
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public class DateUtils extends DateUtil {
 
     /**
      * 获取当前日期和时间
@@ -146,23 +141,6 @@ public class DateUtils extends org.apache.commons.lang3.time.DateUtils {
             return new SimpleDateFormat(format.getTimeFormat()).parse(ts);
         } catch (ParseException e) {
             throw new RuntimeException(e);
-        }
-    }
-
-    /**
-     * 将对象转换为日期对象
-     *
-     * @param str 要转换的对象，通常是字符串
-     * @return 转换后的日期对象，如果转换失败或输入为null，则返回null
-     */
-    public static Date parseDate(Object str) {
-        if (str == null) {
-            return null;
-        }
-        try {
-            return parseDate(str.toString(), PARSE_PATTERNS);
-        } catch (ParseException e) {
-            return null;
         }
     }
 

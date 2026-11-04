@@ -1,6 +1,8 @@
 package com.example.common.redis.utils;
 
 import com.example.common.core.utils.SpringUtils;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.redisson.api.RMap;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
@@ -11,31 +13,19 @@ import java.util.Set;
  * 缓存操作工具类
  *
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 @SuppressWarnings(value = {"unchecked"})
 public class CacheUtils {
-
-    private static final CacheManager CACHE_MANAGER = SpringUtils.getBean(CacheManager.class);
-
-    private CacheUtils(){}
-
-    /**
-     * 获取缓存组内所有的KEY
-     *
-     * @param cacheNames 缓存组名称
-     */
-    public static Set<Object> keys(String cacheNames) {
-        RMap<Object, Object> rmap = (RMap<Object, Object>) CACHE_MANAGER.getCache(cacheNames).getNativeCache();
-        return rmap.keySet();
-    }
 
     /**
      * 获取缓存值
      *
      * @param cacheNames 缓存组名称
      * @param key        缓存key
+     * @return 缓存值
      */
     public static <T> T get(String cacheNames, Object key) {
-        Cache.ValueWrapper wrapper = CACHE_MANAGER.getCache(cacheNames).get(key);
+        Cache.ValueWrapper wrapper = getRequiredCache(cacheNames).get(key);
         return wrapper != null ? (T) wrapper.get() : null;
     }
 
@@ -47,7 +37,7 @@ public class CacheUtils {
      * @param value      缓存值
      */
     public static void put(String cacheNames, Object key, Object value) {
-        CACHE_MANAGER.getCache(cacheNames).put(key, value);
+        getRequiredCache(cacheNames).put(key, value);
     }
 
     /**
@@ -57,7 +47,7 @@ public class CacheUtils {
      * @param key        缓存key
      */
     public static void evict(String cacheNames, Object key) {
-        CACHE_MANAGER.getCache(cacheNames).evict(key);
+        getRequiredCache(cacheNames).evict(key);
     }
 
     /**
@@ -66,7 +56,31 @@ public class CacheUtils {
      * @param cacheNames 缓存组名称
      */
     public static void clear(String cacheNames) {
-        CACHE_MANAGER.getCache(cacheNames).clear();
+        getRequiredCache(cacheNames).clear();
+    }
+
+    /**
+     * 获取必需存在的缓存实例。
+     *
+     * @param cacheNames 缓存组名称
+     * @return 缓存实例
+     */
+    private static Cache getRequiredCache(String cacheNames) {
+        Cache cache = CacheManagerHolder.CACHE_MANAGER.getCache(cacheNames);
+        if (cache == null) {
+            throw new IllegalArgumentException("Cache '" + cacheNames + "' does not exist.");
+        }
+        return cache;
+    }
+
+    /**
+     * 延迟持有 Spring Cache 管理器。
+     */
+    private static class CacheManagerHolder {
+        /**
+         * Spring Cache 管理器。
+         */
+        private static final CacheManager CACHE_MANAGER = SpringUtils.getBean(CacheManager.class);
     }
 
 }
