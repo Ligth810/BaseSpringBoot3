@@ -1,13 +1,11 @@
 package com.example.common.mybatisPlus.enums;
 
+import com.example.common.core.utils.StringUtils;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.dromara.common.core.utils.StringUtils;
 
 /**
  * 数据库类型
- *
- * @author Lion Li
  */
 @Getter
 @AllArgsConstructor
