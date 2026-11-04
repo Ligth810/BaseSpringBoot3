@@ -1,4 +1,4 @@
-package com.example.common.ssl;
+package com.example.common.ssl.config.properties;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

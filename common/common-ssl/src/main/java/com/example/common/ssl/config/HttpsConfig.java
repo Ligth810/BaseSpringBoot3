@@ -1,5 +1,6 @@
-package com.example.common.ssl;
+package com.example.common.ssl.config;
 
+import com.example.common.ssl.config.properties.HttpsProperties;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;

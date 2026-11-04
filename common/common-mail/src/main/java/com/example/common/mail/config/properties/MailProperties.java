@@ -1,4 +1,4 @@
-package com.example.common.mail.properties;
+package com.example.common.mail.config.properties;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;

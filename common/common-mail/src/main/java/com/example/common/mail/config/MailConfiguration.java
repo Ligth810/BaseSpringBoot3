@@ -1,7 +1,7 @@
 package com.example.common.mail.config;
 
 import cn.hutool.extra.mail.MailAccount;
-import com.example.common.mail.properties.MailProperties;
+import com.example.common.mail.config.properties.MailProperties;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
