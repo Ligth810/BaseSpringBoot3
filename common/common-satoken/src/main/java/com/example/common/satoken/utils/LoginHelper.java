@@ -2,6 +2,7 @@ package com.example.common.satoken.utils;
 
 import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.stp.StpUtil;
+import cn.hutool.core.convert.Convert;
 import com.example.common.core.enums.DeviceType;
 import com.example.common.satoken.domain.LoginUserDO;
 
@@ -66,6 +67,38 @@ public class LoginHelper {
         loginUserDO = (LoginUserDO) StpUtil.getTokenSession().get(LOGIN_USER_KEY);
         SaHolder.getStorage().set(LOGIN_USER_KEY, loginUserDO);
         return loginUserDO;
+    }
+
+    /**
+     * 获取当前登录用户 ID。
+     *
+     * @return 用户 ID
+     */
+    public static Long getUserId() {
+        return Convert.toLong(getExtra());
+    }
+
+    /**
+     * 获取当前登录用户 ID 字符串。
+     *
+     * @return 用户 ID 字符串
+     */
+    public static String getUserIdStr() {
+        return Convert.toStr(getExtra());
+    }
+
+    /**
+     * 获取当前 Token 的扩展信息
+     *
+     * @return 对应的扩展数据
+     */
+    private static Object getExtra() {
+        try {
+            LoginUserDO loginUser = LoginHelper.getLoginUser();
+            return loginUser.getId();
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /**

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.apiUtils.message.mapper.SysMessageMapper">
+
+    <select id="selectMessageBox" resultType="com.example.apiUtils.message.pojo.Do.SysMessage">
+        SELECT *
+        FROM sys_message
+        WHERE category = #{category}
+          AND create_time >= DATE_SUB(NOW(), INTERVAL #{days} DAY)
+          AND (
+            send_user_ids = #{globalUserIds}
+            OR FIND_IN_SET(#{userId}, send_user_ids)
+          )
+        ORDER BY create_time DESC, message_id DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

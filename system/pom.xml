@@ -25,20 +25,8 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>com.example.common-core</groupId>
-            <artifactId>common-core</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
             <groupId>com.example.common-security</groupId>
             <artifactId>common-security</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.example.common-satoken</groupId>
-            <artifactId>common-satoken</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>

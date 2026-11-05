@@ -22,6 +22,12 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>api</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
             <groupId>com.example.common-ratelimiter</groupId>
             <artifactId>common-ratelimiter</artifactId>
             <version>0.0.1-SNAPSHOT</version>
@@ -42,6 +48,12 @@
         <dependency>
             <groupId>com.example.common-deepseek</groupId>
             <artifactId>common-deepseek</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.example.common-push</groupId>
+            <artifactId>common-push</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
