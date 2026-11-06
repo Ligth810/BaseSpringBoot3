@@ -1,6 +1,8 @@
 package com.example.auth.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
+import com.example.api.log.domain.dto.PushPayloadDTO;
+import com.example.api.message.service.MessageService;
 import com.example.auth.dto.PasswordLoginDto;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.*;
@@ -18,17 +20,28 @@ import com.example.common.thread.utils.VirtualThreadUtils;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.Date;
+import java.util.List;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
+@Slf4j
 @Service
 @Transactional
 public class PasswordLoginServiceImpl implements PasswordLoginService {
 
     @Resource
     private UserMapper userMapper;
+
+    @Resource
+    private MessageService messageService;
+
+    @Resource(name = "scheduledExecutorService")
+    private ScheduledExecutorService scheduledExecutorService;
 
     @Override
     public R<String> simpleLogin(String username, String password) {
@@ -72,8 +85,20 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
             String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "通过账密登录系统";
             LogUtil.eventLog(loginUser, LogTypeEnum.LOGIN.getType(), logStr, LogRateEnum.INFO.getRate());
         });
+        scheduledExecutorService.schedule(() -> {
+            messageService.publishMessage(
+                    List.of(user.getId()),
+                    PushPayloadDTO.of(
+                            PushTypeEnum.MESSAGE,
+                            PushSourceEnum.BACKEND,
+                            user.getName()+MsgEnum.LOGIN_SUCCESS_MSG.getMsg(),
+                            null
+                    )
+            );
+            log.info("用户 {} 成功登录系统", user.getName());
+        }, 5, TimeUnit.SECONDS);
         // 返回 Token 信息
-        return R.ok(MsgEnum.LOGIN_SUCCESS.getMsg(), StpUtil.getTokenInfo());
+        return R.ok(StpUtil.getTokenInfo());
     }
 
     @Override
@@ -125,6 +150,18 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
             String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "通过账密登录系统";
             LogUtil.eventLog(loginUser, LogTypeEnum.LOGIN.getType(), logStr, LogRateEnum.INFO.getRate());
         });
-        return R.ok(MsgEnum.LOGIN_SUCCESS.getMsg(), StpUtil.getTokenInfo());    //  StpUtil.getTokenValue();
+        scheduledExecutorService.schedule(() -> {
+            messageService.publishMessage(
+                    List.of(user.getId()),
+                    PushPayloadDTO.of(
+                            PushTypeEnum.MESSAGE,
+                            PushSourceEnum.BACKEND,
+                            user.getName()+MsgEnum.LOGIN_SUCCESS_MSG.getMsg(),
+                            null
+                    )
+            );
+            log.info("用户 {} 成功登录系统", user.getName());
+        }, 5, TimeUnit.SECONDS);
+        return R.ok(StpUtil.getTokenInfo());    //  StpUtil.getTokenValue();//只返回token，不返回其他信息
     }
 }

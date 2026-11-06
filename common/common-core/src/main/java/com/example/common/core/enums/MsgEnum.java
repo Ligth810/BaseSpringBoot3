@@ -3,6 +3,7 @@ package com.example.common.core.enums;
 public enum MsgEnum {
 
     LOGIN_SUCCESS("登录成功！"),
+    LOGIN_SUCCESS_MSG("，欢迎登录房价预测系统！"),
     LOGOUT_SUCCESS("退出登录成功！"),
     QUERY_SUCCESS("查询成功！"),
     SAVE_SUCCESS("保存成功！"),
