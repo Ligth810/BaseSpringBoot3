@@ -1,9 +1,13 @@
 package com.example.common.satoken.utils;
 
 import cn.dev33.satoken.context.SaHolder;
+import cn.dev33.satoken.exception.NotLoginException;
+import cn.dev33.satoken.session.SaSession;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.convert.Convert;
+import cn.hutool.core.util.ObjectUtil;
 import com.example.common.core.enums.DeviceType;
+import com.example.common.core.utils.StringUtils;
 import com.example.common.satoken.domain.LoginUserDO;
 
 
@@ -69,52 +73,38 @@ public class LoginHelper {
         return loginUserDO;
     }
 
-//
-//    /**
-//     * 获取当前 Token 对应的登录用户信息。
-//     *
-//     * @return 登录用户
-//     */
-//    public static <T extends LoginUserDO> T getLoginUser() {
-//        try {
-//            return getLoginUser(StpUtil.getTokenSession());
-//        } catch (NotLoginException e) {
-//            return null;
-//        }
-//    }
-//
-//    /**
-//     * 根据指定 Token 获取登录用户信息。
-//     *
-//     * @param token Token
-//     * @return 登录用户
-//     */
-//    public static <T extends LoginUserDO> T getLoginUser(String token) {
-//        if (StringUtils.isBlank(token)) {
-//            return null;
-//        }
-//        SaSession session;
-//        try {
-//            session = StpUtil.getTokenSessionByToken(token);
-//        } catch (NotLoginException e) {
-//            return null;
-//        }
-//        return getLoginUser(session);
-//    }
-//
-//    /**
-//     * 从会话中读取登录用户。
-//     *
-//     * @param session 登录会话
-//     * @return 登录用户
-//     */
-//    @SuppressWarnings("unchecked")
-//    private static <T extends LoginUserDO> T getLoginUser(SaSession session) {
-//        if (ObjectUtil.isNull(session)) {
-//            return null;
-//        }
-//        return (T) session.get(LOGIN_USER_KEY);
-//    }
+    /**
+     * 根据指定 Token 获取登录用户信息。
+     *
+     * @param token Token
+     * @return 登录用户
+     */
+    public static <T extends LoginUserDO> T getLoginUser(String token) {
+        if (StringUtils.isBlank(token)) {
+            return null;
+        }
+        SaSession session;
+        try {
+            session = StpUtil.getTokenSessionByToken(token);
+        } catch (NotLoginException e) {
+            return null;
+        }
+        return getLoginUser(session);
+    }
+
+    /**
+     * 从会话中读取登录用户。
+     *
+     * @param session 登录会话
+     * @return 登录用户
+     */
+    @SuppressWarnings("unchecked")
+    private static <T extends LoginUserDO> T getLoginUser(SaSession session) {
+        if (ObjectUtil.isNull(session)) {
+            return null;
+        }
+        return (T) session.get(LOGIN_USER_KEY);
+    }
 
     /**
      * 获取当前登录用户 ID。
