@@ -25,14 +25,14 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>com.example.log-api</groupId>
-            <artifactId>log-api</artifactId>
+            <groupId>com.example.system-log</groupId>
+            <artifactId>system-log</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>com.example.api-utils</groupId>
-            <artifactId>utils-api</artifactId>
+            <groupId>com.example.system-api</groupId>
+            <artifactId>system-api</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>

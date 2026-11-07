@@ -13,8 +13,8 @@
     <artifactId>modules</artifactId>
     <packaging>pom</packaging>
     <modules>
-        <module>utils-api</module>
-        <module>log-api</module>
+        <module>system-api</module>
+        <module>system-log</module>
         <module>user</module>
         <module>mcp</module>
     </modules>

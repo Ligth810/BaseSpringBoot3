@@ -118,15 +118,15 @@ springdoc:
     - group: 'user'
       paths-to-match: '/**'
       packages-to-scan: com.example.user
-    - group: 'log'
+    - group: 'systemLog'
       paths-to-match: '/**'
-      packages-to-scan: com.example.logApi
+      packages-to-scan: com.example.systemLog
     - group: 'mcp'
       paths-to-match: '/**'
       packages-to-scan: com.example.mcp
-    - group: 'apiUtils'
+    - group: 'systemApi'
       paths-to-match: '/**'
-      packages-to-scan: com.example.apiUtils
+      packages-to-scan: com.example.systemApi
 # knife4j的增强配置，不需要增强可以不配
 knife4j:
   setting:
