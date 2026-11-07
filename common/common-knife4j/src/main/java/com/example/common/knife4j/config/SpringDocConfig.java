@@ -2,7 +2,6 @@ package com.example.common.knife4j.config;
 
 import com.example.common.core.utils.StringUtils;
 import com.example.common.knife4j.config.properties.SpringDocProperties;
-import com.example.common.knife4j.core.customizer.ClassTagOperationCustomizer;
 import com.example.common.knife4j.core.customizer.JavadocOperationCustomizer;
 import com.example.common.knife4j.core.resolver.JavadocResolver;
 import com.example.common.knife4j.core.resolver.SaTokenAnnotationMetadataJavadocResolver;
@@ -15,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 import org.springdoc.core.configuration.SpringDocConfiguration;
 import org.springdoc.core.customizers.GlobalOpenApiCustomizer;
 import org.springdoc.core.customizers.OpenApiBuilderCustomizer;
-import org.springdoc.core.customizers.OpenApiCustomizer;
 import org.springdoc.core.customizers.ServerBaseUrlCustomizer;
 import org.springdoc.core.properties.SpringDocConfigProperties;
 import org.springdoc.core.providers.JavadocProvider;
@@ -28,7 +26,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.web.ServerProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -87,15 +84,6 @@ public class SpringDocConfig {
                                          Optional<List<OpenApiBuilderCustomizer>> openApiBuilderCustomisers,
                                          Optional<List<ServerBaseUrlCustomizer>> serverBaseUrlCustomisers, Optional<JavadocProvider> javadocProvider) {
         return new OpenApiHandler(openAPI, securityParser, springDocConfigProperties, propertyResolverUtils, openApiBuilderCustomisers, serverBaseUrlCustomisers, javadocProvider);
-    }
-
-    /**
-     * Controller 类级标签增强
-     */
-    @Bean
-    public ClassTagOperationCustomizer classTagOperationCustomizer(Optional<JavadocProvider> javadocProvider,
-                                                                   PropertyResolverUtils propertyResolverUtils) {
-        return new ClassTagOperationCustomizer(javadocProvider, propertyResolverUtils);
     }
 
     /**
