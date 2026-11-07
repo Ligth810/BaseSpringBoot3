@@ -118,6 +118,9 @@ springdoc:
     - group: 'user'
       paths-to-match: '/**'
       packages-to-scan: com.example.user
+    - group: 'captcha'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.captcha
     - group: 'systemLog'
       paths-to-match: '/**'
       packages-to-scan: com.example.systemLog

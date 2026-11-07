@@ -1,0 +1,61 @@
+package com.example.systemApi.service.impl;
+
+import cn.hutool.core.util.RandomUtil;
+import com.example.systemApi.service.SmsService;
+import com.example.common.core.domain.R;
+import com.example.common.core.enums.KeysEnum;
+import com.example.common.core.constant.Constants;
+import com.example.common.redis.utils.RedisUtils;
+import com.example.common.sms.AliyunSmsHelper;
+import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import java.time.Duration;
+import java.util.concurrent.Executor;
+
+@Slf4j
+@Service
+public class SmsServiceImpl implements SmsService {
+
+    @Resource(name = "taskExecutor")
+    private Executor taskExecutor;
+
+    @Resource
+    private AliyunSmsHelper aliyunSmsHelper;
+
+    @Override
+    public R<String> sendCode(String phone) {
+        // 1. 检查是否频繁发送（1分钟内）
+        String frequencyKey = KeysEnum.PREFIX_VERIFICATION_CODE_FREQUENCY.getKey() + phone; // 用于频率限制的key
+        boolean isFrequent = RedisUtils.hasKey(frequencyKey);
+        if (isFrequent) {
+            // 获取剩余时间
+            long expireTime = RedisUtils.getTimeToLive(frequencyKey);
+            return R.fail("发送太频繁，请" + expireTime + "秒后再试");
+        }
+
+        // 2. 生成6位随机数字验证码
+        String verificationCode = RandomUtil.randomNumbers(6);
+
+        // 3. 删除该手机号之前的所有验证码记录
+        String codeKey = KeysEnum.PREFIX_VERIFICATION_CODE.getKey() + phone;
+        RedisUtils.deleteObject(codeKey);
+        // 4. 异步发送短信
+        taskExecutor.execute(() -> {
+            String signName = "速通互联验证码";
+            String templateCode = "100001";
+            String templateParam = String.format("{\"code\":\"%s\",\"min\":\"3\"}", verificationCode);
+
+            // 调用短信接口
+            aliyunSmsHelper.sendMessage(signName, templateCode, phone, templateParam);
+
+            // 5. 发送成功，存储验证码（有效期3分钟）
+            RedisUtils.setCacheObject(codeKey, verificationCode, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
+
+            // 6. 设置频率限制标记（有效期1分钟）
+            RedisUtils.setCacheObject(frequencyKey, "1", Duration.ofMinutes(Constants.CAPTCHA_SMSSENDINTERVAL));
+            log.info("短信发送成功，手机号: {}, 验证码: {}", phone, verificationCode);
+        });
+        return R.ok("验证码已发送");
+    }
+}

@@ -17,6 +17,7 @@
         <module>system-log</module>
         <module>user</module>
         <module>mcp</module>
+        <module>captcha</module>
     </modules>
 
     <dependencies>

@@ -6,7 +6,7 @@ import com.example.common.core.domain.R;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.common.log.enums.LogRateEnum;
-import com.example.systemApi.captcha.service.LineCaptchaService;
+import com.example.systemApi.service.captcha.LineCaptchaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;

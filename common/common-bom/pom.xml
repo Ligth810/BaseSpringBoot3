@@ -15,12 +15,6 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.example.common-captcha</groupId>
-            <artifactId>common-captcha</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
             <groupId>com.example.common-core</groupId>
             <artifactId>common-core</artifactId>
             <version>0.0.1-SNAPSHOT</version>
