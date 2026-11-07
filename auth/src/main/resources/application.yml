@@ -5,9 +5,6 @@ server:
     key-store-type: PKCS12 # 证书存储格式（与生成时的-storetype一致）
     key-alias: springboothttps # 证书别名（与生成时的-alias一致）
     enabled: false
-  netty:
-    connection-timeout: 30s
-    idle-timeout: 10m
   shutdown: graceful
   servlet:
     # 应用的访问路径
