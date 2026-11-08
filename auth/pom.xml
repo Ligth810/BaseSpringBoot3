@@ -8,15 +8,9 @@
         <artifactId>SaTokenModules</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
-
     <groupId>com.example.auth</groupId>
     <artifactId>auth</artifactId>
 
-    <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
     <dependencies>
         <dependency>
             <groupId>com.example.user</groupId>
@@ -25,13 +19,13 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>com.example.system-log</groupId>
+            <groupId>com.example.systemLog</groupId>
             <artifactId>system-log</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>com.example.system-api</groupId>
+            <groupId>com.example.systemApi</groupId>
             <artifactId>system-api</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
@@ -60,16 +54,4 @@
             <artifactId>mysql-connector-j</artifactId>
         </dependency>
     </dependencies>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <skip>true</skip>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
 </project>
