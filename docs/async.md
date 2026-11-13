@@ -1,2 +1,0 @@
-@async是用来完成异步工作的，常搭配completableFuture来使用。
-在AsyncConfig配置使用@async时用什么线程，默认是使用taskExecutor。启动类要加上@EnableAsync注解。
