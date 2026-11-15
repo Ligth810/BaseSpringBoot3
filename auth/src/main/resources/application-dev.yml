@@ -91,8 +91,8 @@ spring:
     port: 465
     # 验证
     auth: true
-    # 发送协议, 如果配置SSL端口，这里的发送协议改为 smtp
-    protocol: smtp
+    # 发送协议, 如果配置SSL端口，这里的发送协议改为 smtps
+    protocol: smtps
     # 发送方，遵循RFC-822标准
     from: 3398000671@qq.com
     # 发送方的邮箱地址
