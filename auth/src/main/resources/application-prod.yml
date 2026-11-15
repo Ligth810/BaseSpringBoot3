@@ -20,32 +20,32 @@ spring:
           url: jdbc:mysql://172.20.10.7:3306/bishe?useUnicode=true&characterEncoding=utf-8&useSSL=true&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
           username: ${DB_USERNAME:root}
           password: ${DB_PASSWORD:123456}
-      #        # 从库数据源
-      #        slave:
-      #          lazy: true
-      #          type: ${spring.datasource.type}
-      #          driverClassName: com.mysql.cj.jdbc.Driver
-      #          url: jdbc:mysql://<生产数据库地址>:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
-      #          username: ${DB_USERNAME:root}
-      #          password: ${DB_PASSWORD:root}
-      #        oracle:
-      #          type: ${spring.datasource.type}
-      #          driverClassName: oracle.jdbc.OracleDriver
-      #          url: jdbc:oracle:thin:@//<生产数据库地址>:1521/XE
-      #          username: ${DB_USERNAME:root}
-      #          password: ${DB_PASSWORD:root}
-      #        postgres:
-      #          type: ${spring.datasource.type}
-      #          driverClassName: org.postgresql.Driver
-      #          url: jdbc:postgresql://<生产数据库地址>:5432/postgres?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
-      #          username: ${DB_USERNAME:root}
-      #          password: ${DB_PASSWORD:root}
-      #        sqlserver:
-      #          type: ${spring.datasource.type}
-      #          driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
-      #          url: jdbc:sqlserver://<生产数据库地址>:1433;DatabaseName=tempdb;SelectMethod=cursor;encrypt=false;rewriteBatchedStatements=true
-      #          username: ${DB_USERNAME:root}
-      #          password: ${DB_PASSWORD:root}
+#        # 从库数据源
+#        slave:
+#          lazy: true
+#          type: ${spring.datasource.type}
+#          driverClassName: com.mysql.cj.jdbc.Driver
+#          url: jdbc:mysql://<生产数据库地址>:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+#          username: ${DB_USERNAME:root}
+#          password: ${DB_PASSWORD:root}
+        postgres:
+          type: ${spring.datasource.type}
+          driverClassName: org.postgresql.Driver
+          url: jdbc:postgresql://172.20.10.7:5432/fjycxt?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+          username: ${DB_USERNAME:postgres}
+          password: ${DB_PASSWORD:root}
+#        oracle:
+#          type: ${spring.datasource.type}
+#          driverClassName: oracle.jdbc.OracleDriver
+#          url: jdbc:oracle:thin:@//<生产数据库地址>:1521/XE
+#          username: ${DB_USERNAME:root}
+#          password: ${DB_PASSWORD:root}
+#        sqlserver:
+#          type: ${spring.datasource.type}
+#          driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
+#          url: jdbc:sqlserver://<生产数据库地址>:1433;DatabaseName=tempdb;SelectMethod=cursor;encrypt=false;rewriteBatchedStatements=true
+#          username: ${DB_USERNAME:root}
+#          password: ${DB_PASSWORD:root}
       hikari:
         maximum-pool-size: 30       # 最大连接数
         minimum-idle: 10             # 最小空闲连接数
