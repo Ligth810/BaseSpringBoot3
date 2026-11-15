@@ -37,6 +37,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema(description = "$!{tableInfo.comment}")
 public class $!{tableInfo.name}Entity implements Serializable {
     private static final long serialVersionUID = $!tool.serial();
+    
 #foreach($column in $tableInfo.pkColumn)
     #if(${column.comment})
     /**
@@ -95,6 +96,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 public class $!{tableInfo.name}Entity implements Serializable {
 
     private static final long serialVersionUID = $!tool.serial();
+    
 #foreach($column in $tableInfo.pkColumn)
     #if(${column.comment})
     /**
@@ -132,9 +134,6 @@ import org.apache.ibatis.annotations.Mapper;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
 import $!{tableInfo.savePackageName}.entity.$!{tableInfo.name}Entity;
 
-/**
- * $!{tableInfo.comment} 
- */
 @Mapper
 public interface $!{tableInfo.name}Mapper extends BaseMapperPlus<$!{tableInfo.name}Mapper, $!{tableInfo.name}Entity> {
 
@@ -238,6 +237,7 @@ import $!{tableInfo.savePackageName}.mapper.$!{tableInfo.name}Mapper;
 import $!{tableInfo.savePackageName}.service.$!{tableInfo.name}Service;
 import org.springframework.stereotype.Service;
 import jakarta.annotation.Resource;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * $!{tableInfo.comment}($!{tableInfo.name})表服务实现类
@@ -246,6 +246,7 @@ import jakarta.annotation.Resource;
  * @since $!time.currTime()
  */
 @Service("$!tool.firstLowerCase($!{tableInfo.name})Service")
+@Transactional
 public class $!{tableName} implements $!{tableInfo.name}Service {
 
     @Resource
