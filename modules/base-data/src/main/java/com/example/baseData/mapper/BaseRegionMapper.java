@@ -1,5 +1,6 @@
 package com.example.baseData.mapper;
 
+import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.mybatisplus.extension.plugins.datasource.Sharding;
 import com.example.baseData.bo.GetFjPageListBo;
 import org.apache.ibatis.annotations.Mapper;

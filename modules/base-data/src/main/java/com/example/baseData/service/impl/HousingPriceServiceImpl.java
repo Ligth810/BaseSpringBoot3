@@ -1,5 +1,6 @@
 package com.example.baseData.service.impl;
 
+import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.baseData.bo.GetFjPageListBo;
 import com.example.baseData.entity.BaseRegionEntity;
@@ -13,7 +14,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import jakarta.annotation.Resource;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
  * @author 黄家力
  * @since 2026-11-15 23:55:21
  */
-@Service("housingPriceService")
+@Service
 @Transactional
 public class HousingPriceServiceImpl implements HousingPriceService {
 
@@ -36,6 +36,7 @@ public class HousingPriceServiceImpl implements HousingPriceService {
     private HousingPriceMapper housingPriceMapper;
 
     @Override
+    @DS("postgres")
     public Page<GetFjxqByIdVo> getFjPageList(PageParam pageParam, GetFjPageListBo dto) {
         List<BaseRegionEntity> regions = baseRegionMapper.getRegionListByCondition(dto);
 
