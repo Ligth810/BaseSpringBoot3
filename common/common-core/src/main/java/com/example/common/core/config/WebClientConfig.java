@@ -1,5 +1,6 @@
-package com.example.common.deepseek;
+package com.example.common.core.config;
 
+import com.example.common.core.config.properties.DeepSeekProperties;
 import io.netty.channel.ChannelOption;
 import io.netty.handler.timeout.ReadTimeoutHandler;
 import io.netty.handler.timeout.WriteTimeoutHandler;
@@ -18,12 +19,12 @@ import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
 @Configuration
-@EnableConfigurationProperties(DeepSeekProperties.class)
+@EnableConfigurationProperties(com.example.common.core.config.properties.DeepSeekProperties.class)
 public class WebClientConfig {
 
     @Bean
-    @Qualifier("tencentDWWebClient")
-    public WebClient tencentDWWebClient() {
+    @Qualifier("locationWebClient")
+    public WebClient locationWebClient() {
         return WebClient.builder()
                 .baseUrl("https://lbs.qq.com/")
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)

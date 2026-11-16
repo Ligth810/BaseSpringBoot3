@@ -1,13 +1,13 @@
-package com.example.common.tencent;
+package com.example.common.core.enums;
 
-public enum TencentDWEnum {
+public enum LocationMsgEnum {
 
     IPDW_OK("获取IP定位信息成功！"),
     IPDW_ERROR("获取IP定位信息失败！");
 
     private String msg;
 
-    TencentDWEnum(String msg){this.msg=msg;}
+    LocationMsgEnum(String msg){this.msg=msg;}
 
     public String getMsg() {
         return msg;

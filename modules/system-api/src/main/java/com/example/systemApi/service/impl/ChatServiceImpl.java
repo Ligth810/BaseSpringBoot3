@@ -3,7 +3,7 @@ package com.example.systemApi.service.impl;
 import com.example.systemApi.bo.chat.ChatRequest;
 import com.example.systemApi.service.ChatService;
 import com.example.systemApi.vo.chat.ChatResponse;
-import com.example.common.deepseek.DeepSeekProperties;
+import com.example.common.core.config.properties.DeepSeekProperties;
 import com.example.common.core.enums.AIChatEnum;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

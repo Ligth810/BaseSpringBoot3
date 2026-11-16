@@ -1,4 +1,4 @@
-package com.example.common.deepseek;
+package com.example.common.core.config.properties;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

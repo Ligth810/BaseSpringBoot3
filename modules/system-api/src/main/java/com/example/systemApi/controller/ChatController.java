@@ -2,7 +2,7 @@ package com.example.systemApi.controller;
 
 import com.example.systemApi.service.ChatService;
 import com.example.systemApi.vo.chat.ChatResponse;
-import com.example.common.deepseek.DeepSeekProperties;
+import com.example.common.core.config.properties.DeepSeekProperties;
 import io.github.pigmesh.ai.deepseek.core.DeepSeekClient;
 import io.github.pigmesh.ai.deepseek.core.chat.ChatCompletionRequest;
 import io.github.pigmesh.ai.deepseek.core.chat.ChatCompletionResponse;

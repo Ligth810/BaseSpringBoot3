@@ -1,5 +1,7 @@
 package com.example.systemApi.service.impl;
 
+import com.example.common.core.config.properties.LocationProperties;
+import com.example.common.core.enums.LocationMsgEnum;
 import com.example.systemApi.service.LocationService;
 import com.example.systemApi.vo.location.LocationFWVo;
 import com.example.systemApi.vo.location.LocationResponse;
@@ -9,8 +11,6 @@ import com.example.common.core.enums.LocationEnum;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.satoken.utils.LoginHelper;
-import com.example.common.tencent.TencentDWEnum;
-import com.example.common.tencent.TencentDWProperties;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Resource;
@@ -29,11 +29,11 @@ public class LocationServiceImpl implements LocationService {
     private ObjectMapper objectMapper;
 
     @Resource
-    private TencentDWProperties tencentDWProperties;
+    private LocationProperties locationProperties;
 
     @Resource
-    @Qualifier("tencentDWWebClient")
-    private WebClient tencentDWWebClient;
+    @Qualifier("locationWebClient")
+    private WebClient locationWebClient;
 
     @Override
     public R<LocationVo> getIpLocation() {
@@ -42,17 +42,17 @@ public class LocationServiceImpl implements LocationService {
             String userId = loginUserDO.getId();
             LocationVo vo = RedisUtils.getCacheObject(LocationEnum.LOCATIONZDY.getKey() + userId);
             if (vo != null) {
-                return R.ok(TencentDWEnum.IPDW_OK.getMsg(), vo);
+                return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), vo);
             } else {
                 // 构建请求URL
-                String url = UriComponentsBuilder.fromUriString(tencentDWProperties.getUrl())
-                        .queryParam("key", tencentDWProperties.getKey())
+                String url = UriComponentsBuilder.fromUriString(locationProperties.getUrl())
+                        .queryParam("key", locationProperties.getKey())
                         .queryParam("output", "json")
                         .build()
                         .toUriString();
 
                 // 发送请求并获取响应（同步阻塞）
-                String responseBody = tencentDWWebClient.get()
+                String responseBody = locationWebClient.get()
                         .uri(url)
                         .retrieve()
                         .bodyToMono(String.class)
@@ -63,10 +63,10 @@ public class LocationServiceImpl implements LocationService {
                 JsonNode resultNode = rootNode.path("result");
                 LocationVo locationVo = objectMapper.treeToValue(resultNode, LocationVo.class);
                 RedisUtils.setCacheObject(LocationEnum.LOCATIONZDY.getKey() + userId, locationVo, Duration.ofHours(1));
-                return R.ok(TencentDWEnum.IPDW_OK.getMsg(), locationVo);
+                return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), locationVo);
             }
         } catch (Exception e) {
-            return R.fail(TencentDWEnum.IPDW_ERROR.getMsg(), e.getMessage());
+            return R.fail(LocationMsgEnum.IPDW_ERROR.getMsg(), e.getMessage());
         }
     }
 
@@ -77,26 +77,26 @@ public class LocationServiceImpl implements LocationService {
             String userId = loginUserDO.getId();
             LocationResponse vo = RedisUtils.getCacheObject(LocationEnum.LOCATIONORIGINAL.getKey() + userId);
             if (vo != null) {
-                return R.ok(TencentDWEnum.IPDW_OK.getMsg(), vo);
+                return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), vo);
             } else {
                 // 构建请求URL
-                String url = UriComponentsBuilder.fromUriString(tencentDWProperties.getUrl())
-                        .queryParam("key", tencentDWProperties.getKey())
+                String url = UriComponentsBuilder.fromUriString(locationProperties.getUrl())
+                        .queryParam("key", locationProperties.getKey())
                         .queryParam("output", "json")
                         .build()
                         .toUriString();
 
                 // 发送请求并获取响应（同步阻塞）
-                LocationResponse responseBody = tencentDWWebClient.get()
+                LocationResponse responseBody = locationWebClient.get()
                         .uri(url)
                         .retrieve()
                         .bodyToMono(LocationResponse.class)
                         .block();  // 阻塞直到拿到结果
                 RedisUtils.setCacheObject(LocationEnum.LOCATIONORIGINAL.getKey() + userId, responseBody, Duration.ofHours(1));
-                return R.ok(TencentDWEnum.IPDW_OK.getMsg(), responseBody);
+                return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), responseBody);
             }
         } catch (Exception e) {
-            return R.fail(TencentDWEnum.IPDW_ERROR.getMsg(), e.getMessage());
+            return R.fail(LocationMsgEnum.IPDW_ERROR.getMsg(), e.getMessage());
         }
     }
 
@@ -107,17 +107,17 @@ public class LocationServiceImpl implements LocationService {
             String userId = loginUserDO.getId();
             LocationFWVo vo = RedisUtils.getCacheObject(LocationEnum.LOCATION.getKey() + userId);
             if (vo != null) {
-                return R.ok(TencentDWEnum.IPDW_OK.getMsg(), vo);
+                return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), vo);
             } else {
                 // 构建请求URL
-                String url = UriComponentsBuilder.fromUriString(tencentDWProperties.getUrl())
-                        .queryParam("key", tencentDWProperties.getKey())
+                String url = UriComponentsBuilder.fromUriString(locationProperties.getUrl())
+                        .queryParam("key", locationProperties.getKey())
                         .queryParam("output", "json")
                         .build()
                         .toUriString();
 
                 // 获取响应
-                String responseBody = tencentDWWebClient.get()
+                String responseBody = locationWebClient.get()
                         .uri(url)
                         .retrieve()
                         .bodyToMono(String.class)
@@ -137,11 +137,11 @@ public class LocationServiceImpl implements LocationService {
                 adInfo.setLat(locationNode.path("lat").asDouble());
                 adInfo.setLng(locationNode.path("lng").asDouble());
                 RedisUtils.setCacheObject(LocationEnum.LOCATION.getKey() + userId, adInfo, Duration.ofHours(1));
-                return R.ok(TencentDWEnum.IPDW_OK.getMsg(), adInfo);
+                return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), adInfo);
             }
         }
         catch (Exception e) {
-            return R.fail(TencentDWEnum.IPDW_ERROR.getMsg(), e.getMessage());
+            return R.fail(LocationMsgEnum.IPDW_ERROR.getMsg(), e.getMessage());
         }
     }
 
@@ -151,17 +151,17 @@ public class LocationServiceImpl implements LocationService {
         String userId = loginUserDO.getId();
         LocationFWVo vo = RedisUtils.getCacheObject(LocationEnum.LOCATION.getKey() + userId);
         if (vo != null) {
-            return R.ok(TencentDWEnum.IPDW_OK.getMsg(), vo);
+            return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), vo);
         } else {
             // 构建请求URL
-            String url = UriComponentsBuilder.fromUriString(tencentDWProperties.getUrl())
-                    .queryParam("key", tencentDWProperties.getKey())
+            String url = UriComponentsBuilder.fromUriString(locationProperties.getUrl())
+                    .queryParam("key", locationProperties.getKey())
                     .queryParam("output", "json")
                     .build()
                     .toUriString();
 
             // 获取整个响应，使用Map接收
-            Map responseBody = tencentDWWebClient.get()
+            Map responseBody = locationWebClient.get()
                     .uri(url)
                     .retrieve()
                     .bodyToMono(Map.class)
@@ -185,7 +185,7 @@ public class LocationServiceImpl implements LocationService {
             adInfo.setDistrict((String) adInfoMap.get("district"));
             adInfo.setAdcode((Integer) adInfoMap.get("adcode"));
             RedisUtils.setCacheObject(LocationEnum.LOCATION.getKey() + userId, adInfo, Duration.ofHours(1));
-            return R.ok(TencentDWEnum.IPDW_OK.getMsg(), adInfo);
+            return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), adInfo);
         }
     }
 }
