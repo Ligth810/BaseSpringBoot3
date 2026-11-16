@@ -1,7 +1,7 @@
 package com.example.systemApi.controller.sms;
 
 import com.example.common.core.domain.R;
-import com.example.systemApi.pojo.Dto.sms.SendCodeDto;
+import com.example.systemApi.bo.sms.SendCodeBo;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestBody;
 import com.example.systemApi.service.SmsService;
@@ -24,7 +24,7 @@ public class SmsController {
 
     @PostMapping("/sendCode")
     @Operation(summary = "发送验证码")
-    public R<String> sendVerificationCode(@Valid @RequestBody SendCodeDto dto) {
+    public R<String> sendVerificationCode(@Valid @RequestBody SendCodeBo dto) {
         return smsService.sendCode(dto.getPhone());
     }
 }

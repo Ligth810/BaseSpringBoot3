@@ -1,6 +1,6 @@
 package com.example.systemApi.mapper;
 
-import com.example.systemApi.pojo.Do.message.SysMessage;
+import com.example.systemApi.entity.SysMessage;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;

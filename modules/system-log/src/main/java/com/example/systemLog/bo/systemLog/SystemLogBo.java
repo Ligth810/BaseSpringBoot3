@@ -1,8 +1,8 @@
-package com.example.systemLog.pojo.dto.systemLog;
+package com.example.systemLog.bo.systemLog;
 
 import com.example.common.log.domain.SystemLog;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.systemLog.pojo.Do.SystemLogDo;
+import com.example.systemLog.entity.SystemLogEntity;
 import io.github.linpeilie.annotations.AutoMapper;
 import io.github.linpeilie.annotations.AutoMappers;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -14,10 +14,10 @@ import java.util.Date;
 @Data
 @Schema(description = "新增操作日志记录表Dto")
 @AutoMappers({
-        @AutoMapper(target = SystemLogDo.class, reverseConvertGenerate = false),
+        @AutoMapper(target = SystemLogEntity.class, reverseConvertGenerate = false),
         @AutoMapper(target = SystemLog.class)
 })
-public class SystemLogDto extends PageParam implements Serializable {
+public class SystemLogBo extends PageParam implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

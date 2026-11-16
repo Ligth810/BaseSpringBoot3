@@ -2,7 +2,29 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.systemLog.mapper.SystemLogMapper">
 
-    <select id="selectLogPage" resultType="com.example.systemLog.pojo.vo.systemLog.SystemLogVo">
+    <resultMap type="com.example.systemLog.entity.SystemLogEntity" id="SystemLogMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="userId" column="user_id" jdbcType="VARCHAR"/>
+        <result property="username" column="username" jdbcType="VARCHAR"/>
+        <result property="userTypeDm" column="user_type_dm" jdbcType="INTEGER"/>
+        <result property="title" column="title" jdbcType="VARCHAR"/>
+        <result property="businessType" column="business_type" jdbcType="INTEGER"/>
+        <result property="method" column="method" jdbcType="VARCHAR"/>
+        <result property="requestMethod" column="request_method" jdbcType="VARCHAR"/>
+        <result property="operatorType" column="operator_type" jdbcType="INTEGER"/>
+        <result property="url" column="url" jdbcType="VARCHAR"/>
+        <result property="ip" column="ip" jdbcType="VARCHAR"/>
+        <result property="location" column="location" jdbcType="VARCHAR"/>
+        <result property="param" column="param" jdbcType="VARCHAR"/>
+        <result property="jsonResult" column="json_result" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="INTEGER"/>
+        <result property="errorMsg" column="error_msg" jdbcType="VARCHAR"/>
+        <result property="time" column="time" jdbcType="TIMESTAMP"/>
+        <result property="costTime" column="cost_time" jdbcType="INTEGER"/>
+        <result property="rate" column="rate" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <select id="selectLogPage" resultType="com.example.systemLog.vo.systemLog.SystemLogVo">
         SELECT *
         FROM system_log
         <where>
@@ -43,7 +65,7 @@
         ORDER BY time DESC
     </select>
 
-    <select id="selectLogList" resultType="com.example.systemLog.pojo.vo.systemLog.SystemLogVo">
+    <select id="selectLogList" resultType="com.example.systemLog.vo.systemLog.SystemLogVo">
         SELECT *
         FROM system_log
         <where>
@@ -83,6 +105,4 @@
         </where>
         ORDER BY time DESC
     </select>
-
-
 </mapper>

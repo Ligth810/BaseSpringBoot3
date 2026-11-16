@@ -1,6 +1,6 @@
-package com.example.systemApi.pojo.Vo.message;
+package com.example.systemApi.vo.message;
 
-import com.example.systemApi.pojo.Do.message.SysMessage;
+import com.example.systemApi.entity.SysMessage;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 import java.io.Serial;

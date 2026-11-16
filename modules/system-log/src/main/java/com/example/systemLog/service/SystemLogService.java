@@ -3,9 +3,9 @@ package com.example.systemLog.service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.systemLog.pojo.dto.systemLog.GetSystemLogPageDto;
-import com.example.systemLog.pojo.dto.systemLog.SystemLogDto;
-import com.example.systemLog.pojo.vo.systemLog.SystemLogVo;
+import com.example.systemLog.bo.systemLog.GetSystemLogPageBo;
+import com.example.systemLog.bo.systemLog.SystemLogBo;
+import com.example.systemLog.vo.systemLog.SystemLogVo;
 
 public interface SystemLogService {
 
@@ -16,7 +16,7 @@ public interface SystemLogService {
      * @param dto 操作日志查询对象
      * @return Page<LogVo>
      */
-    Page<SystemLogVo> selectPageLogList(GetSystemLogPageDto dto, PageParam pageParam);
+    Page<SystemLogVo> selectPageLogList(GetSystemLogPageBo dto, PageParam pageParam);
 
     /**
      * @description 新增操作日志
@@ -24,7 +24,7 @@ public interface SystemLogService {
      * @date 2026/8/29 02:18
      * @param dto 操作日志对象
      */
-    void insertLog(SystemLogDto dto);
+    void insertLog(SystemLogBo dto);
 
     /**
      * @description 批量删除系统操作日志

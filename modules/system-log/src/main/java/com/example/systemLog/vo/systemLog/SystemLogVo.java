@@ -1,4 +1,4 @@
-package com.example.systemLog.pojo.vo.systemLog;
+package com.example.systemLog.vo.systemLog;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

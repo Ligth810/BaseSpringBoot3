@@ -3,7 +3,7 @@ package com.example.auth.controller;
 import com.example.auth.bo.PhoneLoginBo;
 import com.example.auth.service.SmsLoginService;
 import com.example.common.core.domain.R;
-import com.example.systemApi.pojo.Dto.sms.SendCodeDto;
+import com.example.systemApi.bo.sms.SendCodeBo;
 import com.example.systemApi.service.SmsService;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
@@ -33,7 +33,7 @@ public class SmsLoginController {
     @PostMapping("/sendCode")
     @Operation(summary = "发送验证码")
     @Log(title = "发送验证码", businessType = BusinessType.OTHER, logRate = LogRateEnum.INFO)
-    public R<String> sendVerificationCode(@Valid @RequestBody SendCodeDto dto) {
+    public R<String> sendVerificationCode(@Valid @RequestBody SendCodeBo dto) {
         return smsService.sendCode(dto.getPhone());
     }
 

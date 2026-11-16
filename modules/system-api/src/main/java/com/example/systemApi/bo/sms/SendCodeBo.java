@@ -1,4 +1,4 @@
-package com.example.systemApi.pojo.Dto.sms;
+package com.example.systemApi.bo.sms;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
@@ -7,7 +7,7 @@ import lombok.Data;
 
 @Data
 @Schema(description = "发送验证码参数")
-public class SendCodeDto {
+public class SendCodeBo {
 
     @Schema(description = "手机号")
     @NotBlank(message = "手机号不能为空")

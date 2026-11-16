@@ -2,7 +2,7 @@ package com.example.systemApi.service.impl;
 
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
-import com.example.systemApi.pojo.Dto.mail.SendEmailCodeDto;
+import com.example.systemApi.bo.mail.SendEmailCodeBo;
 import com.example.systemApi.service.MailService;
 import com.example.systemApi.utils.EmailTemplateUtil;
 import com.example.common.core.domain.R;
@@ -17,7 +17,7 @@ import java.time.Duration;
 public class MailServiceImpl implements MailService {
 
     @Override
-    public R<String> sendVerificationCode(SendEmailCodeDto dto) {
+    public R<String> sendVerificationCode(SendEmailCodeBo dto) {
         String email = dto.getEmail();
         String businessType = StrUtil.isNotBlank(dto.getBusinessType()) ? dto.getBusinessType() : EmailBusinessType.DEFAULT;
 

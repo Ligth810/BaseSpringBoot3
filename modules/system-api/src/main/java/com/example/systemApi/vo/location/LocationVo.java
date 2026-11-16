@@ -1,4 +1,4 @@
-package com.example.systemApi.pojo.Vo.location;
+package com.example.systemApi.vo.location;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;

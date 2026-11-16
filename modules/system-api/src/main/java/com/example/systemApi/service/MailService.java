@@ -1,7 +1,7 @@
 package com.example.systemApi.service;
 
 import com.example.common.core.domain.R;
-import com.example.systemApi.pojo.Dto.mail.SendEmailCodeDto;
+import com.example.systemApi.bo.mail.SendEmailCodeBo;
 
 /**
  * 邮件验证码服务接口
@@ -13,7 +13,7 @@ public interface MailService {
      * @param dto 发送请求参数
      * @return 发送结果
      */
-    R<String> sendVerificationCode(SendEmailCodeDto dto);
+    R<String> sendVerificationCode(SendEmailCodeBo dto);
 
     /**
      * 验证邮箱验证码

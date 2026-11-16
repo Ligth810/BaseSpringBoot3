@@ -7,8 +7,8 @@ import com.example.common.excel.utils.ExcelUtil;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.systemLog.pojo.dto.systemLog.GetSystemLogPageDto;
-import com.example.systemLog.pojo.vo.systemLog.SystemLogVo;
+import com.example.systemLog.bo.systemLog.GetSystemLogPageBo;
+import com.example.systemLog.vo.systemLog.SystemLogVo;
 import com.example.systemLog.service.SystemLogService;
 import com.example.systemLog.mapper.SystemLogMapper;
 import io.swagger.v3.oas.annotations.Operation;
@@ -34,7 +34,7 @@ public class SystemLogController {
     @PostMapping("/list")
     @Operation(summary = "获取操作日志记录列表")
     @Log(title = "操作日志", businessType = BusinessType.OTHER)
-    public Page<SystemLogVo> list(@RequestBody GetSystemLogPageDto dto) {
+    public Page<SystemLogVo> list(@RequestBody GetSystemLogPageBo dto) {
         PageParam pageParam = BeanCopyUtils.copy(dto,new PageParam());
         return systemLogService.selectPageLogList(dto, pageParam);
     }
@@ -42,7 +42,7 @@ public class SystemLogController {
     @PostMapping("/export")
     @Operation(summary = "导出操作日志记录")
     @Log(title = "操作日志", businessType = BusinessType.EXPORT)
-    public void export(@RequestBody GetSystemLogPageDto operLog, HttpServletResponse response) {
+    public void export(@RequestBody GetSystemLogPageBo operLog, HttpServletResponse response) {
         List<SystemLogVo> list = systemLogMapper.selectLogList(operLog);
         ExcelUtil.exportExcel(list, "操作日志", SystemLogVo.class, response);
     }

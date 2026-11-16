@@ -2,7 +2,7 @@ package com.example.systemApi.controller.mail;
 
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.extra.mail.MailException;
-import com.example.systemApi.pojo.Dto.mail.SendEmailCodeDto;
+import com.example.systemApi.bo.mail.SendEmailCodeBo;
 import com.example.systemApi.service.MailService;
 import com.example.common.mail.utils.MailUtils;
 import com.example.common.core.domain.R;
@@ -32,7 +32,7 @@ public class MailController {
 
     @PostMapping("/sendCode")
     @Operation(summary = "发送邮箱验证码", description = "发送邮箱验证码到指定邮箱")
-    public R<String> sendVerificationCode(@Valid @RequestBody SendEmailCodeDto dto) {
+    public R<String> sendVerificationCode(@Valid @RequestBody SendEmailCodeBo dto) {
         return mailService.sendVerificationCode(dto);
     }
 
@@ -109,5 +109,4 @@ public class MailController {
         }
         return R.ok("邮件发送成功");
     }
-
 }

@@ -1,6 +1,6 @@
 package com.example.systemApi.controller.message;
 
-import com.example.systemApi.pojo.Vo.message.SysMessageBoxVo;
+import com.example.systemApi.vo.message.SysMessageBoxVo;
 import com.example.systemApi.service.ISysMessageService;
 import com.example.common.core.domain.R;
 import com.example.common.satoken.utils.LoginHelper;

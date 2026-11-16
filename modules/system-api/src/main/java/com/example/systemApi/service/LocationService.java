@@ -1,8 +1,8 @@
 package com.example.systemApi.service;
 
-import com.example.systemApi.pojo.Vo.location.LocationFWVo;
-import com.example.systemApi.pojo.Vo.location.LocationResponse;
-import com.example.systemApi.pojo.Vo.location.LocationVo;
+import com.example.systemApi.vo.location.LocationFWVo;
+import com.example.systemApi.vo.location.LocationResponse;
+import com.example.systemApi.vo.location.LocationVo;
 import com.example.common.core.domain.R;
 
 public interface LocationService {

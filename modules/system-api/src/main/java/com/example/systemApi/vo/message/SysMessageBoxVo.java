@@ -1,4 +1,4 @@
-package com.example.systemApi.pojo.Vo.message;
+package com.example.systemApi.vo.message;
 
 import lombok.Data;
 

@@ -9,10 +9,10 @@ import com.example.common.core.utils.ip.AddressUtils;
 import com.example.common.log.domain.SystemLog;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.systemLog.mapper.SystemLogMapper;
-import com.example.systemLog.pojo.Do.SystemLogDo;
-import com.example.systemLog.pojo.dto.systemLog.GetSystemLogPageDto;
-import com.example.systemLog.pojo.dto.systemLog.SystemLogDto;
-import com.example.systemLog.pojo.vo.systemLog.SystemLogVo;
+import com.example.systemLog.entity.SystemLogEntity;
+import com.example.systemLog.bo.systemLog.GetSystemLogPageBo;
+import com.example.systemLog.bo.systemLog.SystemLogBo;
+import com.example.systemLog.vo.systemLog.SystemLogVo;
 import com.example.systemLog.service.SystemLogService;
 import jakarta.annotation.Resource;
 import org.springframework.context.event.EventListener;
@@ -30,20 +30,20 @@ public class SystemLogServiceImpl implements SystemLogService {
     @Async
     @EventListener
     public void recordOper(SystemLog systemLog) {
-        SystemLogDto systemLogDto = MapstructUtils.convert(systemLog, SystemLogDto.class);
-        systemLogDto.setLocation(AddressUtils.getRealAddressByIP(systemLogDto.getIp()));
-        insertLog(systemLogDto);
+        SystemLogBo systemLogBo = MapstructUtils.convert(systemLog, SystemLogBo.class);
+        systemLogBo.setLocation(AddressUtils.getRealAddressByIP(systemLogBo.getIp()));
+        insertLog(systemLogBo);
     }
 
     @Override
-    public void insertLog(SystemLogDto dto) {
-        SystemLogDo systemLogDo = MapstructUtils.convert(dto, SystemLogDo.class);
-        systemLogDo.setTime(new Date());
-        baseMapper.insert(systemLogDo);
+    public void insertLog(SystemLogBo dto) {
+        SystemLogEntity systemLogEntity = MapstructUtils.convert(dto, SystemLogEntity.class);
+        systemLogEntity.setTime(new Date());
+        baseMapper.insert(systemLogEntity);
     }
 
     @Override
-    public Page<SystemLogVo> selectPageLogList(GetSystemLogPageDto dto, PageParam pageParam) {
+    public Page<SystemLogVo> selectPageLogList(GetSystemLogPageBo dto, PageParam pageParam) {
         return baseMapper.selectLogPage(pageParam.build(), dto);
     }
 
@@ -54,12 +54,12 @@ public class SystemLogServiceImpl implements SystemLogService {
 
     @Override
     public R<SystemLogVo> selectLogById(Long id) {
-        SystemLogDo systemLogDo = baseMapper.selectById(id);
-        if (systemLogDo == null) {
+        SystemLogEntity systemLogEntity = baseMapper.selectById(id);
+        if (systemLogEntity == null) {
             return R.fail("操作日志不存在");
         }
         SystemLogVo systemLogVo = new SystemLogVo();
-        BeanCopyUtils.copy(systemLogDo, systemLogVo);
+        BeanCopyUtils.copy(systemLogEntity, systemLogVo);
         return R.ok(systemLogVo);
     }
 

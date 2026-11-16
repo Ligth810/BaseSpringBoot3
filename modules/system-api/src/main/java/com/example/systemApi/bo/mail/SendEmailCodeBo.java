@@ -1,4 +1,4 @@
-package com.example.systemApi.pojo.Dto.mail;
+package com.example.systemApi.bo.mail;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
@@ -7,7 +7,7 @@ import lombok.Data;
 
 @Data
 @Schema(description = "发送邮箱验证码请求参数")
-public class SendEmailCodeDto {
+public class SendEmailCodeBo {
 
     @Schema(description = "接收邮箱地址")
     @NotBlank(message = "邮箱不能为空")
