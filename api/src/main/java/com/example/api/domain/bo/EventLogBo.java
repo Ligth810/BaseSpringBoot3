@@ -1,6 +1,6 @@
-package com.example.api.log.domain.dto;
+package com.example.api.domain.bo;
 
-import com.example.api.log.domain.Do.EventLogDo;
+import com.example.api.domain.entity.EventLogEntity;
 import io.github.linpeilie.annotations.AutoMapper;
 import io.github.linpeilie.annotations.AutoMappers;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -11,9 +11,9 @@ import java.util.Date;
 @Data
 @Schema(description = "插入系统日志Dto")
 @AutoMappers(
-        @AutoMapper(target = EventLogDo.class, reverseConvertGenerate = false)
+        @AutoMapper(target = EventLogEntity.class, reverseConvertGenerate = false)
 )
-public class EventLogDto implements Serializable {
+public class EventLogBo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

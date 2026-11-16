@@ -1,7 +1,7 @@
 package com.example.common.push.handler;
 
 import cn.hutool.core.util.ObjectUtil;
-import com.example.api.log.domain.dto.PushPayloadDTO;
+import com.example.api.domain.bo.PushPayloadDTO;
 import com.example.common.core.enums.PushSourceEnum;
 import com.example.common.core.enums.PushTypeEnum;
 import com.example.common.core.utils.StringUtils;

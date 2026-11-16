@@ -1,8 +1,8 @@
 package com.example.systemLog.mapper;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.example.api.domain.entity.EventLogEntity;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
-import com.example.api.log.domain.Do.EventLogDo;
 import com.example.systemLog.pojo.dto.eventLog.GetEventLogPageListDto;
 import com.example.systemLog.pojo.vo.eventLog.GetEventLogPageListVo;
 import com.example.systemLog.pojo.vo.eventLog.MostPopularAreaVO;
@@ -12,7 +12,7 @@ import org.apache.ibatis.annotations.Select;
 import java.util.List;
 
 @Mapper
-public interface EventLogMapper extends BaseMapperPlus<EventLogMapper, EventLogDo> {
+public interface EventLogMapper extends BaseMapperPlus<EventLogMapper, EventLogEntity> {
     
     /**  
      * @description 获取日志列表

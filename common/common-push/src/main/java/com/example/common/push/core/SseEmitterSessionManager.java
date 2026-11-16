@@ -1,7 +1,7 @@
 package com.example.common.push.core;
 
 import cn.hutool.core.map.MapUtil;
-import com.example.api.log.domain.dto.PushPayloadDTO;
+import com.example.api.domain.bo.PushPayloadDTO;
 import com.example.common.core.utils.JsonUtils;
 import com.example.common.push.constant.MessageConstants;
 import com.example.common.push.dto.PushDTO;

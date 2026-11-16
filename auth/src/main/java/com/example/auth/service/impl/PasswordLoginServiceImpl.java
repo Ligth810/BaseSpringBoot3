@@ -1,8 +1,8 @@
 package com.example.auth.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
-import com.example.api.log.domain.dto.PushPayloadDTO;
-import com.example.api.message.service.MessageService;
+import com.example.api.domain.bo.PushPayloadDTO;
+import com.example.api.service.MessageService;
 import com.example.auth.bo.PasswordLoginBo;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.*;

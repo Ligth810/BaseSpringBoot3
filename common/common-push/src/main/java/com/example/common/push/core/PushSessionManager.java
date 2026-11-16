@@ -1,6 +1,6 @@
 package com.example.common.push.core;
 
-import com.example.api.log.domain.dto.PushPayloadDTO;
+import com.example.api.domain.bo.PushPayloadDTO;
 import com.example.common.push.dto.PushDTO;
 import java.util.function.Consumer;
 

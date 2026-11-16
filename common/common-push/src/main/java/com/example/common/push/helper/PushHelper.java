@@ -1,6 +1,6 @@
 package com.example.common.push.helper;
 
-import com.example.api.log.domain.dto.PushPayloadDTO;
+import com.example.api.domain.bo.PushPayloadDTO;
 import com.example.common.core.enums.PushSourceEnum;
 import com.example.common.core.enums.PushTypeEnum;
 import com.example.common.core.utils.SpringUtils;

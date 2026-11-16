@@ -1,6 +1,6 @@
 package com.example.common.push.dto;
 
-import com.example.api.log.domain.dto.PushPayloadDTO;
+import com.example.api.domain.bo.PushPayloadDTO;
 import lombok.Data;
 import java.io.Serial;
 import java.io.Serializable;

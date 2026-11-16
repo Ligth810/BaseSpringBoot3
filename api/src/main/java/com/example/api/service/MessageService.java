@@ -1,6 +1,6 @@
-package com.example.api.message.service;
+package com.example.api.service;
 
-import com.example.api.log.domain.dto.PushPayloadDTO;
+import com.example.api.domain.bo.PushPayloadDTO;
 import java.util.List;
 
 /**

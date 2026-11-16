@@ -2,8 +2,8 @@ package com.example.systemApi.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.convert.Convert;
-import com.example.api.log.domain.dto.PushPayloadDTO;
-import com.example.api.message.service.MessageService;
+import com.example.api.domain.bo.PushPayloadDTO;
+import com.example.api.service.MessageService;
 import com.example.systemApi.mapper.SysMessageMapper;
 import com.example.systemApi.pojo.Do.message.SysMessage;
 import com.example.systemApi.pojo.Vo.message.SysMessageBoxVo;

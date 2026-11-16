@@ -2,6 +2,18 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.systemLog.mapper.EventLogMapper">
 
+    <resultMap type="com.example.api.domain.entity.EventLogEntity" id="EventLogMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="userId" column="user_id" jdbcType="VARCHAR"/>
+        <result property="username" column="username" jdbcType="VARCHAR"/>
+        <result property="type" column="type" jdbcType="VARCHAR"/>
+        <result property="userTypeDm" column="user_type_dm" jdbcType="INTEGER"/>
+        <result property="userTypeName" column="user_type_name" jdbcType="VARCHAR"/>
+        <result property="time" column="time" jdbcType="VARCHAR"/>
+        <result property="event" column="event" jdbcType="VARCHAR"/>
+        <result property="rate" column="rate" jdbcType="VARCHAR"/>
+    </resultMap>
+
     <select id="getEventLogPageList" resultType="com.example.systemLog.pojo.vo.eventLog.GetEventLogPageListVo">
         select * from event_log
         where 1=1

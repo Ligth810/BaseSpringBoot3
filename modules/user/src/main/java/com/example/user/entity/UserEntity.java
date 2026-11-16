@@ -1,13 +1,13 @@
 package com.example.user.entity;
 
+import lombok.Data;
+import java.io.Serializable;
+import java.util.Date;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import java.io.Serializable;
-import java.util.Date;
 
 @Data
 @AllArgsConstructor
@@ -16,20 +16,14 @@ import java.util.Date;
 @Schema(description = "用户表")
 public class UserEntity implements Serializable {
 
-    private static final long serialVersionUID = -96561699402164364L;
-
+    private static final long serialVersionUID = -98829611277953491L;
+    
     /**
      * 用户ID
      */
     @Schema(description = "用户ID",name="id",implementation = String.class)
     @TableId//    @TableId(value = "id", type = IdType.ASSIGN_ID) -ASSIGN_UUID //mybatis-plus ID自动生成策略
     private String id;
-    /**
-     * 用户类型名称
-     */
-    @Schema(description = "用户类型名称",name="userTypeName",implementation = String.class)
-    @TableId
-    private String userTypeName;
     /**
      * 用户名
      */
@@ -73,17 +67,17 @@ public class UserEntity implements Serializable {
     /**
      * 最后登录时间
      */
-    @Schema(description = "最后登录时间",name="lastLoginTime",implementation = String.class)
+    @Schema(description = "最后登录时间",name="lastLoginTime",implementation = Date.class)
     private Date lastLoginTime;
     /**
      * 创建时间
      */
-    @Schema(description = "创建时间",name="createTime",implementation = String.class)
+    @Schema(description = "创建时间",name="createTime",implementation = Date.class)
     private Date createTime;
     /**
      * 更新时间
      */
-    @Schema(description = "更新时间",name="updateTime",implementation = String.class)
+    @Schema(description = "更新时间",name="updateTime",implementation = Date.class)
     private Date updateTime;
     /**
      * 是否禁用，0为否，1为是
@@ -95,6 +89,11 @@ public class UserEntity implements Serializable {
      */
     @Schema(description = "用户类型代码",name="userTypeDm",implementation = Long.class)
     private Long userTypeDm;
+    /**
+     * 用户类型名称
+     */
+    @Schema(description = "用户类型名称",name="userTypeName",implementation = String.class)
+    private String userTypeName;
     /**
      * 用户头像
      */

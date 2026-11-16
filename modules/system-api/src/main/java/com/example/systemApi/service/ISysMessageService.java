@@ -1,6 +1,6 @@
 package com.example.systemApi.service;
 
-import com.example.api.log.domain.dto.PushPayloadDTO;
+import com.example.api.domain.bo.PushPayloadDTO;
 import com.example.systemApi.pojo.Vo.message.SysMessageBoxVo;
 import java.util.List;
 

@@ -1,6 +1,7 @@
 package com.example.common.log.util;
 
-import com.example.api.log.domain.dto.EventLogDto;import com.example.common.core.utils.SpringUtils;
+import com.example.api.domain.bo.EventLogBo;
+import com.example.common.core.utils.SpringUtils;
 import com.example.common.log.enums.LogRateEnum;
 import com.example.common.log.enums.LogTypeEnum;
 import com.example.common.satoken.domain.LoginUserDO;
@@ -11,7 +12,7 @@ public class LogUtil {
 
     public static void eventLog(LoginUserDO user, String type, String event, String level) {
         AsyncLogService asyncLogService = SpringUtils.getBean(AsyncLogService.class);
-        EventLogDto log = new EventLogDto();
+        EventLogBo log = new EventLogBo();
         log.setUserId(user.getId());
         log.setUsername(user.getUsername());
         if (type == null) {

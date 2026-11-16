@@ -1,6 +1,6 @@
-package com.example.api.log.service;
+package com.example.api.service;
 
-import com.example.api.log.domain.dto.EventLogDto;
+import com.example.api.domain.bo.EventLogBo;
 
 public interface EventLogForUtilService {
 
@@ -10,5 +10,5 @@ public interface EventLogForUtilService {
      * @date 2026/8/29 02:18
      * @param dto 操作日志对象
      */
-    void insertEventLog(EventLogDto dto);
+    void insertEventLog(EventLogBo dto);
 }

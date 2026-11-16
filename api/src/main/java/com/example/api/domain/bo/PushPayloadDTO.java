@@ -1,4 +1,4 @@
-package com.example.api.log.domain.dto;
+package com.example.api.domain.bo;
 
 import com.example.common.core.enums.PushSourceEnum;
 import com.example.common.core.enums.PushTypeEnum;
