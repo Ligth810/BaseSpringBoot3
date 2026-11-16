@@ -1,4 +1,4 @@
-package com.example.systemApi.controller.sms;
+package com.example.systemApi.controller;
 
 import com.example.common.core.domain.R;
 import com.example.systemApi.bo.sms.SendCodeBo;

@@ -19,14 +19,9 @@ public class TableServiceImpl implements TableService {
     @Override
     @Tool(name = "getTableNames", description = "获取数据库表名列表")
     public R<List<String>> getTableNames() {
-        try {
-            // 获取当前连接的数据库名称
-            String databaseName = jdbcTemplate.getDataSource().getConnection().getCatalog();
-            String sql = "SHOW TABLES";
-            return R.ok(jdbcTemplate.queryForList(sql, String.class, databaseName));
-        } catch (SQLException e) {
-            return R.fail("获取数据库名称失败: " + e.getMessage());
-        }
+        // 获取当前连接的数据库名称
+        String sql = "SHOW TABLES";
+        return R.ok(jdbcTemplate.queryForList(sql, String.class));
     }
 
     @Override

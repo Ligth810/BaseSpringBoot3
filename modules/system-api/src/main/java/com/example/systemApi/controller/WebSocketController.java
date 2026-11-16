@@ -1,4 +1,4 @@
-package com.example.systemApi.controller.message;
+package com.example.systemApi.controller;
 
 import com.example.api.domain.bo.PushPayloadDTO;
 import com.example.api.service.MessageService;

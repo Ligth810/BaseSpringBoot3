@@ -1,4 +1,4 @@
-package com.example.systemApi.controller.ip;
+package com.example.systemApi.controller;
 
 import com.example.common.core.utils.ServletUtils;
 import com.example.common.core.utils.ip.AddressUtils;

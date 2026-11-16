@@ -1,4 +1,4 @@
-package com.example.systemApi.controller.upload;
+package com.example.systemApi.controller;
 
 import com.aliyun.oss.model.OSSObjectSummary;
 import com.example.common.core.domain.R;
@@ -16,7 +16,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;

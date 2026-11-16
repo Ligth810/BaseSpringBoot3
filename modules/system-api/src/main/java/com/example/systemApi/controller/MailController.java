@@ -1,4 +1,4 @@
-package com.example.systemApi.controller.mail;
+package com.example.systemApi.controller;
 
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.extra.mail.MailException;

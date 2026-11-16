@@ -1,8 +1,9 @@
-package com.example.systemApi.controller.RedisRateLimiter;
+package com.example.systemApi.controller;
 
 import com.example.common.core.domain.R;
 import com.example.common.ratelimiter.annotation.RateLimiter;
 import com.example.common.ratelimiter.enums.LimitType;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 @RestController
 @RequestMapping("/demo/rateLimiter")
+@Tag(name = "Redis分布式限流样例", description = "Redis分布式限流样例")
 public class RedisRateLimiterController {
 
     /**

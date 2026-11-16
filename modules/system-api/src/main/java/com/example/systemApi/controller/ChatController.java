@@ -1,4 +1,4 @@
-package com.example.systemApi.controller.chat;
+package com.example.systemApi.controller;
 
 import com.example.systemApi.service.ChatService;
 import com.example.systemApi.vo.chat.ChatResponse;

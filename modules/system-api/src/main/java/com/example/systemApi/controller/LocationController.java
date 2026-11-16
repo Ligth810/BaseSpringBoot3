@@ -1,4 +1,4 @@
-package com.example.systemApi.controller.location;
+package com.example.systemApi.controller;
 
 import com.example.systemApi.service.LocationService;
 import com.example.systemApi.vo.location.LocationFWVo;

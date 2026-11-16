@@ -1,5 +1,6 @@
 package com.example.api.domain.entity;
 
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -22,7 +23,7 @@ public class EventLogEntity implements Serializable {
      * 日志ID
      */
     @Schema(description = "日志ID",name="id",implementation = Long.class)
-    @TableId
+    @TableId(type = IdType.ASSIGN_ID)
     private Long id;
     /**
      * 用户id

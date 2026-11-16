@@ -1,4 +1,4 @@
-package com.example.systemApi.controller.message;
+package com.example.systemApi.controller;
 
 import com.example.systemApi.vo.message.SysMessageBoxVo;
 import com.example.systemApi.service.ISysMessageService;

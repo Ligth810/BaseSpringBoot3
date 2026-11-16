@@ -1,4 +1,4 @@
-package com.example.systemApi.controller.rocketmq;
+package com.example.systemApi.controller;
 
 import com.example.systemApi.rocketmq.producer.ProducerService;
 import io.swagger.v3.oas.annotations.Operation;
