@@ -7,7 +7,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Data
-@Schema(description = "获取日志数据dto")
+@Schema(description = "获取日志数据Bo")
 public class GetEventLogPageListBo extends PageParam implements Serializable {
 
     private static final long serialVersionUID = 1L;

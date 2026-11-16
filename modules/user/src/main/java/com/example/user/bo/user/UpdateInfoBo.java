@@ -8,7 +8,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 @Data
-@Schema(description = "更新用户信息Dto")
+@Schema(description = "更新用户信息bo")
 public class UpdateInfoBo implements Serializable {
 
     private static final long serialVersionUID = -1L;

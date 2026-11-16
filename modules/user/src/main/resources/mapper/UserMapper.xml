@@ -35,11 +35,11 @@
 
     <select id="selectUserPageList" resultType="com.example.user.entity.UserEntity">
         SELECT * FROM user WHERE 1=1
-        <if test="dto.keyword != null and dto.keyword != ''">
-            and (presentation like concat('%', #{dto.keyword}, '%')
-            or address like concat('%', #{dto.keyword}, '%')
-            or username like concat('%', #{dto.keyword}, '%')
-            or name like concat('%', #{dto.keyword}, '%'))
+        <if test="bo.keyword != null and bo.keyword != ''">
+            and (presentation like concat('%', #{bo.keyword}, '%')
+            or address like concat('%', #{bo.keyword}, '%')
+            or username like concat('%', #{bo.keyword}, '%')
+            or name like concat('%', #{bo.keyword}, '%'))
         </if>
     </select>
 </mapper>

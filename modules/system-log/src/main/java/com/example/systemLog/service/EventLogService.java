@@ -12,5 +12,5 @@ public interface EventLogService {
      * @date 2026/1/2 下午10:45
      * @return IPage<GetEventLogPageListVo>
      */
-    IPage<GetEventLogPageListVo> getEventLogPageList(GetEventLogPageListBo dto);
+    IPage<GetEventLogPageListVo> getEventLogPageList(GetEventLogPageListBo bo);
 }

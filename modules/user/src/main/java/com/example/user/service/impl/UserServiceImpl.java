@@ -64,13 +64,13 @@ public class UserServiceImpl implements UserService {
     private UserTypeMapper userTypeMapper;
 
     @Override
-    public R<String> register(UserRegisterBo dto) {
+    public R<String> register(UserRegisterBo bo) {
         // 验证密码是否一致
-        if (!dto.getPassword().equals(dto.getConfirmPassword())) {
+        if (!bo.getPassword().equals(bo.getConfirmPassword())) {
             return R.fail("两次输入的密码不一致");
         }
         // 检查用户名是否已存在
-        UserEntity user = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getUsername, dto.getUsername()));
+        UserEntity user = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getUsername, bo.getUsername()));
         if (user != null) {
             return R.fail("用户名已存在");
         }
@@ -82,12 +82,12 @@ public class UserServiceImpl implements UserService {
             UserTypeEntity userType= userTypeMapper.selectById(userTypeDm);
             user = new UserEntity();
             Date now = new Date();
-            BeanUtils.copyProperties(dto, user);
+            BeanUtils.copyProperties(bo, user);
             String uuid = UUID.randomUUID().toString();
             user.setId(uuid);
             user.setUserTypeName(userType.getTypeName());
-            user.setUsername(dto.getUsername());
-            user.setPassword(BCrypt.hashpw(dto.getPassword(), BCrypt.gensalt()));
+            user.setUsername(bo.getUsername());
+            user.setPassword(BCrypt.hashpw(bo.getPassword(), BCrypt.gensalt()));
             user.setSex(2L);
             user.setCreateTime(now);
             user.setUpdateTime(now);
@@ -187,14 +187,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Page<UserEntity> selectUserList(PageParam pageParam, SelectUserListBo dto) {
+    public Page<UserEntity> selectUserList(PageParam pageParam, SelectUserListBo bo) {
         if(pageParam == null){
-            List<UserEntity> list = userMapper.selectUserList(dto);
+            List<UserEntity> list = userMapper.selectUserList(bo);
             Page<UserEntity> page = new Page<>();
             page.setRecords(list);
             return page;
         }
-        return userMapper.selectUserPageList(pageParam.build(),dto);
+        return userMapper.selectUserPageList(pageParam.build(),bo);
     }
 
     @Override
@@ -240,7 +240,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public R<String> updateUserInfo(UpdateInfoBo dto) {
+    public R<String> updateUserInfo(UpdateInfoBo bo) {
         RLock lock = redissonClient.getLock("myLock");
         try {
             // 尝试加锁，等待最多 10 秒，锁定时间为 30 秒（推荐大家去了解一下源码）
@@ -251,10 +251,10 @@ public class UserServiceImpl implements UserService {
                     System.out.println("获取锁成功，执行任务...");
                     LoginUserDO loginUser = LoginHelper.getLoginUser();
                     UserEntity user = userMapper.selectById(loginUser.getId());
-                    BeanUtils.copyProperties(dto, user);
-                    if (dto.getBirthday() != null) {
+                    BeanUtils.copyProperties(bo, user);
+                    if (bo.getBirthday() != null) {
                         SimpleDateFormat sdf = new SimpleDateFormat(FormatsType.YYYY_MM_DD.getTimeFormat());
-                        String birthdayStr = sdf.format(dto.getBirthday());
+                        String birthdayStr = sdf.format(bo.getBirthday());
                         user.setBirthday(birthdayStr);
                     }
                     user.setUpdateTime(new Date());

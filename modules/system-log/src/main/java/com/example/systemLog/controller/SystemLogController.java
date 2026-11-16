@@ -34,9 +34,9 @@ public class SystemLogController {
     @PostMapping("/list")
     @Operation(summary = "获取操作日志记录列表")
     @Log(title = "操作日志", businessType = BusinessType.OTHER)
-    public Page<SystemLogVo> list(@RequestBody GetSystemLogPageBo dto) {
-        PageParam pageParam = BeanCopyUtils.copy(dto,new PageParam());
-        return systemLogService.selectPageLogList(dto, pageParam);
+    public Page<SystemLogVo> list(@RequestBody GetSystemLogPageBo bo) {
+        PageParam pageParam = BeanCopyUtils.copy(bo,new PageParam());
+        return systemLogService.selectPageLogList(bo, pageParam);
     }
 
     @PostMapping("/export")

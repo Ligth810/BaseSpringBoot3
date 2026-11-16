@@ -34,8 +34,8 @@ public class EventLogController {
     @PostMapping("/getLogPageList")
     @Operation(summary = "获取日志列表")
     @Log(title = "获取日志列表", businessType = BusinessType.SELECT)
-    public R<IPage<GetEventLogPageListVo>> getLogPageList(@Validated @RequestBody GetEventLogPageListBo dto) {
-        IPage<GetEventLogPageListVo> page = eventLogService.getEventLogPageList(dto);
+    public R<IPage<GetEventLogPageListVo>> getLogPageList(@Validated @RequestBody GetEventLogPageListBo bo) {
+        IPage<GetEventLogPageListVo> page = eventLogService.getEventLogPageList(bo);
         return R.ok(page);
     }
 

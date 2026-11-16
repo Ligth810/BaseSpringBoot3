@@ -13,7 +13,7 @@ public class AsyncLogService {
     private EventLogForUtilService eventLogForUtilService;
 
     @Async
-    public void saveLog(EventLogBo dto) {
-        eventLogForUtilService.insertEventLog(dto);
+    public void saveLog(EventLogBo bo) {
+        eventLogForUtilService.insertEventLog(bo);
     }
 }

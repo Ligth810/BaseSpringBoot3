@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
 
 @Data
-@Schema(description = "加法请求Dto")
+@Schema(description = "加法请求bo")
 public class addBo implements Serializable {
 
     private static final long serialVersionUID = -1L;

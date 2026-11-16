@@ -49,8 +49,8 @@ public class UserController {
     @PostMapping("/register")
     @Operation(summary = "用户注册")
     @Log(title = "用户注册", businessType = BusinessType.INSERT)
-    public R<String> register(@Valid @RequestBody UserRegisterBo dto) {
-        return userService.register(dto);
+    public R<String> register(@Valid @RequestBody UserRegisterBo bo) {
+        return userService.register(bo);
     }
 
     @PostMapping("/logout")
@@ -108,17 +108,17 @@ public class UserController {
     @Operation(summary = "获取用户列表")
     @Log(title = "获取用户列表", businessType = BusinessType.OTHER)
     @RateLimiter(time = 2, count = 1, limitType = LimitType.IP)
-    public R<Page<UserEntity>> getUserList(@Valid @RequestBody SelectUserListBo dto) {
-        PageParam pageParam = BeanCopyUtils.copy(dto,new PageParam());
-        Page<UserEntity> page = userService.selectUserList(pageParam,dto);
+    public R<Page<UserEntity>> getUserList(@Valid @RequestBody SelectUserListBo bo) {
+        PageParam pageParam = BeanCopyUtils.copy(bo,new PageParam());
+        Page<UserEntity> page = userService.selectUserList(pageParam,bo);
         return R.ok(page);
     }
 
     @PostMapping("/exportList")
     @Operation(summary = "导出用户列表")
     @Log(title = "导出用户列表", businessType = BusinessType.OTHER)
-    public void exportUserList(@Valid @RequestBody SelectUserListBo dto) {
-        Page<UserEntity> page = userService.selectUserList(null,dto);
+    public void exportUserList(@Valid @RequestBody SelectUserListBo bo) {
+        Page<UserEntity> page = userService.selectUserList(null,bo);
         List<UserEntity> data = page.getRecords();
         try {
             final HttpServletResponse response = ServletUtils.getResponse();

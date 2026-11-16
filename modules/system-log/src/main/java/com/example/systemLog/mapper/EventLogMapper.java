@@ -18,10 +18,10 @@ public interface EventLogMapper extends BaseMapperPlus<EventLogMapper, EventLogE
      * @description 获取日志列表
      * @author 黄家力
      * @date 2026/1/2 下午10:37
-     * @param dto
+     * @param bo
      * @return IPage<GetLogPageListVo>
      */
-    IPage<GetEventLogPageListVo> getEventLogPageList(IPage<GetEventLogPageListVo> page, @Param("dto") GetEventLogPageListBo dto, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
+    IPage<GetEventLogPageListVo> getEventLogPageList(IPage<GetEventLogPageListVo> page, @Param("bo") GetEventLogPageListBo bo, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
     
     /**  
      * @description 获取最受欢迎的地区

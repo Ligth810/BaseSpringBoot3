@@ -15,17 +15,17 @@
     <select id="getRegionListByCondition" resultType="com.example.baseData.entity.BaseRegionEntity">
         SELECT id, province, city, county, town FROM base_region
         WHERE deleted = 0 AND 1=1
-        <if test="dto.province != null and dto.province != ''">
-            AND province = #{dto.province}
+        <if test="bo.province != null and bo.province != ''">
+            AND province = #{bo.province}
         </if>
-        <if test="dto.city != null and dto.city != ''">
-            AND city = #{dto.city}
+        <if test="bo.city != null and bo.city != ''">
+            AND city = #{bo.city}
         </if>
-        <if test="dto.county != null and dto.county != ''">
-            AND county = #{dto.county}
+        <if test="bo.county != null and bo.county != ''">
+            AND county = #{bo.county}
         </if>
-        <if test="dto.town != null and dto.town != ''">
-            AND town = #{dto.town}
+        <if test="bo.town != null and bo.town != ''">
+            AND town = #{bo.town}
         </if>
     </select>
 </mapper>

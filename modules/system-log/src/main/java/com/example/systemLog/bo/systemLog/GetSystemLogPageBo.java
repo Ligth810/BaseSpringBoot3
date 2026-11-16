@@ -8,7 +8,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 @Data
-@Schema(description = "查询操作日志记录表Dto")
+@Schema(description = "查询操作日志记录表Bo")
 public class GetSystemLogPageBo extends PageParam implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -32,8 +32,8 @@ public class MailController {
 
     @PostMapping("/sendCode")
     @Operation(summary = "发送邮箱验证码", description = "发送邮箱验证码到指定邮箱")
-    public R<String> sendVerificationCode(@Valid @RequestBody SendEmailCodeBo dto) {
-        return mailService.sendVerificationCode(dto);
+    public R<String> sendVerificationCode(@Valid @RequestBody SendEmailCodeBo bo) {
+        return mailService.sendVerificationCode(bo);
     }
 
     @PostMapping("/verifyCode")

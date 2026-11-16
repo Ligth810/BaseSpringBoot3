@@ -20,15 +20,15 @@
         <foreach collection="regionIds" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>
-        <if test="dto.startTime != null and dto.startTime != ''">
+        <if test="bo.startTime != null and bo.startTime != ''">
             AND (year * 100 + month >=
-            CAST(SUBSTRING(#{dto.startTime}, 1, 4) AS UNSIGNED) * 100 +
-            CAST(SUBSTRING(#{dto.startTime}, 6, 2) AS UNSIGNED))
+            CAST(SUBSTRING(#{bo.startTime}, 1, 4) AS UNSIGNED) * 100 +
+            CAST(SUBSTRING(#{bo.startTime}, 6, 2) AS UNSIGNED))
         </if>
-        <if test="dto.endTime != null and dto.endTime != ''">
+        <if test="bo.endTime != null and bo.endTime != ''">
             AND (year * 100 + month &lt;=
-            CAST(SUBSTRING(#{dto.endTime}, 1, 4) AS UNSIGNED) * 100 +
-            CAST(SUBSTRING(#{dto.endTime}, 6, 2) AS UNSIGNED))
+            CAST(SUBSTRING(#{bo.endTime}, 1, 4) AS UNSIGNED) * 100 +
+            CAST(SUBSTRING(#{bo.endTime}, 6, 2) AS UNSIGNED))
         </if>
         ORDER BY region_id DESC
     </select>

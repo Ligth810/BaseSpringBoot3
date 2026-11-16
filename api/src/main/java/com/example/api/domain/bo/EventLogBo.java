@@ -9,7 +9,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 @Data
-@Schema(description = "插入系统日志Dto")
+@Schema(description = "插入系统日志bo")
 @AutoMappers(
         @AutoMapper(target = EventLogEntity.class, reverseConvertGenerate = false)
 )

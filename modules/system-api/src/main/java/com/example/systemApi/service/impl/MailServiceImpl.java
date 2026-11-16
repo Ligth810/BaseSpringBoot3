@@ -17,9 +17,9 @@ import java.time.Duration;
 public class MailServiceImpl implements MailService {
 
     @Override
-    public R<String> sendVerificationCode(SendEmailCodeBo dto) {
-        String email = dto.getEmail();
-        String businessType = StrUtil.isNotBlank(dto.getBusinessType()) ? dto.getBusinessType() : EmailBusinessType.DEFAULT;
+    public R<String> sendVerificationCode(SendEmailCodeBo bo) {
+        String email = bo.getEmail();
+        String businessType = StrUtil.isNotBlank(bo.getBusinessType()) ? bo.getBusinessType() : EmailBusinessType.DEFAULT;
 
         String frequencyKey  = EmailTemplateUtil.buildFrequencyKey(email);
         Boolean hasFrequencyKey = RedisUtils.hasKey(frequencyKey);

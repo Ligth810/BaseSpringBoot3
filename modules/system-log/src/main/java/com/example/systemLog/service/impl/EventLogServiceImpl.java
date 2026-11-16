@@ -20,11 +20,11 @@ public class EventLogServiceImpl implements EventLogService {
     private EventLogMapper eventLogMapper;
 
     @Override
-    public IPage<GetEventLogPageListVo> getEventLogPageList(GetEventLogPageListBo dto) {
+    public IPage<GetEventLogPageListVo> getEventLogPageList(GetEventLogPageListBo bo) {
         LoginUserDO loginUser = LoginHelper.getLoginUser();
         String username = loginUser.getUsername();
         Long userTypeDm = loginUser.getUserTypeDm();
-        IPage<GetEventLogPageListVo> page = new Page<>(dto.getPageNum(), dto.getPageSize());
-        return eventLogMapper.getEventLogPageList(page, dto, username, userTypeDm);
+        IPage<GetEventLogPageListVo> page = new Page<>(bo.getPageNum(), bo.getPageSize());
+        return eventLogMapper.getEventLogPageList(page, bo, username, userTypeDm);
     }
 }

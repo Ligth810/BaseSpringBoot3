@@ -36,15 +36,15 @@ public class SystemLogServiceImpl implements SystemLogService {
     }
 
     @Override
-    public void insertLog(SystemLogBo dto) {
-        SystemLogEntity systemLogEntity = MapstructUtils.convert(dto, SystemLogEntity.class);
+    public void insertLog(SystemLogBo bo) {
+        SystemLogEntity systemLogEntity = MapstructUtils.convert(bo, SystemLogEntity.class);
         systemLogEntity.setTime(new Date());
         baseMapper.insert(systemLogEntity);
     }
 
     @Override
-    public Page<SystemLogVo> selectPageLogList(GetSystemLogPageBo dto, PageParam pageParam) {
-        return baseMapper.selectLogPage(pageParam.build(), dto);
+    public Page<SystemLogVo> selectPageLogList(GetSystemLogPageBo bo, PageParam pageParam) {
+        return baseMapper.selectLogPage(pageParam.build(), bo);
     }
 
     @Override

@@ -15,17 +15,17 @@ public interface SystemLogMapper extends BaseMapperPlus<SystemLogMapper, SystemL
      * @description 查询操作日志记录表分页
      * @author 黄家力
      * @date 2026/8/29 02:23
-     * @param dto
+     * @param bo
      * @return Page<LogVo>
      */
-    Page<SystemLogVo> selectLogPage(Page<SystemLogVo> page, GetSystemLogPageBo dto);
+    Page<SystemLogVo> selectLogPage(Page<SystemLogVo> page, GetSystemLogPageBo bo);
 
     /**
      * @description 查询操作日志记录表列表
      * @author 黄家力
      * @date 2026/8/29 02:23
-     * @param dto
+     * @param bo
      * @return List<SystemLogVo>
      */
-    List<SystemLogVo> selectLogList(GetSystemLogPageBo dto);
+    List<SystemLogVo> selectLogList(GetSystemLogPageBo bo);
 }

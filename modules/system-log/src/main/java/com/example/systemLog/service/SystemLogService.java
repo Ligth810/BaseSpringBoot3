@@ -13,18 +13,18 @@ public interface SystemLogService {
      * @description 查询操作日志分页列表
      * @author 黄家力
      * @date 2026/8/29 02:17
-     * @param dto 操作日志查询对象
-     * @return Page<LogVo>
+     * @param bo 操作日志查询对象
+     * @return Page<SystemLogVo>
      */
-    Page<SystemLogVo> selectPageLogList(GetSystemLogPageBo dto, PageParam pageParam);
+    Page<SystemLogVo> selectPageLogList(GetSystemLogPageBo bo, PageParam pageParam);
 
     /**
      * @description 新增操作日志
      * @author 黄家力
      * @date 2026/8/29 02:18
-     * @param dto 操作日志对象
+     * @param bo 操作日志对象
      */
-    void insertLog(SystemLogBo dto);
+    void insertLog(SystemLogBo bo);
 
     /**
      * @description 批量删除系统操作日志

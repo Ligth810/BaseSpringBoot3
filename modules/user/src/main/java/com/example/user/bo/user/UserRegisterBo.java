@@ -9,7 +9,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Data
-@Schema(description = "用户注册Dto")
+@Schema(description = "用户注册bo")
 public class UserRegisterBo implements Serializable {
 
     private static final long serialVersionUID = -1L;

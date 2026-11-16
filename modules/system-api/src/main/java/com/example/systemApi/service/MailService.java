@@ -10,10 +10,10 @@ public interface MailService {
 
     /**
      * 发送验证码邮件
-     * @param dto 发送请求参数
+     * @param bo 发送请求参数
      * @return 发送结果
      */
-    R<String> sendVerificationCode(SendEmailCodeBo dto);
+    R<String> sendVerificationCode(SendEmailCodeBo bo);
 
     /**
      * 验证邮箱验证码

@@ -29,8 +29,8 @@ public class HousingPriceController {
 
     @PostMapping("/getFjPageList")
     @Operation(summary = "获取房价数据列表")
-    public R<Page<GetFjxqByIdVo>> getFjPageList(@Valid @RequestBody GetFjPageListBo dto) {
-        PageParam pageParam = BeanCopyUtils.copy(dto, new PageParam());
-        return R.ok(housingPriceService.getFjPageList(pageParam, dto));
+    public R<Page<GetFjxqByIdVo>> getFjPageList(@Valid @RequestBody GetFjPageListBo bo) {
+        PageParam pageParam = BeanCopyUtils.copy(bo, new PageParam());
+        return R.ok(housingPriceService.getFjPageList(pageParam, bo));
     }
 }

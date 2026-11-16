@@ -18,17 +18,17 @@ public interface HousingPriceMapper extends BaseMapperPlus<HousingPriceMapper, H
      * @description 获取房价数据
      * @author 黄家力
      * @date 2026/10/20 下午8:51
-     * @param dto
-     * @return GetFjxqByIdVo
+     * @param bo
+     * @return Page<HousingPriceEntity>
      */
-    Page<HousingPriceEntity> selectPricePageByRegionIds(Page<HousingPriceEntity> page, List<Long> regionIds, GetFjPageListBo dto);
+    Page<HousingPriceEntity> selectPricePageByRegionIds(Page<HousingPriceEntity> page, List<Long> regionIds, GetFjPageListBo bo);
 
     /**
      * @description 获取房价数据
      * @author 黄家力
      * @date 2026/10/20 下午8:51
-     * @param dto
-     * @return GetFjxqByIdVo
+     * @param bo
+     * @return List<HousingPriceEntity>
      */
-    List<HousingPriceEntity> selectPricePageByRegionIds(List<Long> regionIds, GetFjPageListBo dto);
+    List<HousingPriceEntity> selectPricePageByRegionIds(List<Long> regionIds, GetFjPageListBo bo);
 }

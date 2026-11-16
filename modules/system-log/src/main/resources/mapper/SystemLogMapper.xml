@@ -28,38 +28,38 @@
         SELECT *
         FROM system_log
         <where>
-            <if test="dto.userId != null and dto.userId != ''">
-                AND user_id = #{dto.userId}
+            <if test="bo.userId != null and bo.userId != ''">
+                AND user_id = #{bo.userId}
             </if>
-            <if test="dto.username != null and dto.username != ''">
-                AND username LIKE CONCAT('%', #{dto.username}, '%')
+            <if test="bo.username != null and bo.username != ''">
+                AND username LIKE CONCAT('%', #{bo.username}, '%')
             </if>
-            <if test="dto.userTypeDm != null">
-                AND user_type_dm = #{dto.userTypeDm}
+            <if test="bo.userTypeDm != null">
+                AND user_type_dm = #{bo.userTypeDm}
             </if>
-            <if test="dto.title != null and dto.title != ''">
-                AND title LIKE CONCAT('%', #{dto.title}, '%')
+            <if test="bo.title != null and bo.title != ''">
+                AND title LIKE CONCAT('%', #{bo.title}, '%')
             </if>
-            <if test="dto.businessType != null">
-                AND business_type = #{dto.businessType}
+            <if test="bo.businessType != null">
+                AND business_type = #{bo.businessType}
             </if>
-            <if test="dto.operatorType != null">
-                AND operator_type = #{dto.operatorType}
+            <if test="bo.operatorType != null">
+                AND operator_type = #{bo.operatorType}
             </if>
-            <if test="dto.status != null">
-                AND status = #{dto.status}
+            <if test="bo.status != null">
+                AND status = #{bo.status}
             </if>
-            <if test="dto.ip != null and dto.ip != ''">
-                AND ip = #{dto.ip}
+            <if test="bo.ip != null and bo.ip != ''">
+                AND ip = #{bo.ip}
             </if>
-            <if test="dto.location != null and dto.location != ''">
-                AND location LIKE CONCAT('%', #{dto.location}, '%')
+            <if test="bo.location != null and bo.location != ''">
+                AND location LIKE CONCAT('%', #{bo.location}, '%')
             </if>
-            <if test="dto.startTime != null">
-                AND time &gt;= #{dto.startTime}
+            <if test="bo.startTime != null">
+                AND time &gt;= #{bo.startTime}
             </if>
-            <if test="dto.endTime != null">
-                AND time &lt;= #{dto.endTime}
+            <if test="bo.endTime != null">
+                AND time &lt;= #{bo.endTime}
             </if>
         </where>
         ORDER BY time DESC

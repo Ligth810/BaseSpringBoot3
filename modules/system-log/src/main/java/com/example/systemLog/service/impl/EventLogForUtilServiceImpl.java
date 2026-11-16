@@ -17,8 +17,8 @@ public class EventLogForUtilServiceImpl implements EventLogForUtilService {
     private EventLogMapper eventLogMapper;
 
     @Override
-    public void insertEventLog(EventLogBo dto) {
-        EventLogEntity eventLogEntity = MapstructUtils.convert(dto, EventLogEntity.class);
+    public void insertEventLog(EventLogBo bo) {
+        EventLogEntity eventLogEntity = MapstructUtils.convert(bo, EventLogEntity.class);
         eventLogMapper.insert(eventLogEntity);
     }
 }

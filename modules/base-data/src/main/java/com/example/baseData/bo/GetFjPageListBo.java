@@ -6,7 +6,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Data
-@Schema(description= "获取房价数据dto")
+@Schema(description= "获取房价数据bo")
 public class GetFjPageListBo extends PageParam implements Serializable {
 
     private  static final long serialVersionUID = -1L;

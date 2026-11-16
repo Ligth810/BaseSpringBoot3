@@ -17,10 +17,10 @@ public interface UserService {
      * @description 注册
      * @author 黄家力
      * @date 2025/12/28 下午8:56
-     * @param dto
+     * @param bo
      * @return R<String>
      */
-    R<String> register(UserRegisterBo dto);
+    R<String> register(UserRegisterBo bo);
 
     /**
      * @description 获取用户信息
@@ -60,10 +60,10 @@ public interface UserService {
      * @description 查询用户列表
      * @author 黄家力
      * @date 2026/3/10 10:41
-     * @param pageParam, dto
-     * @return Page<UserDo>
+     * @param pageParam, bo
+     * @return Page<UserEntity>
      */
-     Page<UserEntity> selectUserList(PageParam pageParam, SelectUserListBo dto);
+     Page<UserEntity> selectUserList(PageParam pageParam, SelectUserListBo bo);
 
     /**
      * @description 根据id查询用户信息
@@ -86,7 +86,7 @@ public interface UserService {
      * @description 从redis获取用户列表
      * @author 黄家力
      * @date 2025/12/28 下午8:56
-     * @return R<List<UserDo>>
+     * @return R<List<UserEntity>>
      */
     R<List<UserEntity>> getUserListFromRedis();
 
@@ -95,7 +95,7 @@ public interface UserService {
      * @author 黄家力
      * @date 2025/12/28 下午8:56
      * @param id
-     * @return R<UserDo>
+     * @return R<UserEntity>
      */
     R<UserEntity> getUserByIdFromRedis(String id);
 
@@ -103,8 +103,8 @@ public interface UserService {
      * @description 更新用户信息
      * @author 黄家力
      * @date 2025/12/28 下午8:57
-     * @param dto
+     * @param bo
      * @return R<String>
      */
-    R<String> updateUserInfo(UpdateInfoBo dto);
+    R<String> updateUserInfo(UpdateInfoBo bo);
 }

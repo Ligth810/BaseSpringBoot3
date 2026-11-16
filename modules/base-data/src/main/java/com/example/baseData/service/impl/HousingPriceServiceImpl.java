@@ -37,8 +37,8 @@ public class HousingPriceServiceImpl implements HousingPriceService {
 
     @Override
     @DS("postgres")
-    public Page<GetFjxqByIdVo> getFjPageList(PageParam pageParam, GetFjPageListBo dto) {
-        List<BaseRegionEntity> regions = baseRegionMapper.getRegionListByCondition(dto);
+    public Page<GetFjxqByIdVo> getFjPageList(PageParam pageParam, GetFjPageListBo bo) {
+        List<BaseRegionEntity> regions = baseRegionMapper.getRegionListByCondition(bo);
 
         if (regions == null || regions.isEmpty()) {
             return new Page<>();
@@ -50,11 +50,11 @@ public class HousingPriceServiceImpl implements HousingPriceService {
 
         Page<HousingPriceEntity> pricePage;
         if (pageParam == null) {
-            List<HousingPriceEntity> allList = housingPriceMapper.selectPricePageByRegionIds(regionIds, dto);
+            List<HousingPriceEntity> allList = housingPriceMapper.selectPricePageByRegionIds(regionIds, bo);
             pricePage = new Page<>(1, allList.size());
             pricePage.setRecords(allList);
         } else {
-            pricePage = housingPriceMapper.selectPricePageByRegionIds(pageParam.build(), regionIds, dto);
+            pricePage = housingPriceMapper.selectPricePageByRegionIds(pageParam.build(), regionIds, bo);
         }
 
         Page<GetFjxqByIdVo> result = new Page<>(pricePage.getCurrent(), pricePage.getSize(), pricePage.getTotal());

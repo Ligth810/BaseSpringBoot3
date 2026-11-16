@@ -6,7 +6,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Data
-@Schema(description = "密码登录dto")
+@Schema(description = "密码登录bo")
 public class PasswordLoginBo implements Serializable {
 
     private static final long serialVersionUID = -1L;

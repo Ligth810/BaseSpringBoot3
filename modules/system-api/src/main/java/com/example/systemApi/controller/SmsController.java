@@ -24,7 +24,7 @@ public class SmsController {
 
     @PostMapping("/sendCode")
     @Operation(summary = "发送验证码")
-    public R<String> sendVerificationCode(@Valid @RequestBody SendCodeBo dto) {
-        return smsService.sendCode(dto.getPhone());
+    public R<String> sendVerificationCode(@Valid @RequestBody SendCodeBo bo) {
+        return smsService.sendCode(bo.getPhone());
     }
 }

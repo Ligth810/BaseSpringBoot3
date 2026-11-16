@@ -12,7 +12,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 @Data
-@Schema(description = "新增操作日志记录表Dto")
+@Schema(description = "新增操作日志记录表Bo")
 @AutoMappers({
         @AutoMapper(target = SystemLogEntity.class, reverseConvertGenerate = false),
         @AutoMapper(target = SystemLog.class)

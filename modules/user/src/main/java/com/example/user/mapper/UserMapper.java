@@ -18,7 +18,7 @@ public interface UserMapper extends BaseMapperPlus<UserMapper, UserEntity> {
      *@date 2026/3/10 10:41
      *@return
      */
-    Page<UserEntity> selectUserPageList(Page<UserEntity> page, SelectUserListBo dto);
+    Page<UserEntity> selectUserPageList(Page<UserEntity> page, SelectUserListBo bo);
 
     /**
      *@Description 查询用户列表
@@ -27,7 +27,7 @@ public interface UserMapper extends BaseMapperPlus<UserMapper, UserEntity> {
      *@date 2026/3/10 10:41
      *@return
      */
-    List<UserEntity> selectUserList(SelectUserListBo dto);
+    List<UserEntity> selectUserList(SelectUserListBo bo);
 
     /**
      * @description 查询用户id列表

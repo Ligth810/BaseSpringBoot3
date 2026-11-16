@@ -18,8 +18,8 @@ public interface BaseRegionMapper extends BaseMapperPlus<BaseRegionMapper, BaseR
      * @description 查询区域列表
      * @author 黄家力
      * @date 2026/10/21 13:53
-     * @param dto
-     * @return List<BaseRegionDo>
+     * @param bo
+     * @return List<BaseRegionEntity>
      */
-    List<BaseRegionEntity> getRegionListByCondition(@Param("dto") GetFjPageListBo dto);
+    List<BaseRegionEntity> getRegionListByCondition(@Param("bo") GetFjPageListBo bo);
 }

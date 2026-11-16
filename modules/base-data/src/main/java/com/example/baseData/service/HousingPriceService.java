@@ -20,5 +20,5 @@ public interface HousingPriceService {
      * @param dto
      * @return IPage<GetFjxqByIdVo>
      */
-    Page<GetFjxqByIdVo> getFjPageList(PageParam pageParam, GetFjPageListBo dto);
+    Page<GetFjxqByIdVo> getFjPageList(PageParam pageParam, GetFjPageListBo bo);
 }
