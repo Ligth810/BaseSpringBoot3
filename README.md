@@ -32,7 +32,6 @@
   - [接口限流](#接口限流)
   - [幂等性防重](#幂等性防重)
   - [加密算法](#加密算法)
-  - [AI 大模型集成](#ai-大模型集成)
   - [消息推送 SSE / WebSocket](#消息推送-sse--websocket)
   - [消息服务](#消息服务)
   - [对象存储](#对象存储)
@@ -53,7 +52,7 @@
 
 ## 项目简介
 
-**SaTokenModules** 是一个基于 Spring Boot 3.5.7 + JDK 21 的多模块企业级后端脚手架，采用前后端分离架构。项目以**精细化模块拆分**为设计理念，将公共能力拆分为 21 个独立子模块（每个子模块职责单一、可独立复用），业务模块按需依赖。集成了 Sa-Token 权限认证、MyBatis-Plus ORM、DeepSeek AI 大模型、Spring AI MCP、RocketMQ 消息队列、Redisson 分布式锁、SSE / WebSocket 消息推送、接口限流、幂等性防重、布隆过滤器、操作日志记录、阿里云短信/OSS、邮箱服务、多种加解密工具（国密 SM2/SM3/SM4）、JSON 序列化增强、多数据源、Excel 导入导出、IP 地理定位等常用开发组件，所有能力开箱即用，适合作为毕业设计项目或中小型企业级后端服务的基础框架。
+**SaTokenModules** 是一个基于 Spring Boot 3.5.7 + JDK 21 的多模块企业级后端脚手架，采用前后端分离架构。项目以**精细化模块拆分**为设计理念，将公共能力拆分为 19 个独立子模块（每个子模块职责单一、可独立复用），业务模块按需依赖。集成了 Sa-Token 权限认证、MyBatis-Plus ORM、Spring AI MCP、RocketMQ 消息队列、Redisson 分布式锁、SSE / WebSocket 消息推送、接口限流、幂等性防重、布隆过滤器、操作日志记录、阿里云短信/OSS、邮箱服务、多种加解密工具（国密 SM2/SM3/SM4）、JSON 序列化增强、多数据源、Excel 导入导出、IP 地理定位等常用开发组件，所有能力开箱即用，适合作为毕业设计项目或中小型企业级后端服务的基础框架。
 
 ---
 
@@ -74,7 +73,6 @@
 | 分布式锁 | lock4j + Redisson | 2.2.7 |
 | 消息队列 | RocketMQ | 2.3.6 |
 | 消息推送 | SSE / WebSocket | — |
-| AI 模型 | DeepSeek Spring Boot Starter | 1.4.3 |
 | AI 工具 | Spring AI (MCP Server) | 1.1.8 |
 | 接口文档 | Knife4j + SpringDoc | 4.5.0 / 2.8.13 |
 | 工具类 | Hutool | 5.8.47 |
@@ -95,11 +93,10 @@
 
 ```
 SaTokenModules/                          # 父工程（聚合 POM + 统一依赖版本管理）
-├── common/                              # 公共能力聚合模块（含 21 个子模块）
+├── common/                              # 公共能力聚合模块（含 19 个子模块）
 │   ├── common-bom/                      #   BOM 依赖版本管理
 │   ├── common-core/                     #   核心工具类（常量、枚举、异常、通用工具、加解密、JWT、IP 定位、雪花 ID 等）
 │   ├── common-captcha/                  #   Kaptcha 验证码配置
-│   ├── common-deepseek/                 #   DeepSeek AI 配置 + WebClient
 │   ├── common-excel/                    #   EasyExcel 增强封装
 │   ├── common-file/                     #   文件工具 / MIME 类型 / 阿里云 OSS
 │   ├── common-idempotent/               #   幂等性防重（注解 + AOP）
@@ -114,14 +111,13 @@ SaTokenModules/                          # 父工程（聚合 POM + 统一依赖
 │   ├── common-satoken/                  #   Sa-Token 配置、登录助手、认证异常处理
 │   ├── common-security/                 #   安全属性配置（鉴权排除路径、全部 URL 收集器）
 │   ├── common-sms/                      #   阿里云短信
-│   ├── common-tencent/                  #   腾讯地图 WebService
 │   ├── common-thread/                   #   线程池、虚拟线程工具
 │   └── common-web/                      #   XSS 过滤、全局异常、Web 拦截器、Undertow 服务器
 ├── system/                              # 系统配置模块 — Sa-Token 路由白名单
 ├── api/                                 # 基础 API 模块 — 事件日志领域对象、消息推送服务接口
 ├── modules/                             # 业务模块聚合
 │   ├── user/                            #   用户业务模块 — 用户 CRUD、跨语言调用、布隆过滤器、MQ 消费者
-│   ├── system-api/                      #   系统接口模块 — 短信/邮件/AI/定位/上传/MQ/消息推送/限流示例等
+│   ├── system-api/                      #   系统接口模块 — 短信/邮件/定位/上传/MQ/消息推送/限流示例等
 │   ├── system-log/                      #   日志管理模块 — 系统日志、事件日志记录与查询
 │   ├── captcha/                         #   验证码接口模块 — 字符/数学/干扰验证码
 │   ├── mcp/                             #   MCP 数据库工具模块 — 表结构/数据查询（Spring AI MCP）
@@ -146,19 +142,19 @@ auth (启动模块) ──┬─> user
 modules (业务聚合) ──┬─> common-bom + system + rocketmq-spring-boot-starter
                      ├─> user
                      ├─> system-log
-                     ├─> system-api  ──> common-mail / common-sms / common-tencent / common-deepseek / common-push / common-ratelimiter / api
+                     ├─> system-api  ──> common-mail / common-sms / common-push / common-ratelimiter / api
                      ├─> mcp         ──> spring-ai-starter-mcp-server-webmvc
                      ├─> base-data
                      └─> captcha     ──> common-captcha + common-mail
 
 system ──> common-bom + common-security
 api    ──> common-knife4j + common-mybatisPlus + common-core
-common (聚合) ──> 21 个 common-* 子模块
+common (聚合) ──> 19 个 common-* 子模块
 ```
 
 - **auth** 模块作为主启动类所在模块，聚合集成全部业务模块，是应用入口
 - **common-bom** 作为 BOM 模块，统一管理 common 下核心子模块（core/excel/file/idempotent/knife4j/log/mybatisPlus/redis/satoken/thread/web/ratelimiter）的依赖版本；业务模块只需引入 common-bom 即可获得这些基础能力
-- **mail / sms / deepseek / tencent / captcha / push / json / security** 等可选能力由具体模块按需单独引入
+- **mail / sms / captcha / push / json / security** 等可选能力由具体模块按需单独引入
 - **api** 为最底层业务 API 模块，提供事件日志领域对象、消息推送服务接口，只依赖 common 基础能力
 - **system** 仅依赖 common-bom + common-security，提供 Sa-Token 路由拦截配置
 - **user**、**system-api**、**system-log**、**captcha**、**mcp**、**base-data** 为业务模块，由 modules 聚合统一继承 common-bom + system
@@ -315,15 +311,6 @@ common (聚合) ──> 21 个 common-* 子模块
 | `constant/` | 邮件业务类型枚举 `EmailBusinessType` |
 | `utils/` | 邮件发送工具 `MailUtils` |
 
-#### common-deepseek — DeepSeek AI
-
-> 位置：`common/common-deepseek/src/main/java/com/example/common/deepseek/`
-
-| 类 | 说明 |
-|----|------|
-| `DeepSeekProperties` | AI 模型配置属性（API Key、Base URL、Model、chat-endpoint、max-tokens、temperature） |
-| `WebClientConfig` | WebClient 响应式配置 |
-
 #### common-excel — EasyExcel 封装
 
 > 位置：`common/common-excel/src/main/java/com/example/common/excel/`
@@ -407,12 +394,6 @@ common (聚合) ──> 21 个 common-* 子模块
 | `config/handler/AllUrlHandler.java` | 全部 URL 收集器 |
 | `config/properties/SecurityProperties.java` | 安全属性（鉴权排除路径等） |
 
-#### common-tencent — 腾讯地图
-
-> 位置：`common/common-tencent/src/main/java/com/example/common/tencent/`
-
-包含 `TencentDWProperties`（Key/URL 配置）和 `TencentDWEnum`（WebService 接口枚举）。
-
 ---
 
 ### 业务模块详解
@@ -468,7 +449,7 @@ common (聚合) ──> 21 个 common-* 子模块
 | `mapper/SysMessageMapper.java` | 系统消息数据访问层 |
 | `service/` | ChatService、SmsService、MailService、LocationService、ISysMessageService 接口及实现 |
 | `vo/chat/` | AI 对话响应视图对象 `ChatResponse` |
-| `vo/location/` | 腾讯地图定位视图对象（`LocationVo`、`LocationFWVo`、`LocationResponse`） |
+| `vo/location/` | IP 定位视图对象（`LocationVo`、`LocationFWVo`、`LocationResponse`） |
 | `vo/message/` | 系统消息视图对象（`SysMessageVo`、`SysMessageBoxVo`） |
 | `rocketmq/producer/` | `ProducerService` — RocketMQ 消息生产者 |
 | `rocketmq/consumer/` | `ConsumerService` — RocketMQ 消息消费者 |
@@ -621,31 +602,6 @@ public R<?> save() { ... }
 
 `EncryptUtils` 作为统一门面，提供 Base64 / AES / SM4 / SM2 / RSA / MD5 / SHA256 / SM3 的一站式静态方法。
 
-### AI 大模型集成
-
-集成 DeepSeek AI 对话能力，支持双 API 模式切换：
-
-```yaml
-# 魔塔社区 API（默认）
-deepseek:
-  api-key: your-key
-  base-url: https://api-inference.modelscope.cn/v1
-  model: deepseek-ai/DeepSeek-V4-Pro
-  chat-endpoint: /chat/completions
-  max-tokens: 50000
-  temperature: 0.7
-
-# DeepSeek 官方 API
-# deepseek:
-#   api-key: your-key
-#   base-url: https://api.deepseek.com/v1
-#   model: deepseek-v4-flash
-```
-
-- 支持 WebClient 响应式调用
-- 支持流式对话接口
-- 代码位于 `common-deepseek` 模块，接口位于 `modules/system-api` 的 `ChatController`
-
 ### 消息推送 SSE / WebSocket
 
 基于 `common-push` 模块实现统一消息推送，支持 SSE 与 WebSocket 两种传输方式，可自由切换：
@@ -754,7 +710,7 @@ public R<?> addUser() { ... }
 | 文件 | 说明 |
 |------|------|
 | `application.yml` | 主配置（Sa-Token、Redis、Redisson、MyBatis-Plus、日志、验证码、消息推送、RocketMQ 等） |
-| `application-dev.yml` | 开发环境配置（数据库、Redis、邮件、AI、OSS、短信、腾讯地图等密钥） |
+| `application-dev.yml` | 开发环境配置（数据库、Redis、邮件、OSS、短信等密钥） |
 | `application-prod.yml` | 生产环境配置 |
 | `ip2region_v4.xdb` | IP 定位离线数据库 |
 | `springboothttps.p12` | HTTPS 证书 |
@@ -780,8 +736,6 @@ public R<?> addUser() { ... }
 | `aes.encryption.*` | AES 密钥/IV 配置 |
 | `message.*` | 消息推送配置（开关、传输方式、路径） |
 | `aliyun.*` | 阿里云 AccessKey |
-| `deepseek.*` | AI 模型配置 |
-| `tencendw.*` | 腾讯地图 Key/URL |
 | `captcha.*` | 验证码类型/长度配置 |
 | `mybatis-plus.*` | ORM 与 SQL 日志 |
 | `thread-pool.*` | 异步线程池（虚拟线程开启时关闭） |
@@ -817,8 +771,6 @@ cd SaTokenModules
 - Redis 地址 / 密码
 - 阿里云 AccessKey（短信/OSS）
 - 邮箱授权码
-- DeepSeek API Key
-- 腾讯地图 Key
 - RocketMQ NameServer 地址（如不使用可忽略）
 
 **3. 初始化数据库**
@@ -865,7 +817,7 @@ mvn spring-boot:run
 - **Auth** — 认证接口（密码登录、短信登录）
 - **user** — 业务接口（用户管理、跨语言调用）
 - **captcha** — 验证码接口
-- **systemApi** — 系统接口（短信、邮件、AI、定位、上传、MQ、消息推送、限流示例）
+- **systemApi** — 系统接口（短信、邮件、定位、上传、MQ、消息推送、限流示例）
 - **systemLog** — 日志接口（系统日志、事件日志查询）
 - **mcp** — MCP 数据库工具接口
 - **baseData** — 基础数据接口（地区行政区划、房价查询）
@@ -890,7 +842,7 @@ mvn spring-boot:run
 | 短信接口 | `modules/system-api/.../controller/SmsController.java` |
 | 邮件接口 | `modules/system-api/.../controller/MailController.java` |
 | IP 定位接口 | `modules/system-api/.../controller/IPController.java` |
-| 腾讯地图定位接口 | `modules/system-api/.../controller/LocationController.java` |
+| 定位接口 | `modules/system-api/.../controller/LocationController.java` |
 | 文件上传接口 | `modules/system-api/.../controller/FileUploadController.java` |
 | RocketMQ 示例 | `modules/system-api/.../controller/MessageSendController.java` |
 | 系统日志接口 | `modules/system-log/.../controller/SystemLogController.java` |
