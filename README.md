@@ -112,7 +112,7 @@ SaTokenModules/                          # 父工程（聚合 POM + 统一依赖
 │   ├── common-ratelimiter/              #   接口限流（注解 + AOP）
 │   ├── common-redis/                    #   Redis / Redisson 配置、布隆过滤器
 │   ├── common-satoken/                  #   Sa-Token 配置、登录助手、认证异常处理
-│   ├── common-security/                 #   安全属性配置（鉴权排除路径）
+│   ├── common-security/                 #   安全属性配置（鉴权排除路径、全部 URL 收集器）
 │   ├── common-sms/                      #   阿里云短信
 │   ├── common-tencent/                  #   腾讯地图 WebService
 │   ├── common-thread/                   #   线程池、虚拟线程工具
@@ -124,8 +124,10 @@ SaTokenModules/                          # 父工程（聚合 POM + 统一依赖
 │   ├── system-api/                      #   系统接口模块 — 短信/邮件/AI/定位/上传/MQ/消息推送/限流示例等
 │   ├── system-log/                      #   日志管理模块 — 系统日志、事件日志记录与查询
 │   ├── captcha/                         #   验证码接口模块 — 字符/数学/干扰验证码
-│   └── mcp/                             #   MCP 数据库工具模块 — 表结构/数据查询（Spring AI MCP）
+│   ├── mcp/                             #   MCP 数据库工具模块 — 表结构/数据查询（Spring AI MCP）
+│   └── base-data/                       #   基础数据模块 — 地区行政区划、房价数据查询
 ├── auth/                                # 启动模块 — 认证登录 + 主启动类 + 全局配置
+├── docs/                                # 项目文档（自定义配置说明、面试题整理）
 ├── pom.xml                              # 父 POM（统一依赖版本管理）
 └── README.md                            # 项目说明文档
 ```
@@ -137,6 +139,7 @@ auth (启动模块) ──┬─> user
                   ├─> system-log
                   ├─> system-api
                   ├─> mcp
+                  ├─> base-data
                   ├─> captcha
                   └─> common-captcha + mysql-connector-j
 
@@ -145,6 +148,7 @@ modules (业务聚合) ──┬─> common-bom + system + rocketmq-spring-boot-
                      ├─> system-log
                      ├─> system-api  ──> common-mail / common-sms / common-tencent / common-deepseek / common-push / common-ratelimiter / api
                      ├─> mcp         ──> spring-ai-starter-mcp-server-webmvc
+                     ├─> base-data
                      └─> captcha     ──> common-captcha + common-mail
 
 system ──> common-bom + common-security
@@ -157,7 +161,7 @@ common (聚合) ──> 21 个 common-* 子模块
 - **mail / sms / deepseek / tencent / captcha / push / json / security** 等可选能力由具体模块按需单独引入
 - **api** 为最底层业务 API 模块，提供事件日志领域对象、消息推送服务接口，只依赖 common 基础能力
 - **system** 仅依赖 common-bom + common-security，提供 Sa-Token 路由拦截配置
-- **user**、**system-api**、**system-log**、**captcha**、**mcp** 为业务模块，由 modules 聚合统一继承 common-bom + system
+- **user**、**system-api**、**system-log**、**captcha**、**mcp**、**base-data** 为业务模块，由 modules 聚合统一继承 common-bom + system
 
 > 说明：父 POM 的 groupId 为 `org.example`，各子模块按需设置了 `com.example.*` 形式的 groupId（如 `com.example.user`、`com.example.systemLog`、`com.example.common-bom` 等）。
 
@@ -189,7 +193,8 @@ common (聚合) ──> 21 个 common-* 子模块
 | `utils/jwt/` | JWT 工具（`JwtUtil`、`JJwtUtil`） |
 | `utils/reflect/` | 反射工具 `ReflectUtils` |
 | `utils/regex/` | 正则工具 `RegexUtils`、`RegexValidator` |
-| `utils/snowflake/` | 雪花 ID 生成器（`SnowflakeIdGenerator`、`IdUtils`、`SnowflakeUtils`） |
+| `utils/snowflake/generator/` | 雪花 ID 生成器 `SnowflakeIdGenerator` |
+| `utils/snowflake/utils/` | 雪花 ID 工具（`IdUtils`、`SnowflakeUtils`） |
 | `utils/threadLocal/` | 线程本地变量工具 `ThreadLocalUtil` |
 | `utils/uuid/` | UUID 工具（`UUidUtils`、`UUidV7Utils`） |
 
@@ -253,7 +258,7 @@ common (聚合) ──> 21 个 common-* 子模块
 |------|------|
 | `config/` | 应用级配置 `ApplicationConfig`、过滤器配置 `FilterConfig`、静态资源 `ResourcesConfig`、Undertow 服务器配置 `UndertowConfig` |
 | `config/properties/` | XSS 过滤属性 |
-| `filter/` | XSS 过滤器（`XssFilter` + `XssHttpServletRequestWrapper`）、可重复读取请求包装、重复请求过滤 |
+| `filter/` | XSS 过滤器（`XssFilter` + `XssHttpServletRequestWrapper`）、可重复读取请求包装（`RepeatableFilter` + `RepeatedlyRequestWrapper`） |
 | `handler/` | 全局异常处理器 `GlobalExceptionHandler` |
 | `interceptor/` | Web 调用耗时拦截器 `PlusWebInvokeTimeInterceptor` |
 
@@ -276,7 +281,7 @@ common (聚合) ──> 21 个 common-* 子模块
 |------|------|
 | `annotation/` | `@RepeatSubmit` 防重注解 |
 | `aspectj/` | `RepeatSubmitAspect` AOP 切面 |
-| `config/` | 幂等性配置 |
+| `config/` | 幂等性配置 `IdempotentConfig` |
 
 #### common-captcha — 验证码
 
@@ -326,7 +331,7 @@ common (聚合) ──> 21 个 common-* 子模块
 | 子包 | 说明 |
 |------|------|
 | `annotation/` | `@CellMerge`（单元格合并）、`@ExcelDictFormat`（字典格式化）、`@ExcelEnumFormat`（枚举格式化） |
-| `convert/` | 自定义转换器（大数字、字典、枚举） |
+| `convert/` | 自定义转换器（大数字 `ExcelBigNumberConvert`、字典 `ExcelDictConvert`、枚举 `ExcelEnumConvert`） |
 | `core/` | 核心组件（监听器、结果封装、下拉选项、合并策略、导出处理器） |
 | `utils/` | 导入导出工具 `ExcelUtil` |
 
@@ -337,11 +342,11 @@ common (聚合) ──> 21 个 common-* 子模块
 | 子包 | 说明 |
 |------|------|
 | `config/` | SpringDoc 配置 `SpringDocConfig` |
-| `config/properties/` | SpringDoc 自定义属性 |
-| `core/customizer/` | Javadoc 操作自定义器 |
-| `core/model/` | Sa-Token 安全元数据模型 |
-| `core/resolver/` | 注解元数据解析器（Javadoc / Sa-Token 注解） |
-| `handler/` | OpenAPI 处理器（自动补充接口元信息） |
+| `config/properties/` | SpringDoc 自定义属性 `SpringDocProperties` |
+| `core/customizer/` | Javadoc 操作自定义器 `JavadocOperationCustomizer` |
+| `core/model/` | Sa-Token 安全元数据模型 `SaTokenSecurityMetadata` |
+| `core/resolver/` | 注解元数据解析器（抽象基类 `AbstractMetadataJavadocResolver`、Javadoc `JavadocResolver`、Sa-Token 注解 `SaTokenAnnotationMetadataJavadocResolver`） |
+| `handler/` | OpenAPI 处理器 `OpenApiHandler`（自动补充接口元信息） |
 
 #### common-thread — 线程与异步
 
@@ -357,8 +362,8 @@ common (聚合) ──> 21 个 common-* 子模块
 
 > 位置：`common/common-file/src/main/java/com/example/common/file/`
 
-| 子包 | 说明 |
-|------|------|
+| 类 / 子包 | 说明 |
+|-----------|------|
 | `FileUtils.java` | 文件操作工具 |
 | `MimeTypeUtils.java` | MIME 类型判断 |
 | `oss/AliOssUtil.java` | 阿里云 OSS 上传/删除工具 |
@@ -379,9 +384,9 @@ common (聚合) ──> 21 个 common-* 子模块
 | 子包 | 说明 |
 |------|------|
 | `annotation/` | `@ConditionalOnMessageTransport` 按传输方式条件装配 |
-| `condition/` | 传输方式条件判断 |
-| `config/` | 消息自动配置、SSE 配置、WebSocket 配置 |
-| `constant/` | 消息常量 |
+| `condition/` | 传输方式条件判断 `MessageTransportCondition` |
+| `config/` | 消息自动配置 `MessageAutoConfiguration`、SSE 配置 `MessageSseConfiguration`、WebSocket 配置 `MessageWebSocketConfiguration` |
+| `constant/` | 消息常量 `MessageConstants` |
 | `controller/` | SSE 连接控制器 `SseController` |
 | `core/` | 会话管理器（`PushSessionManager`、`SseEmitterSessionManager`、`WebSocketSessionManager`） |
 | `dto/` | 推送参数 `PushDTO` |
@@ -398,8 +403,9 @@ common (聚合) ──> 21 个 common-* 子模块
 
 | 子包 | 说明 |
 |------|------|
-| `config/` | 安全配置 `SecurityConfig`、全部 URL 收集器 `AllUrlHandler` |
-| `config/properties/` | 鉴权排除路径等安全属性 `SecurityProperties` |
+| `config/SecurityConfig.java` | 安全配置（鉴权排除路径注入 Sa-Token） |
+| `config/handler/AllUrlHandler.java` | 全部 URL 收集器 |
+| `config/properties/SecurityProperties.java` | 安全属性（鉴权排除路径等） |
 
 #### common-tencent — 腾讯地图
 
@@ -425,11 +431,11 @@ common (聚合) ──> 21 个 common-* 子模块
 
 | 子包 | 说明 |
 |------|------|
-| `log/domain/Do/EventLogDo.java` | 事件日志领域对象 |
-| `log/domain/dto/EventLogDto.java` | 事件日志数据传输对象 |
-| `log/domain/dto/PushPayloadDTO.java` | 消息推送体 |
-| `log/service/EventLogForUtilService.java` | 事件日志工具服务接口（供其他模块调用） |
-| `message/service/MessageService.java` | 通用消息推送服务接口 |
+| `domain/bo/EventLogBo.java` | 事件日志业务对象 |
+| `domain/bo/PushPayloadDTO.java` | 消息推送载荷 |
+| `domain/entity/EventLogEntity.java` | 事件日志领域实体 |
+| `service/EventLogForUtilService.java` | 事件日志工具服务接口（供其他模块调用） |
+| `service/MessageService.java` | 通用消息推送服务接口 |
 
 #### modules/user — 用户业务模块
 
@@ -440,40 +446,33 @@ common (聚合) ──> 21 个 common-* 子模块
 | `bloomFilter/` | 布隆过滤器配置 `BloomFilterConfig` |
 | `consumer/` | `JYUserConsumerService` — RocketMQ 消息消费者示例 |
 | `controller/` | `UserController`（用户 CRUD）、`CalculateController`（Python FastAPI 跨语言调用） |
+| `entity/` | 领域实体（`UserEntity`、`UserTypeEntity`） |
 | `mapper/` | `UserMapper` + `UserTypeMapper`（MyBatis-Plus 数据访问层） |
-| `pojo/Do/` | 领域对象（`UserDo`、`UserTypeDo`） |
-| `pojo/dto/user/` | 用户 DTO（查询、注册、更新） |
-| `pojo/dto/fastApi/` | FastAPI 参数 DTO |
-| `pojo/vo/user/` | 用户视图对象 |
-| `pojo/vo/fastApi/` | FastAPI 响应视图对象 |
+| `bo/user/` | 用户业务对象（查询、注册、更新） |
+| `bo/fastApi/` | FastAPI 参数业务对象 |
+| `vo/user/` | 用户视图对象 |
+| `vo/fastApi/` | FastAPI 响应视图对象 |
 | `service/` | `UserService` / `PythonService` 接口及实现 |
 
 #### modules/system-api — 系统接口模块
 
 > 位置：`modules/system-api/src/main/java/com/example/systemApi/`
 
-| 子包 | Controller / Service | 功能 |
-|------|---------------------|------|
-| `controller/chat/` | `ChatController` | DeepSeek AI 对话接口 |
-| `service/` | `ChatService` / `ChatServiceImpl` | AI 对话业务逻辑 |
-| `pojo/Dto/chat/` | `ChatRequest` | AI 请求 DTO |
-| `pojo/Vo/chat/` | `ChatResponse` | AI 响应视图对象 |
-| `controller/sms/` | `SmsController` | 阿里云短信验证码发送 |
-| `service/` | `SmsService` / `SmsServiceImpl` | 短信发送业务逻辑 |
-| `controller/mail/` | `MailController` | 邮箱验证码发送（支持 HTML 模板） |
-| `service/` | `MailService` / `MailServiceImpl` | 邮件发送业务逻辑 |
-| `utils/` | `EmailTemplateUtil` | 邮件 HTML 模板渲染工具 |
-| `controller/ip/` | `IPController` | IP 地理定位查询（ip2region） |
-| `controller/location/` | `LocationController` | 腾讯地图 IP 定位 |
-| `service/` | `LocationService` / `LocationServiceImpl` | 腾讯地图调用逻辑 |
-| `controller/upload/` | `FileUploadController` | 文件上传（阿里云 OSS） |
-| `controller/rocketmq/` | `MessageSendController` | RocketMQ 消息发送 |
-| `rocketmq/` | `ConsumerService` / `ProducerService` | RocketMQ 生产与消费 |
-| `controller/message/` | `SysMessageController` | 站内消息盒子查询 |
-| | `WebSocketController` | WebSocket 消息发送接口 |
-| `service/` | `ISysMessageService` / `SysMessageServiceImpl` | 系统消息业务逻辑 |
-| `mapper/` | `SysMessageMapper` | 系统消息数据访问层 |
-| `controller/RedisRateLimiter/` | `RedisRateLimiterController` | 分布式限流示例接口 |
+| 类 / 子包 | 说明 |
+|-----------|------|
+| `controller/` | ChatController、SmsController、MailController、IPController、LocationController、FileUploadController、MessageSendController、RedisRateLimiterController、SysMessageController、WebSocketController |
+| `bo/chat/ChatRequest.java` | AI 对话请求业务对象 |
+| `bo/sms/SendCodeBo.java` | 短信验证码发送业务对象 |
+| `bo/mail/SendEmailCodeBo.java` | 邮件验证码发送业务对象 |
+| `entity/SysMessage.java` | 系统消息实体 |
+| `mapper/SysMessageMapper.java` | 系统消息数据访问层 |
+| `service/` | ChatService、SmsService、MailService、LocationService、ISysMessageService 接口及实现 |
+| `vo/chat/` | AI 对话响应视图对象 `ChatResponse` |
+| `vo/location/` | 腾讯地图定位视图对象（`LocationVo`、`LocationFWVo`、`LocationResponse`） |
+| `vo/message/` | 系统消息视图对象（`SysMessageVo`、`SysMessageBoxVo`） |
+| `rocketmq/producer/` | `ProducerService` — RocketMQ 消息生产者 |
+| `rocketmq/consumer/` | `ConsumerService` — RocketMQ 消息消费者 |
+| `utils/EmailTemplateUtil.java` | 邮件 HTML 模板渲染工具 |
 
 #### modules/system-log — 日志管理模块
 
@@ -482,12 +481,12 @@ common (聚合) ──> 21 个 common-* 子模块
 | 子包 | 说明 |
 |------|------|
 | `controller/` | `SystemLogController`（系统日志查询）、`EventLogController`（事件日志查询） |
+| `entity/` | `SystemLogEntity` 系统日志领域实体 |
 | `mapper/` | `SystemLogMapper` + `EventLogMapper`（MyBatis-Plus 数据访问层） |
-| `pojo/Do/` | `SystemLogDo` 系统日志领域对象 |
-| `pojo/dto/systemLog/` | 系统日志查询/录入 DTO |
-| `pojo/dto/eventLog/` | 事件日志查询 DTO |
-| `pojo/vo/systemLog/` | 系统日志视图对象 |
-| `pojo/vo/eventLog/` | 事件日志视图对象（含热门区域统计） |
+| `bo/systemLog/` | 系统日志业务对象（查询、录入） |
+| `bo/eventLog/` | 事件日志查询业务对象 |
+| `vo/systemLog/` | 系统日志视图对象 `SystemLogVo` |
+| `vo/eventLog/` | 事件日志视图对象（含 `MostPopularAreaVo` 热门区域统计） |
 | `service/` | `SystemLogService`、`EventLogService`、`EventLogForUtilServiceImpl` 接口及实现 |
 
 #### modules/captcha — 验证码接口模块
@@ -497,7 +496,7 @@ common (聚合) ──> 21 个 common-* 子模块
 | 子包 | 说明 |
 |------|------|
 | `controller/` | `CaptchaController`（基础字符验证码）、`MathCaptchaController`（数学计算）、`LineCaptchaController`（线段干扰）、`CircleCaptchaController`（圆圈干扰）、`ShearCaptchaController`（扭曲干扰） |
-| `service/` | 对应各类验证码 Service 接口及 Impl |
+| `service/` | `CaptchaService`、`MathCaptchaService`、`LineCaptchaService`、`CircleCaptchaService`、`ShearCaptchaService` 接口及 Impl |
 
 #### modules/mcp — MCP 数据库工具模块
 
@@ -508,6 +507,19 @@ common (聚合) ──> 21 个 common-* 子模块
 | `controller/` | `TableController` — 数据库表名称/结构/SQL 查询接口 |
 | `service/` | `TableService` / `TableServiceImpl` — 基于 JdbcTemplate + `@Tool` 注解（Spring AI MCP Server）暴露的数据库工具 |
 
+#### modules/base-data — 基础数据模块
+
+> 位置：`modules/base-data/src/main/java/com/example/baseData/`
+
+| 子包 | 说明 |
+|------|------|
+| `controller/` | `BaseRegionController`（地区行政区划查询）、`HousingPriceController`（房价数据查询） |
+| `entity/` | `BaseRegionEntity` 地区实体、`HousingPriceEntity` 房价实体 |
+| `mapper/` | `BaseRegionMapper` + `HousingPriceMapper`（MyBatis-Plus 数据访问层） |
+| `bo/GetFjPageListBo.java` | 房价分页查询业务对象 |
+| `vo/GetFjxqByIdVo.java` | 房价详情视图对象 |
+| `service/` | `BaseRegionService`、`HousingPriceService` 接口及实现 |
+
 #### auth — 认证启动模块
 
 > 位置：`auth/src/main/java/com/example/auth/`
@@ -517,7 +529,7 @@ common (聚合) ──> 21 个 common-* 子模块
 - **Controller**：
   - `PasswordLoginController` — 账号密码登录/登出
   - `SmsLoginController` — 短信验证码登录
-- **DTO**：`PasswordLoginDto`、`PhoneLoginDto`
+- **BO**：`PasswordLoginBo`、`PhoneLoginBo`
 - **Service**：`PasswordLoginService`、`SmsLoginService` 接口及实现
 - **Utils**：`PasswordLoginUtil`、`PhoneLoginUtil` 登录业务工具
 - **静态资源**：`ip2region_v4.xdb`（IP 定位离线库）、`springboothttps.p12`（HTTPS 证书）
@@ -673,7 +685,7 @@ spring.mail:
 
 ### 对象存储
 
-通过 `AliOssUtil`（`common-file/common/oss/`）实现阿里云 OSS 文件上传/删除：
+通过 `AliOssUtil`（`common-file/oss/`）实现阿里云 OSS 文件上传/删除：
 
 ```java
 @Autowired
@@ -816,7 +828,7 @@ cd SaTokenModules
 CREATE DATABASE bishe DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 ```
 
-> 说明：仓库未内置 SQL 脚本，业务表结构（用户表、日志表、消息表等）需根据各模块 Mapper 自行创建。
+> 说明：仓库未内置 SQL 脚本，业务表结构（用户表、日志表、消息表、地区表、房价表等）需根据各模块 Mapper 自行创建。
 
 **4. 编译项目**
 ```bash
@@ -856,6 +868,7 @@ mvn spring-boot:run
 - **systemApi** — 系统接口（短信、邮件、AI、定位、上传、MQ、消息推送、限流示例）
 - **systemLog** — 日志接口（系统日志、事件日志查询）
 - **mcp** — MCP 数据库工具接口
+- **baseData** — 基础数据接口（地区行政区划、房价查询）
 
 ---
 
@@ -872,17 +885,18 @@ mvn spring-boot:run
 | Sa-Token 核心配置 | `common/common-satoken/.../config/SaTokenConfiguration.java` |
 | 登录助手 | `common/common-satoken/.../utils/LoginHelper.java` |
 | 用户 CRUD | `modules/user/.../controller/UserController.java` |
-| AI 对话接口 | `modules/system-api/.../chat/ChatController.java` |
+| AI 对话接口 | `modules/system-api/.../controller/ChatController.java` |
 | 验证码接口 | `modules/captcha/.../controller/` |
-| 短信接口 | `modules/system-api/.../sms/SmsController.java` |
-| 邮件接口 | `modules/system-api/.../mail/MailController.java` |
-| IP 定位接口 | `modules/system-api/.../ip/IPController.java` |
-| 腾讯地图定位接口 | `modules/system-api/.../location/LocationController.java` |
-| 文件上传接口 | `modules/system-api/.../upload/FileUploadController.java` |
-| RocketMQ 示例 | `modules/system-api/.../rocketmq/MessageSendController.java` |
+| 短信接口 | `modules/system-api/.../controller/SmsController.java` |
+| 邮件接口 | `modules/system-api/.../controller/MailController.java` |
+| IP 定位接口 | `modules/system-api/.../controller/IPController.java` |
+| 腾讯地图定位接口 | `modules/system-api/.../controller/LocationController.java` |
+| 文件上传接口 | `modules/system-api/.../controller/FileUploadController.java` |
+| RocketMQ 示例 | `modules/system-api/.../controller/MessageSendController.java` |
 | 系统日志接口 | `modules/system-log/.../controller/SystemLogController.java` |
 | 事件日志接口 | `modules/system-log/.../controller/EventLogController.java` |
 | MCP 数据库工具 | `modules/mcp/.../controller/TableController.java` |
+| 基础数据接口 | `modules/base-data/.../controller/` |
 | 操作日志注解 | `common/common-log/.../annotation/Log.java` |
 | 分布式锁 | `@Lock4j` 注解（lock4j-redisson-starter） |
 | 接口限流 | `common/common-ratelimiter/.../annotation/RateLimiter.java` |
