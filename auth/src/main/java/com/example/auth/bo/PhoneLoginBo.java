@@ -1,4 +1,4 @@
-package com.example.auth.dto;
+package com.example.auth.bo;
 
 import com.example.common.core.constant.RegexConstants;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -9,7 +9,7 @@ import java.io.Serializable;
 
 @Data
 @Schema(description = "手机号登录参数")
-public class PhoneLoginDto implements Serializable {
+public class PhoneLoginBo implements Serializable {
 
     @Schema(description = "手机号")
     @NotBlank(message = "手机号不能为空")

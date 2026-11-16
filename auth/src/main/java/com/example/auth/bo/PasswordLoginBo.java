@@ -1,4 +1,4 @@
-package com.example.auth.dto;
+package com.example.auth.bo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
@@ -7,7 +7,7 @@ import java.io.Serializable;
 
 @Data
 @Schema(description = "密码登录dto")
-public class PasswordLoginDto implements Serializable {
+public class PasswordLoginBo implements Serializable {
 
     private static final long serialVersionUID = -1L;
 

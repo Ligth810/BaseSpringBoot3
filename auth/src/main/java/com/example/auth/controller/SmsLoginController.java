@@ -1,6 +1,6 @@
 package com.example.auth.controller;
 
-import com.example.auth.dto.PhoneLoginDto;
+import com.example.auth.bo.PhoneLoginBo;
 import com.example.auth.service.SmsLoginService;
 import com.example.common.core.domain.R;
 import com.example.systemApi.pojo.Dto.sms.SendCodeDto;
@@ -40,7 +40,7 @@ public class SmsLoginController {
     @PostMapping("/login")
     @Operation(summary = "手机号登录")
     @Log(title = "手机号登录", businessType = BusinessType.LOGIN, logRate = LogRateEnum.INFO)
-    public R<String> login(@Valid @RequestBody PhoneLoginDto dto) {
+    public R<String> login(@Valid @RequestBody PhoneLoginBo dto) {
         return smsLoginService.login(dto);
     }
 }

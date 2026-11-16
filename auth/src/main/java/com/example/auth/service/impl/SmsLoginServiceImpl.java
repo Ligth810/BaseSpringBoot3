@@ -18,7 +18,7 @@ import com.example.auth.utils.PhoneLoginUtil;
 import com.example.common.thread.utils.VirtualThreadUtils;
 import com.example.user.entity.UserEntity;
 import com.example.user.mapper.UserMapper;
-import com.example.auth.dto.PhoneLoginDto;
+import com.example.auth.bo.PhoneLoginBo;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -43,10 +43,10 @@ public class SmsLoginServiceImpl implements SmsLoginService {
     private ScheduledExecutorService scheduledExecutorService;
 
     @Override
-    public R<String> login(PhoneLoginDto dto) {
+    public R<String> login(PhoneLoginBo bo) {
 
         // 先检查是否被锁定（使用手机号作为锁定key）
-        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + dto.getPhone();
+        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + bo.getPhone();
         // 检查用户是否被锁定
         String lockValue = RedisUtils.getCacheObject(lockKey);
         if (lockValue != null) {
@@ -54,7 +54,7 @@ public class SmsLoginServiceImpl implements SmsLoginService {
             return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
         }
         // 查询用户
-        UserEntity user = userMapper.findByPropertyOne(UserEntity::getPhone, dto.getPhone());
+        UserEntity user = userMapper.findByPropertyOne(UserEntity::getPhone, bo.getPhone());
         if (user == null){
             return R.fail(SystemEnums.PHONE_NOT_BIND_ERROR.getMsg());
         }
@@ -64,22 +64,22 @@ public class SmsLoginServiceImpl implements SmsLoginService {
             return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
         }
         // 从Redis获取验证码
-        String key = KeysEnum.PREFIX_VERIFICATION_CODE.getKey() + dto.getPhone();
+        String key = KeysEnum.PREFIX_VERIFICATION_CODE.getKey() + bo.getPhone();
         String storedCode = RedisUtils.getCacheObject(key);
         if (storedCode == null) {
             return R.fail(CaptchaEnums.EXPIRED.getMsg());
         }
-        if (!dto.getCode().equals(storedCode)) {
+        if (!bo.getCode().equals(storedCode)) {
             // 验证码错误，处理失败计数
-            return PhoneLoginUtil.handlePhoneLoginFailed(dto.getPhone());
+            return PhoneLoginUtil.handlePhoneLoginFailed(bo.getPhone());
         }
         // 验证成功后删除验证码
         RedisUtils.deleteObject(key);
         // 删除频率限制的key
-        String frequencyKey = KeysEnum.PREFIX_VERIFICATION_CODE_FREQUENCY.getKey() + dto.getPhone();
+        String frequencyKey = KeysEnum.PREFIX_VERIFICATION_CODE_FREQUENCY.getKey() + bo.getPhone();
         RedisUtils.deleteObject(frequencyKey);
         // 验证码正确，清除错误计数
-        PhoneLoginUtil.clearPhoneLoginFailureCount(dto.getPhone());
+        PhoneLoginUtil.clearPhoneLoginFailureCount(bo.getPhone());
         // 登录成功逻辑
         LoginUserDO loginUser = new LoginUserDO();
         BeanCopyUtils.copy(user, loginUser);

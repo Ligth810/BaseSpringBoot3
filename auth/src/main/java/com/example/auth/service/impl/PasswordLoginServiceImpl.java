@@ -3,7 +3,7 @@ package com.example.auth.service.impl;
 import cn.dev33.satoken.stp.StpUtil;
 import com.example.api.log.domain.dto.PushPayloadDTO;
 import com.example.api.message.service.MessageService;
-import com.example.auth.dto.PasswordLoginDto;
+import com.example.auth.bo.PasswordLoginBo;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.*;
 import com.example.common.core.utils.DateUtils;
@@ -102,26 +102,26 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
     }
 
     @Override
-    public R<String> passwordLogin(PasswordLoginDto dto) {
+    public R<String> passwordLogin(PasswordLoginBo bo) {
 
         // 先检查是否被锁定
-        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + dto.getUsername();
+        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + bo.getUsername();
         // 检查用户是否被锁定
         String lockValue = RedisUtils.getCacheObject(lockKey);
         if (lockValue != null) {
             long expireTime = RedisUtils.getTimeToLive(lockKey);
             return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
         }
-        String storedCaptcha = RedisUtils.getCacheObject(KeysEnum.CAPTCHA.getKey() + dto.getCaptchaKey());
+        String storedCaptcha = RedisUtils.getCacheObject(KeysEnum.CAPTCHA.getKey() + bo.getCaptchaKey());
         if (storedCaptcha == null) {
             return R.fail(CaptchaEnums.EXPIRED.getMsg());
         }
-        if (!dto.getCaptcha().equalsIgnoreCase(storedCaptcha)) {
+        if (!bo.getCaptcha().equalsIgnoreCase(storedCaptcha)) {
             return R.fail(CaptchaEnums.ERROR.getMsg());
         }
-        RedisUtils.deleteObject(KeysEnum.CAPTCHA.getKey() + dto.getCaptchaKey());
+        RedisUtils.deleteObject(KeysEnum.CAPTCHA.getKey() + bo.getCaptchaKey());
         // 查询用户
-        UserEntity user = userMapper.findByPropertyVoOne(UserEntity::getUsername,dto.getUsername(),UserEntity.class);
+        UserEntity user = userMapper.findByPropertyVoOne(UserEntity::getUsername,bo.getUsername(),UserEntity.class);
         if(user == null){
             return R.fail(MsgEnum.NOUSER_ERROR.getMsg());
         }
@@ -130,18 +130,18 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
             return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
         }
         // 验证密码
-        if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
-            return PasswordLoginUtil.handleFailedLogin(dto.getUsername());
+        if (!BCrypt.checkpw(bo.getPassword(), user.getPassword())) {
+            return PasswordLoginUtil.handleFailedLogin(bo.getUsername());
         }
-//        if (!dto.getPassword().equals(user.getPassword())) {
-//            return PasswordLoginUtil.handleFailedLogin(dto.getUsername());
+//        if (!bo.getPassword().equals(user.getPassword())) {
+//            return PasswordLoginUtil.handleFailedLogin(bo.getUsername());
 //        }
         // 创建登录用户信息
         LoginUserDO loginUser = new LoginUserDO();
         BeanCopyUtils.copy(user, loginUser);
         loginUser.setLoginDeviceType(DeviceType.PC);
         // 密码正确，清除错误计数
-        PasswordLoginUtil.clearLoginFailureCount(dto.getUsername());
+        PasswordLoginUtil.clearLoginFailureCount(bo.getUsername());
         LoginHelper.loginByDevice(loginUser, DeviceType.PC);
         // 更新最后登录时间
         user.setLastLoginTime(new Date());

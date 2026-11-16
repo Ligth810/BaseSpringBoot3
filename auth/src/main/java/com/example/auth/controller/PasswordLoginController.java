@@ -1,6 +1,6 @@
 package com.example.auth.controller;
 
-import com.example.auth.dto.PasswordLoginDto;
+import com.example.auth.bo.PasswordLoginBo;
 import com.example.auth.service.PasswordLoginService;
 import com.example.common.core.domain.R;
 import com.example.common.log.annotation.Log;
@@ -30,8 +30,8 @@ public class PasswordLoginController {
      @PostMapping("/login")
      @Operation(summary = "用户登录")
      @Log(title = "用户登录", businessType = BusinessType.LOGIN, logRate = LogRateEnum.INFO)
-     public R<String> passwordLogin(@Valid @RequestBody PasswordLoginDto dto) {
-         return passwordLoginService.passwordLogin(dto);
+     public R<String> passwordLogin(@Valid @RequestBody PasswordLoginBo bo) {
+         return passwordLoginService.passwordLogin(bo);
      }
 
     @PostMapping("/simpleLogin")

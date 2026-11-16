@@ -1,16 +1,16 @@
 package com.example.auth.service;
 
-import com.example.auth.dto.PhoneLoginDto;
+import com.example.auth.bo.PhoneLoginBo;
 import com.example.common.core.domain.R;
 
 public interface SmsLoginService {
 
     /**
      *@Description 手机号登录
-     *@param  dto
+     *@param  bo
      *@author 黄家力
      *@date 2026/2/24 16:14
      *@return Result<String>
      */
-    R<String> login(PhoneLoginDto dto);
+    R<String> login(PhoneLoginBo bo);
 }
