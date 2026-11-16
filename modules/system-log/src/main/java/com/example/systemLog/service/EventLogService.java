@@ -1,8 +1,8 @@
 package com.example.systemLog.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.example.systemLog.pojo.dto.eventLog.GetEventLogPageListDto;
-import com.example.systemLog.pojo.vo.eventLog.GetEventLogPageListVo;
+import com.example.systemLog.bo.eventLog.GetEventLogPageListBo;
+import com.example.systemLog.vo.eventLog.GetEventLogPageListVo;
 
 public interface EventLogService {
 
@@ -12,5 +12,5 @@ public interface EventLogService {
      * @date 2026/1/2 下午10:45
      * @return IPage<GetEventLogPageListVo>
      */
-    IPage<GetEventLogPageListVo> getEventLogPageList(GetEventLogPageListDto dto);
+    IPage<GetEventLogPageListVo> getEventLogPageList(GetEventLogPageListBo dto);
 }

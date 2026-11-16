@@ -1,4 +1,4 @@
-package com.example.systemApi.pojo.Dto.chat;
+package com.example.systemApi.bo.chat;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;

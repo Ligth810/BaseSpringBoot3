@@ -1,6 +1,6 @@
 package com.example.systemApi.service;
 
-import com.example.systemApi.pojo.Vo.chat.ChatResponse;
+import com.example.systemApi.vo.chat.ChatResponse;
 import reactor.core.publisher.Flux;
 
 public interface ChatService {

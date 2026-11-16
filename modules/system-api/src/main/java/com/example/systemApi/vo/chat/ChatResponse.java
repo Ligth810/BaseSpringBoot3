@@ -1,4 +1,4 @@
-package com.example.systemApi.pojo.Vo.chat;
+package com.example.systemApi.vo.chat;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;

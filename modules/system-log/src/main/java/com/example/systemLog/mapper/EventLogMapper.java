@@ -3,9 +3,9 @@ package com.example.systemLog.mapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.example.api.domain.entity.EventLogEntity;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
-import com.example.systemLog.pojo.dto.eventLog.GetEventLogPageListDto;
-import com.example.systemLog.pojo.vo.eventLog.GetEventLogPageListVo;
-import com.example.systemLog.pojo.vo.eventLog.MostPopularAreaVO;
+import com.example.systemLog.bo.eventLog.GetEventLogPageListBo;
+import com.example.systemLog.vo.eventLog.GetEventLogPageListVo;
+import com.example.systemLog.vo.eventLog.MostPopularAreaVo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -21,7 +21,7 @@ public interface EventLogMapper extends BaseMapperPlus<EventLogMapper, EventLogE
      * @param dto
      * @return IPage<GetLogPageListVo>
      */
-    IPage<GetEventLogPageListVo> getEventLogPageList(IPage<GetEventLogPageListVo> page, @Param("dto") GetEventLogPageListDto dto, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
+    IPage<GetEventLogPageListVo> getEventLogPageList(IPage<GetEventLogPageListVo> page, @Param("dto") GetEventLogPageListBo dto, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
     
     /**  
      * @description 获取最受欢迎的地区
@@ -29,7 +29,7 @@ public interface EventLogMapper extends BaseMapperPlus<EventLogMapper, EventLogE
      * @date 2026/3/5 上午9:40
      * @return List<MostPopularAreaVO>
      */
-    List<MostPopularAreaVO> getMostPopularArea();
+    List<MostPopularAreaVo> getMostPopularArea();
 
     /**
      * @description 获取预测次数

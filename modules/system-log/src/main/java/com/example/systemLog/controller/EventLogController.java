@@ -5,9 +5,9 @@ import com.example.common.core.domain.R;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.systemLog.mapper.EventLogMapper;
-import com.example.systemLog.pojo.dto.eventLog.GetEventLogPageListDto;
-import com.example.systemLog.pojo.vo.eventLog.GetEventLogPageListVo;
-import com.example.systemLog.pojo.vo.eventLog.MostPopularAreaVO;
+import com.example.systemLog.bo.eventLog.GetEventLogPageListBo;
+import com.example.systemLog.vo.eventLog.GetEventLogPageListVo;
+import com.example.systemLog.vo.eventLog.MostPopularAreaVo;
 import com.example.systemLog.service.EventLogService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -34,7 +34,7 @@ public class EventLogController {
     @PostMapping("/getLogPageList")
     @Operation(summary = "获取日志列表")
     @Log(title = "获取日志列表", businessType = BusinessType.SELECT)
-    public R<IPage<GetEventLogPageListVo>> getLogPageList(@Validated @RequestBody GetEventLogPageListDto dto) {
+    public R<IPage<GetEventLogPageListVo>> getLogPageList(@Validated @RequestBody GetEventLogPageListBo dto) {
         IPage<GetEventLogPageListVo> page = eventLogService.getEventLogPageList(dto);
         return R.ok(page);
     }
@@ -42,8 +42,8 @@ public class EventLogController {
     @PostMapping("/getMostPopularArea")
     @Operation(summary = "获取最受欢迎的地区")
     @Log(title = "获取最受欢迎的地区", businessType = BusinessType.SELECT)
-    public R<List<MostPopularAreaVO>> getMostPopularArea() {
-        List<MostPopularAreaVO> list = eventLogMapper.getMostPopularArea();
+    public R<List<MostPopularAreaVo>> getMostPopularArea() {
+        List<MostPopularAreaVo> list = eventLogMapper.getMostPopularArea();
         return R.ok(list);
     }
 

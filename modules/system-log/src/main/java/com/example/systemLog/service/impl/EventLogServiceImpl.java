@@ -5,8 +5,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.satoken.utils.LoginHelper;
 import com.example.systemLog.mapper.EventLogMapper;
-import com.example.systemLog.pojo.dto.eventLog.GetEventLogPageListDto;
-import com.example.systemLog.pojo.vo.eventLog.GetEventLogPageListVo;
+import com.example.systemLog.bo.eventLog.GetEventLogPageListBo;
+import com.example.systemLog.vo.eventLog.GetEventLogPageListVo;
 import com.example.systemLog.service.EventLogService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
@@ -20,7 +20,7 @@ public class EventLogServiceImpl implements EventLogService {
     private EventLogMapper eventLogMapper;
 
     @Override
-    public IPage<GetEventLogPageListVo> getEventLogPageList(GetEventLogPageListDto dto) {
+    public IPage<GetEventLogPageListVo> getEventLogPageList(GetEventLogPageListBo dto) {
         LoginUserDO loginUser = LoginHelper.getLoginUser();
         String username = loginUser.getUsername();
         Long userTypeDm = loginUser.getUserTypeDm();

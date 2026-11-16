@@ -1,7 +1,7 @@
 package com.example.systemApi.service;
 
 import com.example.api.domain.bo.PushPayloadDTO;
-import com.example.systemApi.pojo.Vo.message.SysMessageBoxVo;
+import com.example.systemApi.vo.message.SysMessageBoxVo;
 import java.util.List;
 
 /**
@@ -86,5 +86,4 @@ public interface ISysMessageService {
      * @return 回填消息ID后的消息体
      */
     PushPayloadDTO storeUsers(List<String> userIds, PushPayloadDTO payload);
-
 }

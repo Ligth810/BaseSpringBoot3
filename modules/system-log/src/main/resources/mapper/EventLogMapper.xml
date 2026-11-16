@@ -14,7 +14,7 @@
         <result property="rate" column="rate" jdbcType="VARCHAR"/>
     </resultMap>
 
-    <select id="getEventLogPageList" resultType="com.example.systemLog.pojo.vo.eventLog.GetEventLogPageListVo">
+    <select id="getEventLogPageList" resultType="com.example.systemLog.vo.eventLog.GetEventLogPageListVo">
         select * from event_log
         where 1=1
         <if test="username != null and username != ''">
@@ -40,7 +40,7 @@
         order by time desc
     </select>
 
-    <select id="getMostPopularArea" resultType="com.example.systemLog.pojo.vo.eventLog.MostPopularAreaVO">
+    <select id="getMostPopularArea" resultType="com.example.systemLog.vo.eventLog.MostPopularAreaVo">
         WITH region_parts AS (
             SELECT
                 -- 提取完整的地区信息

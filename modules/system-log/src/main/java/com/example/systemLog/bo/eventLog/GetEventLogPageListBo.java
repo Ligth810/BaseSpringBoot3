@@ -1,4 +1,4 @@
-package com.example.systemLog.pojo.dto.eventLog;
+package com.example.systemLog.bo.eventLog;
 
 import com.example.common.mybatisPlus.page.PageParam;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -8,7 +8,7 @@ import java.io.Serializable;
 
 @Data
 @Schema(description = "获取日志数据dto")
-public class GetEventLogPageListDto extends PageParam implements Serializable {
+public class GetEventLogPageListBo extends PageParam implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

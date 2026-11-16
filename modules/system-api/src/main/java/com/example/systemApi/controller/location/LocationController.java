@@ -1,9 +1,9 @@
 package com.example.systemApi.controller.location;
 
 import com.example.systemApi.service.LocationService;
-import com.example.systemApi.pojo.Vo.location.LocationFWVo;
-import com.example.systemApi.pojo.Vo.location.LocationResponse;
-import com.example.systemApi.pojo.Vo.location.LocationVo;
+import com.example.systemApi.vo.location.LocationFWVo;
+import com.example.systemApi.vo.location.LocationResponse;
+import com.example.systemApi.vo.location.LocationVo;
 import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

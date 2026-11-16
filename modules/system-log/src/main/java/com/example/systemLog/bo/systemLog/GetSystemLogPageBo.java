@@ -1,4 +1,4 @@
-package com.example.systemLog.pojo.dto.systemLog;
+package com.example.systemLog.bo.systemLog;
 
 import com.example.common.mybatisPlus.page.PageParam;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -9,7 +9,7 @@ import java.util.Date;
 
 @Data
 @Schema(description = "查询操作日志记录表Dto")
-public class GetSystemLogPageDto extends PageParam implements Serializable {
+public class GetSystemLogPageBo extends PageParam implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
