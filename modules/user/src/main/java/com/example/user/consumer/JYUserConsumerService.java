@@ -2,14 +2,13 @@ package com.example.user.consumer;
 
 import com.alibaba.fastjson.JSON;
 import com.example.user.mapper.UserMapper;
-import com.example.user.pojo.Do.UserDo;
+import com.example.user.entity.UserEntity;
 import jakarta.annotation.Resource;
 import org.apache.rocketmq.spring.annotation.ConsumeMode;
 import org.apache.rocketmq.spring.annotation.MessageModel;
 import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
 import org.apache.rocketmq.spring.core.RocketMQListener;
 import org.springframework.stereotype.Component;
-
 import java.util.Map;
 
 /**
@@ -46,7 +45,7 @@ public class JYUserConsumerService implements RocketMQListener<String> {
     }
 
     private void handleDisableUser(Map<String, String> payload){
-        UserDo user = JSON.parseObject(JSON.toJSONString(payload), UserDo.class);
+        UserEntity user = JSON.parseObject(JSON.toJSONString(payload), UserEntity.class);
         // 执行禁用
         user.setDisable(1L);
         userMapper.updateById(user);

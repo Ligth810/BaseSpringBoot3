@@ -2,7 +2,28 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.user.mapper.UserMapper">
 
-    <select id="selectUserList" resultType="com.example.user.pojo.Do.UserDo">
+    <resultMap type="com.example.user.entity.UserEntity" id="UserMap">
+        <result property="id" column="id" jdbcType="VARCHAR"/>
+        <result property="username" column="username" jdbcType="VARCHAR"/>
+        <result property="name" column="name" jdbcType="VARCHAR"/>
+        <result property="password" column="password" jdbcType="VARCHAR"/>
+        <result property="sex" column="sex" jdbcType="INTEGER"/>
+        <result property="phone" column="phone" jdbcType="VARCHAR"/>
+        <result property="address" column="address" jdbcType="VARCHAR"/>
+        <result property="email" column="email" jdbcType="VARCHAR"/>
+        <result property="presentation" column="presentation" jdbcType="VARCHAR"/>
+        <result property="lastLoginTime" column="last_login_time" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="VARCHAR"/>
+        <result property="disable" column="disable" jdbcType="INTEGER"/>
+        <result property="userTypeDm" column="user_type_dm" jdbcType="INTEGER"/>
+        <result property="userTypeName" column="user_type_name" jdbcType="VARCHAR"/>
+        <result property="userPic" column="user_pic" jdbcType="VARCHAR"/>
+        <result property="birthday" column="birthday" jdbcType="VARCHAR"/>
+        <result property="deleted" column="deleted" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <select id="selectUserList" resultType="com.example.user.entity.UserEntity">
         SELECT * FROM user WHERE 1=1
         <if test="keyword != null and keyword != ''">
             and (presentation like concat('%', #{keyword}, '%')
@@ -12,7 +33,7 @@
         </if>
     </select>
 
-    <select id="selectUserPageList" resultType="com.example.user.pojo.Do.UserDo">
+    <select id="selectUserPageList" resultType="com.example.user.entity.UserEntity">
         SELECT * FROM user WHERE 1=1
         <if test="dto.keyword != null and dto.keyword != ''">
             and (presentation like concat('%', #{dto.keyword}, '%')
@@ -21,5 +42,4 @@
             or name like concat('%', #{dto.keyword}, '%'))
         </if>
     </select>
-
 </mapper>

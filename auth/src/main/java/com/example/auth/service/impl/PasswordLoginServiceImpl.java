@@ -17,8 +17,8 @@ import com.example.common.core.utils.BeanCopyUtils;
 import com.example.auth.service.PasswordLoginService;
 import com.example.auth.utils.PasswordLoginUtil;
 import com.example.common.thread.utils.VirtualThreadUtils;
+import com.example.user.entity.UserEntity;
 import com.example.user.mapper.UserMapper;
-import com.example.user.pojo.Do.UserDo;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.mindrot.jbcrypt.BCrypt;
@@ -55,7 +55,7 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
             return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
         }
         // 查询用户
-        UserDo user = userMapper.findByPropertyVoOne(UserDo::getUsername,username,UserDo.class);
+        UserEntity user = userMapper.findByPropertyVoOne(UserEntity::getUsername,username,UserEntity.class);
         if (user == null) {
             return R.fail(MsgEnum.NOUSER_ERROR.getMsg());
         }
@@ -121,7 +121,7 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         }
         RedisUtils.deleteObject(KeysEnum.CAPTCHA.getKey() + dto.getCaptchaKey());
         // 查询用户
-        UserDo user = userMapper.findByPropertyVoOne(UserDo::getUsername,dto.getUsername(),UserDo.class);
+        UserEntity user = userMapper.findByPropertyVoOne(UserEntity::getUsername,dto.getUsername(),UserEntity.class);
         if(user == null){
             return R.fail(MsgEnum.NOUSER_ERROR.getMsg());
         }

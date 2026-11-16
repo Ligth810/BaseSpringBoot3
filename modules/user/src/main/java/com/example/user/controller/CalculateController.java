@@ -1,8 +1,8 @@
 package com.example.user.controller;
 
-import com.example.user.pojo.dto.fastApi.addDto;
-import com.example.user.pojo.vo.fastApi.EnvCheckVo;
-import com.example.user.pojo.vo.fastApi.addVo;
+import com.example.user.bo.fastApi.addBo;
+import com.example.user.vo.fastApi.EnvCheckVo;
+import com.example.user.vo.fastApi.addVo;
 import com.example.user.service.PythonService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,7 +19,7 @@ public class CalculateController {
 
     @PostMapping("/add")
     @Operation(summary = "计算两个数之和")
-    public addVo add(@RequestBody addDto request) {
+    public addVo add(@RequestBody addBo request) {
         return pythonService.add(request.getA(), request.getB());
     }
 

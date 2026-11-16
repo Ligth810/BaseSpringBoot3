@@ -16,8 +16,8 @@ import com.example.common.core.utils.BeanCopyUtils;
 import com.example.auth.service.SmsLoginService;
 import com.example.auth.utils.PhoneLoginUtil;
 import com.example.common.thread.utils.VirtualThreadUtils;
+import com.example.user.entity.UserEntity;
 import com.example.user.mapper.UserMapper;
-import com.example.user.pojo.Do.UserDo;
 import com.example.auth.dto.PhoneLoginDto;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -54,7 +54,7 @@ public class SmsLoginServiceImpl implements SmsLoginService {
             return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
         }
         // 查询用户
-        UserDo user = userMapper.findByPropertyOne(UserDo::getPhone, dto.getPhone());
+        UserEntity user = userMapper.findByPropertyOne(UserEntity::getPhone, dto.getPhone());
         if (user == null){
             return R.fail(SystemEnums.PHONE_NOT_BIND_ERROR.getMsg());
         }

@@ -1,4 +1,4 @@
-package com.example.user.pojo.dto.user;
+package com.example.user.bo.user;
 
 import com.example.common.core.constant.RegexConstants;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -10,7 +10,7 @@ import java.io.Serializable;
 
 @Data
 @Schema(description = "用户注册Dto")
-public class UserRegisterDto implements Serializable {
+public class UserRegisterBo implements Serializable {
 
     private static final long serialVersionUID = -1L;
 

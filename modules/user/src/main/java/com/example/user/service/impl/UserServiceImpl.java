@@ -21,14 +21,14 @@ import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.satoken.utils.LoginHelper;
 import com.example.common.core.utils.BeanCopyUtils;
 import com.example.common.thread.utils.VirtualThreadUtils;
+import com.example.user.entity.UserEntity;
 import com.example.user.mapper.UserMapper;
 import com.example.user.mapper.UserTypeMapper;
-import com.example.user.pojo.Do.UserDo;
-import com.example.user.pojo.Do.UserTypeDo;
-import com.example.user.pojo.dto.user.SelectUserListDto;
-import com.example.user.pojo.dto.user.UpdateInfoDto;
-import com.example.user.pojo.dto.user.UserRegisterDto;
-import com.example.user.pojo.vo.user.GetUserByIdVo;
+import com.example.user.entity.UserTypeEntity;
+import com.example.user.bo.user.SelectUserListBo;
+import com.example.user.bo.user.UpdateInfoBo;
+import com.example.user.bo.user.UserRegisterBo;
+import com.example.user.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import jakarta.annotation.Resource;
 import org.apache.rocketmq.spring.core.RocketMQTemplate;
@@ -64,13 +64,13 @@ public class UserServiceImpl implements UserService {
     private UserTypeMapper userTypeMapper;
 
     @Override
-    public R<String> register(UserRegisterDto dto) {
+    public R<String> register(UserRegisterBo dto) {
         // 验证密码是否一致
         if (!dto.getPassword().equals(dto.getConfirmPassword())) {
             return R.fail("两次输入的密码不一致");
         }
         // 检查用户名是否已存在
-        UserDo user = userMapper.selectOne(new LambdaQueryWrapper<UserDo>().eq(UserDo::getUsername, dto.getUsername()));
+        UserEntity user = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getUsername, dto.getUsername()));
         if (user != null) {
             return R.fail("用户名已存在");
         }
@@ -79,8 +79,8 @@ public class UserServiceImpl implements UserService {
         try {
             lock.lock();  // ReentrantLock 重入锁
             Long userTypeDm = 1L;
-            UserTypeDo userType= userTypeMapper.selectById(userTypeDm);
-            user = new UserDo();
+            UserTypeEntity userType= userTypeMapper.selectById(userTypeDm);
+            user = new UserEntity();
             Date now = new Date();
             BeanUtils.copyProperties(dto, user);
             String uuid = UUID.randomUUID().toString();
@@ -112,8 +112,8 @@ public class UserServiceImpl implements UserService {
         // 在发送消息时获取操作人信息
         LoginUserDO loginUser = LoginHelper.getLoginUser();
         String adminId = loginUser.getId();
-        UserDo admin = userMapper.selectById(adminId);
-        UserDo user = userMapper.selectById(id);
+        UserEntity admin = userMapper.selectById(adminId);
+        UserEntity user = userMapper.selectById(id);
         if (admin.getUserTypeDm() <= user.getUserTypeDm()) {
             return R.fail("权限不足，无法禁用用户: " + id);
         }
@@ -140,8 +140,8 @@ public class UserServiceImpl implements UserService {
         // 从Sa-Token获取登录用户ID
         LoginUserDO loginUser = LoginHelper.getLoginUser();
         String AdminId= loginUser.getId();
-        UserDo admin = userMapper.selectById(AdminId);
-        UserDo user = userMapper.selectById(id);
+        UserEntity admin = userMapper.selectById(AdminId);
+        UserEntity user = userMapper.selectById(id);
         if(admin.getUserTypeDm()<= user.getUserTypeDm()){
             return R.fail(SystemEnums.NO_PERMISSION_ERROR.getMsg());
         }
@@ -171,7 +171,7 @@ public class UserServiceImpl implements UserService {
         }
         // 从Sa-Token获取登录用户ID
         LoginUserDO loginUser = LoginHelper.getLoginUser();
-        UserDo user = new UserDo();
+        UserEntity user = new UserEntity();
         BeanCopyUtils.copy(loginUser,user);
         // 验证旧密码
         if (!BCrypt.checkpw(oldPassword, user.getPassword())) {
@@ -187,10 +187,10 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Page<UserDo> selectUserList(PageParam pageParam, SelectUserListDto dto) {
+    public Page<UserEntity> selectUserList(PageParam pageParam, SelectUserListBo dto) {
         if(pageParam == null){
-            List<UserDo> list = userMapper.selectUserList(dto);
-            Page<UserDo> page = new Page<>();
+            List<UserEntity> list = userMapper.selectUserList(dto);
+            Page<UserEntity> page = new Page<>();
             page.setRecords(list);
             return page;
         }
@@ -222,25 +222,25 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public R<String> addUserToRedis() {
-        List<UserDo> list = userMapper.selectList();
+        List<UserEntity> list = userMapper.selectList();
         RedisUtils.setCacheList("userList",list);
         return R.ok("添加成功");
     }
 
     @Override
-    public R<List<UserDo>> getUserListFromRedis() {
-        List<UserDo> list = RedisUtils.getCacheList("userList");
+    public R<List<UserEntity>> getUserListFromRedis() {
+        List<UserEntity> list = RedisUtils.getCacheList("userList");
         return R.ok(list);
     }
 
     @Override
-    public R<UserDo> getUserByIdFromRedis(String id) {
-        List<UserDo> list = RedisUtils.getCacheList("userList");
+    public R<UserEntity> getUserByIdFromRedis(String id) {
+        List<UserEntity> list = RedisUtils.getCacheList("userList");
         return R.ok(list.stream().filter(user -> user.getId().equals(id)).findFirst().orElse(null));
     }
 
     @Override
-    public R<String> updateUserInfo(UpdateInfoDto dto) {
+    public R<String> updateUserInfo(UpdateInfoBo dto) {
         RLock lock = redissonClient.getLock("myLock");
         try {
             // 尝试加锁，等待最多 10 秒，锁定时间为 30 秒（推荐大家去了解一下源码）
@@ -250,7 +250,7 @@ public class UserServiceImpl implements UserService {
                     // 执行业务逻辑
                     System.out.println("获取锁成功，执行任务...");
                     LoginUserDO loginUser = LoginHelper.getLoginUser();
-                    UserDo user = userMapper.selectById(loginUser.getId());
+                    UserEntity user = userMapper.selectById(loginUser.getId());
                     BeanUtils.copyProperties(dto, user);
                     if (dto.getBirthday() != null) {
                         SimpleDateFormat sdf = new SimpleDateFormat(FormatsType.YYYY_MM_DD.getTimeFormat());

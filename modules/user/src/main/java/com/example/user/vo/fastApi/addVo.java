@@ -1,4 +1,4 @@
-package com.example.user.pojo.vo.fastApi;
+package com.example.user.vo.fastApi;
 
 import lombok.Data;
 import io.swagger.v3.oas.annotations.media.Schema;

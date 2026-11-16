@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 @RestController
 @RequestMapping("/passwordLogin")
-@Tag(name = "登录接口")
+@Tag(name = "账密登录接口")
 public class PasswordLoginController {
 
     @Autowired

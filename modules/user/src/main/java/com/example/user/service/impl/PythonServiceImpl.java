@@ -1,8 +1,8 @@
 package com.example.user.service.impl;
 
-import com.example.user.pojo.dto.fastApi.addDto;
-import com.example.user.pojo.vo.fastApi.EnvCheckVo;
-import com.example.user.pojo.vo.fastApi.addVo;
+import com.example.user.bo.fastApi.addBo;
+import com.example.user.vo.fastApi.EnvCheckVo;
+import com.example.user.vo.fastApi.addVo;
 import com.example.user.service.PythonService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -21,7 +21,7 @@ public class PythonServiceImpl implements PythonService {
 
     @Override
     public addVo add(double a, double b) {
-        addDto request = new addDto();
+        addBo request = new addBo();
         request.setA(a);
         request.setB(b);
         addVo responseBody = pythonWebClient.post()

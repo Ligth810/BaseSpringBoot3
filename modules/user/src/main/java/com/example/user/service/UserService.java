@@ -4,11 +4,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.satoken.domain.LoginUserDO;
-import com.example.user.pojo.Do.UserDo;
-import com.example.user.pojo.dto.user.SelectUserListDto;
-import com.example.user.pojo.dto.user.UpdateInfoDto;
-import com.example.user.pojo.dto.user.UserRegisterDto;
-import com.example.user.pojo.vo.user.GetUserByIdVo;
+import com.example.user.entity.UserEntity;
+import com.example.user.bo.user.SelectUserListBo;
+import com.example.user.bo.user.UpdateInfoBo;
+import com.example.user.bo.user.UserRegisterBo;
+import com.example.user.vo.user.GetUserByIdVo;
 import java.util.List;
 
 public interface UserService {
@@ -20,7 +20,7 @@ public interface UserService {
      * @param dto
      * @return R<String>
      */
-    R<String> register(UserRegisterDto dto);
+    R<String> register(UserRegisterBo dto);
 
     /**
      * @description 获取用户信息
@@ -63,7 +63,7 @@ public interface UserService {
      * @param pageParam, dto
      * @return Page<UserDo>
      */
-     Page<UserDo> selectUserList(PageParam pageParam, SelectUserListDto dto);
+     Page<UserEntity> selectUserList(PageParam pageParam, SelectUserListBo dto);
 
     /**
      * @description 根据id查询用户信息
@@ -88,7 +88,7 @@ public interface UserService {
      * @date 2025/12/28 下午8:56
      * @return R<List<UserDo>>
      */
-    R<List<UserDo>> getUserListFromRedis();
+    R<List<UserEntity>> getUserListFromRedis();
 
     /**
      * @description 根据id获取用户信息
@@ -97,7 +97,7 @@ public interface UserService {
      * @param id
      * @return R<UserDo>
      */
-    R<UserDo> getUserByIdFromRedis(String id);
+    R<UserEntity> getUserByIdFromRedis(String id);
 
     /**
      * @description 更新用户信息
@@ -106,5 +106,5 @@ public interface UserService {
      * @param dto
      * @return R<String>
      */
-    R<String> updateUserInfo(UpdateInfoDto dto);
+    R<String> updateUserInfo(UpdateInfoBo dto);
 }

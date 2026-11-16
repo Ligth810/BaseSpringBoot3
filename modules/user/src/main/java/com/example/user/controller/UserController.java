@@ -18,11 +18,11 @@ import com.example.common.ratelimiter.annotation.RateLimiter;
 import com.example.common.ratelimiter.enums.LimitType;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.core.utils.BeanCopyUtils;
-import com.example.user.pojo.Do.UserDo;
-import com.example.user.pojo.dto.user.SelectUserListDto;
-import com.example.user.pojo.dto.user.UpdateInfoDto;
-import com.example.user.pojo.dto.user.UserRegisterDto;
-import com.example.user.pojo.vo.user.GetUserByIdVo;
+import com.example.user.entity.UserEntity;
+import com.example.user.bo.user.SelectUserListBo;
+import com.example.user.bo.user.UpdateInfoBo;
+import com.example.user.bo.user.UserRegisterBo;
+import com.example.user.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -49,7 +49,7 @@ public class UserController {
     @PostMapping("/register")
     @Operation(summary = "用户注册")
     @Log(title = "用户注册", businessType = BusinessType.INSERT)
-    public R<String> register(@Valid @RequestBody UserRegisterDto dto) {
+    public R<String> register(@Valid @RequestBody UserRegisterBo dto) {
         return userService.register(dto);
     }
 
@@ -108,22 +108,22 @@ public class UserController {
     @Operation(summary = "获取用户列表")
     @Log(title = "获取用户列表", businessType = BusinessType.OTHER)
     @RateLimiter(time = 2, count = 1, limitType = LimitType.IP)
-    public R<Page<UserDo>> getUserList(@Valid @RequestBody SelectUserListDto dto) {
+    public R<Page<UserEntity>> getUserList(@Valid @RequestBody SelectUserListBo dto) {
         PageParam pageParam = BeanCopyUtils.copy(dto,new PageParam());
-        Page<UserDo> page = userService.selectUserList(pageParam,dto);
+        Page<UserEntity> page = userService.selectUserList(pageParam,dto);
         return R.ok(page);
     }
 
     @PostMapping("/exportList")
     @Operation(summary = "导出用户列表")
     @Log(title = "导出用户列表", businessType = BusinessType.OTHER)
-    public void exportUserList(@Valid @RequestBody SelectUserListDto dto) {
-        Page<UserDo> page = userService.selectUserList(null,dto);
-        List<UserDo> data = page.getRecords();
+    public void exportUserList(@Valid @RequestBody SelectUserListBo dto) {
+        Page<UserEntity> page = userService.selectUserList(null,dto);
+        List<UserEntity> data = page.getRecords();
         try {
             final HttpServletResponse response = ServletUtils.getResponse();
             FileUtils.setAttachmentResponseHeader(response, "用户列表"+ DateUtil.format(new Date(), DatePattern.PURE_DATETIME_PATTERN)+".xls");
-            EasyExcel.write(response.getOutputStream(),UserDo.class)
+            EasyExcel.write(response.getOutputStream(),UserEntity.class)
                     .excelType(ExcelTypeEnum.XLS)
                     //一定要设置true，否则写入结束时不会自动关闭文件流
                     .autoCloseStream(true)
@@ -152,21 +152,21 @@ public class UserController {
     @PostMapping("/getUserListFromRedis")
     @Operation(summary = "从redis中获取用户列表")
     @Log(title = "从redis中获取用户列表", businessType = BusinessType.OTHER)
-    public R<List<UserDo>> getUserListFromRedis() {
+    public R<List<UserEntity>> getUserListFromRedis() {
         return userService.getUserListFromRedis();
     }
 
     @PostMapping("/getUserByIdFromRedis")
     @Operation(summary = "从redis中根据用户id获取用户信息")
     @Log(title = "从redis中根据用户id获取用户信息", businessType = BusinessType.OTHER)
-    public R<UserDo> getUserByIdFromRedis(@Valid @NotBlank(message = "用户id不能为空") String id) {
+    public R<UserEntity> getUserByIdFromRedis(@Valid @NotBlank(message = "用户id不能为空") String id) {
         return userService.getUserByIdFromRedis(id);
     }
 
     @PostMapping("/updateInfo")
     @Operation(summary = "更新用户信息")
     @Log(title = "更新用户信息", businessType = BusinessType.UPDATE)
-    public R<String> updateInfo(@Valid @RequestBody UpdateInfoDto dto) {
+    public R<String> updateInfo(@Valid @RequestBody UpdateInfoBo dto) {
         return userService.updateUserInfo(dto);
     }
 }

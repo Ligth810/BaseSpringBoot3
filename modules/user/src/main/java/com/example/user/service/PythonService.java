@@ -1,7 +1,7 @@
 package com.example.user.service;
 
-import com.example.user.pojo.vo.fastApi.EnvCheckVo;
-import com.example.user.pojo.vo.fastApi.addVo;
+import com.example.user.vo.fastApi.EnvCheckVo;
+import com.example.user.vo.fastApi.addVo;
 
 public interface PythonService {
 

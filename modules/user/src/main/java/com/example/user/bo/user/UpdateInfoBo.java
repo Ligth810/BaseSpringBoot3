@@ -1,4 +1,4 @@
-package com.example.user.pojo.dto.user;
+package com.example.user.bo.user;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Size;
@@ -9,7 +9,7 @@ import java.util.Date;
 
 @Data
 @Schema(description = "更新用户信息Dto")
-public class UpdateInfoDto implements Serializable {
+public class UpdateInfoBo implements Serializable {
 
     private static final long serialVersionUID = -1L;
 
