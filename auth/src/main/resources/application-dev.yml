@@ -132,11 +132,11 @@ mybatis-plus:
 #    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 开启SQL日志，调试用
     log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl  # 关闭 SQL日志，使用 p6spy 分析
 
-#魔塔社区api--流式接口无法使用
+#魔塔社区api
 deepseek:
   api-key: ms-e9ff31bc-53c0-4ded-9643-dc6eedf50a4b
   base-url: https://api-inference.modelscope.cn/v1
-  model: deepseek-ai/DeepSeek-V4-Pro
+  model: deepseek-ai/DeepSeek-V4-Pro-0813
   chat-endpoint: /chat/completions
   max-tokens: 50000
   temperature: 0.7
