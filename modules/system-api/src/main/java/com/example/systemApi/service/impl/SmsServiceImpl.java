@@ -6,7 +6,7 @@ import com.example.common.core.domain.R;
 import com.example.common.core.enums.KeysEnum;
 import com.example.common.core.constant.Constants;
 import com.example.common.redis.utils.RedisUtils;
-import com.example.common.sms.AliyunSmsHelper;
+import com.example.common.sms.helper.AliyunSmsHelper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

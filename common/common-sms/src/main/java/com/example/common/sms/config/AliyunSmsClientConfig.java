@@ -1,5 +1,6 @@
-package com.example.common.sms;
+package com.example.common.sms.config;
 
+import com.example.common.sms.config.properties.AliyunAccessKeyProperties;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;

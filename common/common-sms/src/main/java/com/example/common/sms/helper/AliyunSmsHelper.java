@@ -1,4 +1,4 @@
-package com.example.common.sms;
+package com.example.common.sms.helper;
 
 import com.aliyun.dypnsapi20170525.models.SendSmsVerifyCodeResponse;
 import com.example.common.core.utils.JsonUtils;

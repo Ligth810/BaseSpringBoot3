@@ -1,4 +1,4 @@
-package com.example.common.security.config.handler;
+package com.example.common.security.handler;
 
 import cn.hutool.core.util.ReUtil;
 import com.example.common.core.utils.SpringUtils;

@@ -4,7 +4,7 @@ import cn.dev33.satoken.interceptor.SaInterceptor;
 import cn.dev33.satoken.router.SaRouter;
 import cn.dev33.satoken.stp.StpUtil;
 import com.example.common.core.utils.SpringUtils;
-import com.example.common.security.config.handler.AllUrlHandler;
+import com.example.common.security.handler.AllUrlHandler;
 import com.example.common.security.config.properties.SecurityProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.AutoConfiguration;

@@ -20,7 +20,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
-        <spring-boot.version>3.5.7</spring-boot.version>
+        <spring-boot.version>3.5.16</spring-boot.version>
         <java.version>21</java.version>
         <uuidv7.version>6.1.1</uuidv7.version>
         <rocketmq.version>2.3.6</rocketmq.version>
