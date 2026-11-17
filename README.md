@@ -4,7 +4,7 @@
 
 **基于 Spring Boot 3 + JDK 21 的多模块企业级后端脚手架**
 
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.7-brightgreen)](https://spring.io/projects/spring-boot)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-brightgreen)](https://spring.io/projects/spring-boot)
 [![JDK](https://img.shields.io/badge/JDK-21-blue)](https://www.oracle.com/java/technologies/downloads/)
 [![Sa-Token](https://img.shields.io/badge/Sa--Token-1.44.0-orange)](https://sa-token.cc)
 [![MyBatis-Plus](https://img.shields.io/badge/MyBatis--Plus-3.5.18-cyan)](https://baomidou.com)
@@ -52,38 +52,38 @@
 
 ## 项目简介
 
-**SaTokenModules** 是一个基于 Spring Boot 3.5.7 + JDK 21 的多模块企业级后端脚手架，采用前后端分离架构。项目以**精细化模块拆分**为设计理念，将公共能力拆分为 19 个独立子模块（每个子模块职责单一、可独立复用），业务模块按需依赖。集成了 Sa-Token 权限认证、MyBatis-Plus ORM、Spring AI MCP、RocketMQ 消息队列、Redisson 分布式锁、SSE / WebSocket 消息推送、接口限流、幂等性防重、布隆过滤器、操作日志记录、阿里云短信/OSS、邮箱服务、多种加解密工具（国密 SM2/SM3/SM4）、JSON 序列化增强、多数据源、Excel 导入导出、IP 地理定位等常用开发组件，所有能力开箱即用，适合作为毕业设计项目或中小型企业级后端服务的基础框架。
+**SaTokenModules** 是一个基于 Spring Boot 3.5.16 + JDK 21 的多模块企业级后端脚手架，采用前后端分离架构。项目以**精细化模块拆分**为设计理念，将公共能力拆分为 19 个独立子模块（每个子模块职责单一、可独立复用），业务模块按需依赖。集成了 Sa-Token 权限认证、MyBatis-Plus ORM、Spring AI MCP、RocketMQ 消息队列、Redisson 分布式锁、SSE / WebSocket 消息推送、接口限流、幂等性防重、布隆过滤器、操作日志记录、阿里云短信/OSS、邮箱服务、多种加解密工具（国密 SM2/SM3/SM4）、JSON 序列化增强、多数据源、Excel 导入导出、IP 地理定位等常用开发组件，所有能力开箱即用，适合作为毕业设计项目或中小型企业级后端服务的基础框架。
 
 ---
 
 ## 技术栈
 
-| 分类 | 技术 | 版本 |
-|:---:|:---:|:---:|
-| 基础框架 | Spring Boot | 3.5.7 |
-| JDK | Java | 21 |
-| 权限认证 | Sa-Token + JWT | 1.44.0 |
-| ORM | MyBatis-Plus | 3.5.18 |
-| 对象映射 | MapStruct-Plus | 1.5.2 |
-| 数据库 | MySQL 8.x | — |
-| 多数据源 | dynamic-datasource | 4.3.1 |
-| SQL 分析 | p6spy | 3.9.1 |
-| 分布式缓存 | Redis + Redisson | 3.50.0 |
-| 本地缓存 | Caffeine | — |
-| 分布式锁 | lock4j + Redisson | 2.2.7 |
-| 消息队列 | RocketMQ | 2.3.6 |
-| 消息推送 | SSE / WebSocket | — |
-| AI 工具 | Spring AI (MCP Server) | 1.1.8 |
+| 分类 | 技术 |       版本       |
+|:---:|:---:|:--------------:|
+| 基础框架 | Spring Boot |     3.5.16      |
+| JDK | Java |       21       |
+| 权限认证 | Sa-Token + JWT |     1.44.0     |
+| ORM | MyBatis-Plus |     3.5.18     |
+| 对象映射 | MapStruct-Plus |     1.5.2      |
+| 数据库 | MySQL 8.x |       —        |
+| 多数据源 | dynamic-datasource |     4.3.1      |
+| SQL 分析 | p6spy |     3.9.1      |
+| 分布式缓存 | Redis + Redisson |     3.50.0     |
+| 本地缓存 | Caffeine |       —        |
+| 分布式锁 | lock4j + Redisson |     2.2.7      |
+| 消息队列 | RocketMQ |     2.3.6      |
+| 消息推送 | SSE / WebSocket |       —        |
+| AI 工具 | Spring AI (MCP Server) |     1.1.8      |
 | 接口文档 | Knife4j + SpringDoc | 4.5.0 / 2.8.13 |
-| 工具类 | Hutool | 5.8.47 |
+| 工具类 | Hutool |     5.8.47     |
 | 云服务 | 阿里云 OSS / 短信 | 3.17.4 / 2.0.0 |
-| 邮件 | Jakarta Mail (Angus) | — |
-| 加密 | BCrypt / AES / RSA / MD5 / SHA256 / SM2 / SM3 / SM4 | — |
-| Excel | EasyExcel | 3.3.4 |
-| 模板引擎 | Velocity / FreeMarker / Thymeleaf | — |
-| 验证码 | Kaptcha | 2.3.2 |
-| 服务器容器 | Undertow | — |
-| IP 定位 | ip2region | 3.3.7 |
+| 邮件 | Jakarta Mail (Angus) |       —        |
+| 加密 | BCrypt / AES / RSA / MD5 / SHA256 / SM2 / SM3 / SM4 |       —        |
+| Excel | EasyExcel |     3.3.4      |
+| 模板引擎 | Velocity / FreeMarker / Thymeleaf |       —        |
+| 验证码 | Kaptcha |     2.3.2      |
+| 服务器容器 | Undertow |       —        |
+| IP 定位 | ip2region |     3.3.7      |
 
 ---
 
