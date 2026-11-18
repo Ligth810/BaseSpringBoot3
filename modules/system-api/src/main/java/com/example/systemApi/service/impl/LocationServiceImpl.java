@@ -39,7 +39,7 @@ public class LocationServiceImpl implements LocationService {
     public R<LocationVo> getIpLocation() {
         try {
             LoginUserDO loginUserDO = LoginHelper.getLoginUser();
-            String userId = loginUserDO.getId();
+            Long userId = loginUserDO.getId();
             LocationVo vo = RedisUtils.getCacheObject(LocationEnum.LOCATIONZDY.getKey() + userId);
             if (vo != null) {
                 return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), vo);
@@ -74,7 +74,7 @@ public class LocationServiceImpl implements LocationService {
     public R<LocationResponse> getLocationOriginal() {
         try {
             LoginUserDO loginUserDO = LoginHelper.getLoginUser();
-            String userId = loginUserDO.getId();
+            Long userId = loginUserDO.getId();
             LocationResponse vo = RedisUtils.getCacheObject(LocationEnum.LOCATIONORIGINAL.getKey() + userId);
             if (vo != null) {
                 return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), vo);
@@ -104,7 +104,7 @@ public class LocationServiceImpl implements LocationService {
     public R<LocationFWVo> getLocation() {
         try {
             LoginUserDO loginUserDO = LoginHelper.getLoginUser();
-            String userId = loginUserDO.getId();
+            Long userId = loginUserDO.getId();
             LocationFWVo vo = RedisUtils.getCacheObject(LocationEnum.LOCATION.getKey() + userId);
             if (vo != null) {
                 return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), vo);
@@ -148,7 +148,7 @@ public class LocationServiceImpl implements LocationService {
     @Override
     public R<LocationFWVo> getLocationByMap() {
         LoginUserDO loginUserDO = LoginHelper.getLoginUser();
-        String userId = loginUserDO.getId();
+        Long userId = loginUserDO.getId();
         LocationFWVo vo = RedisUtils.getCacheObject(LocationEnum.LOCATION.getKey() + userId);
         if (vo != null) {
             return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), vo);

@@ -37,7 +37,7 @@ public interface UserService {
      * @param id
      * @return Result<String>
      */
-    R<String> disableUser(String id);
+    R<String> disableUser(Long id);
 
     /**
      * @description 取消禁用用户
@@ -46,7 +46,7 @@ public interface UserService {
      * @param id
      * @return Result<String>
      */
-    R<String> cancelDisableUser(String id);
+    R<String> cancelDisableUser(Long id);
 
     /**
      * @description 修改用户密码
@@ -72,7 +72,7 @@ public interface UserService {
      * @param id
      * @return R<GetUserByIdVo>
      */
-    R<GetUserByIdVo> getUserById(String id);
+    R<GetUserByIdVo> getUserById(Long id);
 
     /**
      * @description 添加用户到redis
@@ -97,7 +97,7 @@ public interface UserService {
      * @param id
      * @return R<UserEntity>
      */
-    R<UserEntity> getUserByIdFromRedis(String id);
+    R<UserEntity> getUserByIdFromRedis(Long id);
 
     /**
      * @description 更新用户信息

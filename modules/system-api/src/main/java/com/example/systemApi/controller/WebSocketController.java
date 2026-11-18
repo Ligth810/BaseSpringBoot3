@@ -34,7 +34,7 @@ public class WebSocketController {
      */
     @GetMapping("/send")
     @Operation(summary = "发送消息")
-    public R<Void> send(String userId, String message) {
+    public R<Void> send(Long userId, String message) {
         PushPayloadDTO payload = PushPayloadDTO.of(
             PushTypeEnum.MESSAGE,
             PushSourceEnum.BACKEND,

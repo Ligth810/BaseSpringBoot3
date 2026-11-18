@@ -83,8 +83,6 @@ public class UserServiceImpl implements UserService {
             user = new UserEntity();
             Date now = new Date();
             BeanUtils.copyProperties(bo, user);
-            String uuid = UUID.randomUUID().toString();
-            user.setId(uuid);
             user.setUserTypeName(userType.getTypeName());
             user.setUsername(bo.getUsername());
             user.setPassword(BCrypt.hashpw(bo.getPassword(), BCrypt.gensalt()));
@@ -108,10 +106,10 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public R<String> disableUser(String id) {
+    public R<String> disableUser(Long id) {
         // 在发送消息时获取操作人信息
         LoginUserDO loginUser = LoginHelper.getLoginUser();
-        String adminId = loginUser.getId();
+        Long adminId = loginUser.getId();
         UserEntity admin = userMapper.selectById(adminId);
         UserEntity user = userMapper.selectById(id);
         if (admin.getUserTypeDm() <= user.getUserTypeDm()) {
@@ -136,10 +134,10 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public R<String> cancelDisableUser(String id) {
+    public R<String> cancelDisableUser(Long id) {
         // 从Sa-Token获取登录用户ID
         LoginUserDO loginUser = LoginHelper.getLoginUser();
-        String AdminId= loginUser.getId();
+        Long AdminId= loginUser.getId();
         UserEntity admin = userMapper.selectById(AdminId);
         UserEntity user = userMapper.selectById(id);
         if(admin.getUserTypeDm()<= user.getUserTypeDm()){
@@ -198,8 +196,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public R<GetUserByIdVo> getUserById(String id) {
-        RBloomFilter<String> bloomFilter = redissonClient.getBloomFilter(BloomFilterEnums.USER.getKey());
+    public R<GetUserByIdVo> getUserById(Long id) {
+        RBloomFilter<Long> bloomFilter = redissonClient.getBloomFilter(BloomFilterEnums.USER.getKey());
         // 步骤1：检查布隆过滤器
         if (!bloomFilter.contains(id)) {
             return R.fail(SystemEnums.NOUSER_ERROR.getMsg()); // 直接拦截不存在的数据
@@ -234,7 +232,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public R<UserEntity> getUserByIdFromRedis(String id) {
+    public R<UserEntity> getUserByIdFromRedis(Long id) {
         List<UserEntity> list = RedisUtils.getCacheList("userList");
         return R.ok(list.stream().filter(user -> user.getId().equals(id)).findFirst().orElse(null));
     }

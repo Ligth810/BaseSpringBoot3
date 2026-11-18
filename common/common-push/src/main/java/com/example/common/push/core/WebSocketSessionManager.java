@@ -33,7 +33,7 @@ public class WebSocketSessionManager implements PushSessionManager {
      * 结构：userId -> (token -> WebSocketSession)
      * 支持同一用户多终端、多设备同时在线
      */
-    private static final Map<String, Map<String, WebSocketSession>> USER_TOKEN_SESSIONS = new ConcurrentHashMap<>();
+    private static final Map<Long, Map<String, WebSocketSession>> USER_TOKEN_SESSIONS = new ConcurrentHashMap<>();
 
     /**
      * 构造函数
@@ -55,7 +55,7 @@ public class WebSocketSessionManager implements PushSessionManager {
      * @param token   客户端唯一标识（区分不同设备/终端）
      * @param session WebSocket会话对象
      */
-    public void connect(String userId, String token, WebSocketSession session) {
+    public void connect(Long userId, String token, WebSocketSession session) {
         Map<String, WebSocketSession> sessions = USER_TOKEN_SESSIONS.computeIfAbsent(userId, key -> new ConcurrentHashMap<>());
         // 移除并关闭旧的同token会话，避免重复连接
         WebSocketSession oldSession = sessions.remove(token);
@@ -71,7 +71,7 @@ public class WebSocketSessionManager implements PushSessionManager {
      * @param userId 用户ID
      * @param token  客户端唯一标识
      */
-    public void disconnect(String userId, String token) {
+    public void disconnect(Long userId, String token) {
         disconnect(userId, token, CloseStatus.NORMAL);
     }
 
@@ -82,7 +82,7 @@ public class WebSocketSessionManager implements PushSessionManager {
      * @param token  客户端唯一标识
      * @param status 关闭状态码
      */
-    public void disconnect(String userId, String token, CloseStatus status) {
+    public void disconnect(Long userId, String token, CloseStatus status) {
         if (userId == null || token == null) {
             return;
         }
@@ -104,7 +104,7 @@ public class WebSocketSessionManager implements PushSessionManager {
      * 定期清理已关闭、失效的WebSocket会话，防止内存泄漏
      */
     public void sessionMonitor() {
-        List<String> toRemoveUsers = new ArrayList<>();
+        List<Long> toRemoveUsers = new ArrayList<>();
         USER_TOKEN_SESSIONS.forEach((userId, sessionMap) -> {
             if (CollUtil.isEmpty(sessionMap)) {
                 toRemoveUsers.add(userId);
@@ -158,7 +158,7 @@ public class WebSocketSessionManager implements PushSessionManager {
      * @param payload 消息体
      */
     @Override
-    public void sendMessage(String userId, PushPayloadDTO payload) {
+    public void sendMessage(Long userId, PushPayloadDTO payload) {
         if (payload == null) {
             return;
         }
@@ -193,7 +193,7 @@ public class WebSocketSessionManager implements PushSessionManager {
         if (payload == null) {
             return;
         }
-        List<String> userIds = new ArrayList<>(USER_TOKEN_SESSIONS.keySet());
+        List<Long> userIds = new ArrayList<>(USER_TOKEN_SESSIONS.keySet());
         Runnable[] sendTasks = userIds.stream()
             .map(userId -> (Runnable) () -> sendMessage(userId, payload))
             .toArray(Runnable[]::new);

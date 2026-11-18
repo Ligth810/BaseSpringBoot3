@@ -20,7 +20,7 @@ public interface SysMessageMapper extends BaseMapperPlus<SysMessageMapper, SysMe
      * @return List<SysMessage>
      */
     List<SysMessage> selectMessageBox(@Param("category") String category,
-                                       @Param("userId") String userId,
+                                       @Param("userId") Long userId,
                                        @Param("days") int days,
                                        @Param("limit") int limit,
                                        @Param("globalUserIds") String globalUserIds);

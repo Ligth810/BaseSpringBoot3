@@ -18,7 +18,7 @@ public class PushDTO implements Serializable {
     /**
      * 目标用户 ID 列表，为空表示广播。
      */
-    private List<String> userIds;
+    private List<Long> userIds;
 
     /**
      * 推送消息体。
@@ -32,7 +32,7 @@ public class PushDTO implements Serializable {
      * @param payload 推送消息体
      * @return 推送 DTO
      */
-    public static PushDTO of(List<String> userIds, PushPayloadDTO payload) {
+    public static PushDTO of(List<Long> userIds, PushPayloadDTO payload) {
         PushDTO dto = new PushDTO();
         dto.setUserIds(userIds);
         dto.setPayload(payload);

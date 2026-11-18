@@ -24,7 +24,7 @@ import java.util.Map;
 @RocketMQMessageListener(
         consumerGroup = "consumer_group_jy",
         topic = "jy-topic",
-        selectorExpression = "*",
+        selectorExpression = "jy-tag",
         messageModel = MessageModel.CLUSTERING,
         consumeMode = ConsumeMode.CONCURRENTLY
 )

@@ -14,7 +14,7 @@ public interface MessageService {
      * @param userId  目标用户ID
      * @param message 文本消息内容
      */
-    void sendMessage(String userId, String message);
+    void sendMessage(Long userId, String message);
 
     /**
      * 全局广播文本消息
@@ -29,7 +29,7 @@ public interface MessageService {
      * @param userId  目标用户ID
      * @param payload 消息推送体
      */
-    void sendMessage(String userId, PushPayloadDTO payload);
+    void sendMessage(Long userId, PushPayloadDTO payload);
 
     /**
      * 全局广播自定义消息体
@@ -44,7 +44,7 @@ public interface MessageService {
      * @param userIds 用户ID集合
      * @param payload 消息推送体
      */
-    void publishMessage(List<String> userIds, PushPayloadDTO payload);
+    void publishMessage(List<Long> userIds, PushPayloadDTO payload);
 
     /**
      * 发布全局广播文本消息

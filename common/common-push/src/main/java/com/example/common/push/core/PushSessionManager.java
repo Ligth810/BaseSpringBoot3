@@ -23,7 +23,7 @@ public interface PushSessionManager {
      * @param userId  目标用户ID
      * @param payload 消息体
      */
-    void sendMessage(String userId, PushPayloadDTO payload);
+    void sendMessage(Long userId, PushPayloadDTO payload);
 
     /**
      * 全局广播消息（所有在线用户）

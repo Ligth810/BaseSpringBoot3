@@ -22,7 +22,7 @@ public class PushHelper {
      * @param userId  目标用户ID
      * @param message 文本消息内容
      */
-    public static void sendMessage(String userId, String message) {
+    public static void sendMessage(Long userId, String message) {
         sendMessage(userId, buildMessage(message));
     }
 
@@ -41,7 +41,7 @@ public class PushHelper {
      * @param userId  目标用户ID
      * @param payload 消息推送体
      */
-    public static void sendMessage(String userId, PushPayloadDTO payload) {
+    public static void sendMessage(Long userId, PushPayloadDTO payload) {
         if (!isEnabled()) {
             return;
         }
@@ -66,7 +66,7 @@ public class PushHelper {
      * @param userIds 用户ID集合
      * @param payload 消息推送体
      */
-    public static void publishMessage(List<String> userIds, PushPayloadDTO payload) {
+    public static void publishMessage(List<Long> userIds, PushPayloadDTO payload) {
         publishMessage(PushDTO.of(userIds, payload));
     }
 

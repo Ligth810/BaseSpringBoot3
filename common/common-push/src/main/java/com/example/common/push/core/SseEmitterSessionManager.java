@@ -22,13 +22,11 @@ import java.util.function.Consumer;
 
 /**
  * 管理 Server-Sent Events (SSE) 连接
- *
- * @author Lion Li
  */
 @Slf4j
 public class SseEmitterSessionManager implements PushSessionManager {
 
-    private final static Map<String, Map<String, SseEmitter>> USER_TOKEN_EMITTERS = new ConcurrentHashMap<>();
+    private final static Map<Long, Map<String, SseEmitter>> USER_TOKEN_EMITTERS = new ConcurrentHashMap<>();
 
     private final MessageProperties messageProperties;
 
@@ -42,10 +40,10 @@ public class SseEmitterSessionManager implements PushSessionManager {
         this.messageProperties = messageProperties;
         // 定时执行 SSE 心跳检测
         scheduledExecutorService.scheduleWithFixedDelay(
-            this::sseMonitor,
-            messageProperties.getHeartbeatInterval(),
-            messageProperties.getHeartbeatInterval(),
-            TimeUnit.SECONDS
+                this::sseMonitor,
+                messageProperties.getHeartbeatInterval(),
+                messageProperties.getHeartbeatInterval(),
+                TimeUnit.SECONDS
         );
     }
 
@@ -56,7 +54,7 @@ public class SseEmitterSessionManager implements PushSessionManager {
      * @param token  用户的唯一令牌，用于识别具体的连接
      * @return 返回一个 SseEmitter 实例，客户端可以通过该实例接收 SSE 事件
      */
-    public SseEmitter connect(String userId, String token) {
+    public SseEmitter connect(Long userId, String token) {
         SseEmitter emitter = new SseEmitter(messageProperties.getSseTimeout());
         emitter.onCompletion(() -> removeEmitter(userId, token, emitter));
         emitter.onTimeout(() -> removeEmitter(userId, token, emitter));
@@ -85,7 +83,7 @@ public class SseEmitterSessionManager implements PushSessionManager {
         return emitter;
     }
 
-    private void removeEmitter(String userId, String token, SseEmitter emitter) {
+    private void removeEmitter(Long userId, String token, SseEmitter emitter) {
         USER_TOKEN_EMITTERS.computeIfPresent(userId, (id, emitters) -> {
             emitters.remove(token, emitter);
             return emitters.isEmpty() ? null : emitters;
@@ -100,8 +98,8 @@ public class SseEmitterSessionManager implements PushSessionManager {
     private void sendKickedMessage(SseEmitter emitter) {
         try {
             emitter.send(SseEmitter.event()
-                .name("message")
-                .data(MessageConstants.KICKED));
+                    .name("message")
+                    .data(MessageConstants.KICKED));
         } catch (Exception ignore) {
             // 旧连接可能已断开，忽略通知失败
         }
@@ -113,7 +111,7 @@ public class SseEmitterSessionManager implements PushSessionManager {
      * @param userId 用户的唯一标识符，用于区分不同用户的连接
      * @param token  用户的唯一令牌，用于识别具体的连接
      */
-    public void disconnect(String userId, String token) {
+    public void disconnect(Long userId, String token) {
         if (userId == null || token == null) {
             return;
         }
@@ -172,14 +170,14 @@ public class SseEmitterSessionManager implements PushSessionManager {
      * @param userId  要发送消息的用户id
      * @param message 要发送的消息内容
      */
-    public void sendMessage(String userId, String message) {
+    public void sendMessage(Long userId, String message) {
         Map<String, SseEmitter> emitters = USER_TOKEN_EMITTERS.get(userId);
         if (MapUtil.isNotEmpty(emitters)) {
             for (Map.Entry<String, SseEmitter> entry : emitters.entrySet()) {
                 try {
                     entry.getValue().send(SseEmitter.event()
-                        .name("message")
-                        .data(message));
+                            .name("message")
+                            .data(message));
                 } catch (Exception e) {
                     if (emitters.remove(entry.getKey(), entry.getValue())) {
                         entry.getValue().complete();
@@ -198,7 +196,7 @@ public class SseEmitterSessionManager implements PushSessionManager {
      * @param payload 要发送的消息体
      */
     @Override
-    public void sendMessage(String userId, PushPayloadDTO payload) {
+    public void sendMessage(Long userId, PushPayloadDTO payload) {
         if (payload == null) {
             return;
         }
@@ -211,7 +209,7 @@ public class SseEmitterSessionManager implements PushSessionManager {
      * @param userId  要发送消息的用户id
      * @param pushDTO 要发送的消息内容
      */
-    public void sendMessage(String userId, PushDTO pushDTO) {
+    public void sendMessage(Long userId, PushDTO pushDTO) {
         if (pushDTO == null) {
             return;
         }
@@ -224,10 +222,10 @@ public class SseEmitterSessionManager implements PushSessionManager {
      * @param message 要发送的消息内容
      */
     public void sendMessage(String message) {
-        List<String> userIds = new ArrayList<>(USER_TOKEN_EMITTERS.keySet());
+        List<Long> userIds = new ArrayList<>(USER_TOKEN_EMITTERS.keySet());
         Runnable[] sendTasks = userIds.stream()
-            .map(userId -> (Runnable) () -> sendMessage(userId, message))
-            .toArray(Runnable[]::new);
+                .map(userId -> (Runnable) () -> sendMessage(userId, message))
+                .toArray(Runnable[]::new);
         ThreadUtils.virtualInvokeAll(sendTasks);
     }
 
@@ -255,10 +253,10 @@ public class SseEmitterSessionManager implements PushSessionManager {
             return;
         }
         RedisUtils.publish(MessageConstants.MESSAGE_TOPIC, pushDTO, consumer -> log.info(
-            "发送主题订阅消息topic:{} userIds:{} message:{}",
-            MessageConstants.MESSAGE_TOPIC,
-            pushDTO.getUserIds(),
-            pushDTO.getPayload() == null ? null : pushDTO.getPayload().getMessage()
+                "发送主题订阅消息topic:{} userIds:{} message:{}",
+                MessageConstants.MESSAGE_TOPIC,
+                pushDTO.getUserIds(),
+                pushDTO.getPayload() == null ? null : pushDTO.getPayload().getMessage()
         ));
     }
 

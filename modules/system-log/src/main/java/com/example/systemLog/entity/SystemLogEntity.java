@@ -28,8 +28,8 @@ public class SystemLogEntity implements Serializable {
     /**
      * 用户id
      */
-    @Schema(description = "用户id",name="userId",implementation = String.class)
-    private String userId;
+    @Schema(description = "用户id",name="userId",implementation = Long.class)
+    private Long userId;
     /**
      * 用户名
      */

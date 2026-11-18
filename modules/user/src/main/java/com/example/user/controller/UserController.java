@@ -30,7 +30,7 @@ import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -78,7 +78,7 @@ public class UserController {
             @Parameter(name = "id", description = "用户id")
     })
     @Log(title = "禁用用户", businessType = BusinessType.UPDATE)
-    public R<String> disableUser(@Valid @NotBlank(message = "用户id不能为空") String id) {
+    public R<String> disableUser(@Valid @NotNull(message = "用户id不能为空") Long id) {
         return userService.disableUser(id);
     }
 
@@ -88,7 +88,7 @@ public class UserController {
             @Parameter(name = "id", description = "用户id")
     })
     @Log(title = "取消禁用用户", businessType = BusinessType.UPDATE)
-    public R<String> cancelDisableUser(@Valid @NotBlank(message = "用户id不能为空") String id) {
+    public R<String> cancelDisableUser(@Valid @NotNull(message = "用户id不能为空") Long id) {
         return userService.cancelDisableUser(id);
     }
 
@@ -138,7 +138,7 @@ public class UserController {
     @PostMapping("/getUserById")
     @Operation(summary = "根据id获取用户信息")
     @Log(title = "根据id获取用户信息", businessType = BusinessType.OTHER)
-    public R<GetUserByIdVo> getUserById(@Valid @NotBlank(message = "用户id不能为空") String id) {
+    public R<GetUserByIdVo> getUserById(@Valid @NotNull(message = "用户id不能为空") Long id) {
         return userService.getUserById(id);
     }
 
@@ -159,7 +159,7 @@ public class UserController {
     @PostMapping("/getUserByIdFromRedis")
     @Operation(summary = "从redis中根据用户id获取用户信息")
     @Log(title = "从redis中根据用户id获取用户信息", businessType = BusinessType.OTHER)
-    public R<UserEntity> getUserByIdFromRedis(@Valid @NotBlank(message = "用户id不能为空") String id) {
+    public R<UserEntity> getUserByIdFromRedis(@Valid @NotNull(message = "用户id不能为空") Long id) {
         return userService.getUserByIdFromRedis(id);
     }
 

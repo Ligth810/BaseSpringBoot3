@@ -3,6 +3,7 @@ package com.example.systemApi.controller;
 import com.example.common.core.domain.R;
 import com.example.common.ratelimiter.annotation.RateLimiter;
 import com.example.common.ratelimiter.enums.LimitType;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,6 +26,7 @@ public class RedisRateLimiterController {
      */
     @RateLimiter(count = 2, time = 10)
     @GetMapping("/test")
+    @Operation(summary = "测试全局限流")
     public R<String> test(String value) {
         return R.ok(value);
     }
@@ -35,6 +37,7 @@ public class RedisRateLimiterController {
      */
     @RateLimiter(count = 2, time = 10, limitType = LimitType.IP)
     @GetMapping("/testip")
+    @Operation(summary = "测试请求IP限流")
     public R<String> testip(String value) {
         return R.ok(value);
     }
@@ -45,6 +48,7 @@ public class RedisRateLimiterController {
      */
     @RateLimiter(count = 2, time = 10, limitType = LimitType.CLUSTER)
     @GetMapping("/testcluster")
+    @Operation(summary = "测试集群实例限流")
     public R<String> testcluster(String value) {
         return R.ok(value);
     }
@@ -57,6 +61,7 @@ public class RedisRateLimiterController {
      */
     @RateLimiter(count = 2, time = 10, limitType = LimitType.IP, key = "#value")
     @GetMapping("/testObj")
+    @Operation(summary = "测试请求IP限流(key基于参数获取)")
     public R<String> testObj(String value) {
         return R.ok(value);
     }

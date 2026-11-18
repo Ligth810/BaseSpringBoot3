@@ -21,7 +21,7 @@ public class EventLogBo implements Serializable {
     private Long id;
 
     @Schema(description = "操作用户id")
-    private String userId;
+    private Long userId;
 
     @Schema(description = "操作用户名")
     private String username;

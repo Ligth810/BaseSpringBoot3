@@ -70,7 +70,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
      * @return 分类消息盒子数据
      */
     @Override
-    public SysMessageBoxVo queryMessageBox(String userId) {
+    public SysMessageBoxVo queryMessageBox(Long userId) {
         SysMessageBoxVo box = new SysMessageBoxVo();
         box.setSystemList(selectMessageList(CATEGORY_SYSTEM, userId));
         box.setNoticeList(selectMessageList(CATEGORY_NOTICE, userId));
@@ -85,7 +85,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
      * @param message 文本消息内容
      */
     @Override
-    public void sendMessage(String userId, String message) {
+    public void sendMessage(Long userId, String message) {
         PushHelper.sendMessage(userId, buildDefaultMessage(message));
     }
 
@@ -106,7 +106,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
      * @param payload 消息推送体
      */
     @Override
-    public void sendMessage(String userId, PushPayloadDTO payload) {
+    public void sendMessage(Long userId, PushPayloadDTO payload) {
         PushHelper.sendMessage(userId, payload);
     }
 
@@ -127,7 +127,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
      * @param payload 消息推送体
      */
     @Override
-    public void publishMessage(List<String> userIds, PushPayloadDTO payload) {
+    public void publishMessage(List<Long> userIds, PushPayloadDTO payload) {
         PushHelper.publishMessage(userIds, storeUsers(userIds, payload));
     }
 
@@ -170,7 +170,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
      * @return 回填消息ID后的消息体
      */
     @Override
-    public PushPayloadDTO storeUsers(List<String> userIds, PushPayloadDTO payload) {
+    public PushPayloadDTO storeUsers(List<Long> userIds, PushPayloadDTO payload) {
         return storeMessage(userIds, payload);
     }
 
@@ -182,7 +182,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
      * @param payload 消息推送体
      * @return 回填消息ID后的消息体
      */
-    private PushPayloadDTO storeMessage(List<String> userIds, PushPayloadDTO payload) {
+    private PushPayloadDTO storeMessage(List<Long> userIds, PushPayloadDTO payload) {
         if (!supportsMessageBox(payload)) {
             return payload;
         }
@@ -200,7 +200,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
      * @param userId   用户ID
      * @return 消息VO列表
      */
-    private List<SysMessageVo> selectMessageList(String category, String userId) {
+    private List<SysMessageVo> selectMessageList(String category, Long userId) {
         List<SysMessage> list = messageMapper.selectMessageBox(category, userId, (int) BOX_DAYS, BOX_LIMIT, GLOBAL_USER_IDS);
         return list.stream().map(this::buildVo).toList();
     }
@@ -212,7 +212,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
      * @param payload 消息推送体
      * @return 系统消息实体
      */
-    private SysMessage buildMessage(List<String> userIds, PushPayloadDTO payload) {
+    private SysMessage buildMessage(List<Long> userIds, PushPayloadDTO payload) {
         SysMessage message = new SysMessage();
         // 设置消息ID（无则自动生成）
         message.setMessageId(payload.getMessageId() == null ? IdGeneratorUtil.nextLongId() : payload.getMessageId());

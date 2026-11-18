@@ -3,7 +3,7 @@
 <mapper namespace="com.example.user.mapper.UserMapper">
 
     <resultMap type="com.example.user.entity.UserEntity" id="UserMap">
-        <result property="id" column="id" jdbcType="VARCHAR"/>
+        <result property="id" column="id" jdbcType="INTEGER"/>
         <result property="username" column="username" jdbcType="VARCHAR"/>
         <result property="name" column="name" jdbcType="VARCHAR"/>
         <result property="password" column="password" jdbcType="VARCHAR"/>

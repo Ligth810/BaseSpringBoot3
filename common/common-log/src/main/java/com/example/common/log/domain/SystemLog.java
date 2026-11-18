@@ -16,7 +16,7 @@ public class SystemLog extends PageParam implements Serializable {
     private Long id;
 
     @Schema(description = "用户id")
-    private String userId;
+    private Long userId;
 
     @Schema(description = "用户名")
     private String username;

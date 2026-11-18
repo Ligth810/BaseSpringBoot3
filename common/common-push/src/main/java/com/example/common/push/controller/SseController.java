@@ -33,7 +33,7 @@ public class SseController implements DisposableBean {
     public SseEmitter connect(HttpServletResponse response) {
         prepareSseResponse(response);
         String tokenValue = StpUtil.getTokenValue();
-        String userId = LoginHelper.getUserIdStr();
+        Long userId = LoginHelper.getUserId();
         return sessionManager.connect(userId, tokenValue);
     }
 
@@ -46,7 +46,7 @@ public class SseController implements DisposableBean {
     @GetMapping(value = "${message.path:/resource/message}/close")
     public R<Void> close() {
         String tokenValue = StpUtil.getTokenValue();
-        String userId = LoginHelper.getUserIdStr();
+        Long userId = LoginHelper.getUserId();
         sessionManager.disconnect(userId, tokenValue);
         return R.ok();
     }

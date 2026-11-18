@@ -35,5 +35,5 @@ public interface UserMapper extends BaseMapperPlus<UserMapper, UserEntity> {
      * @date 2026/8/7 22:47
      */
     @Select("select id from user")
-    List<String> selectUserIdList();
+    List<Long> selectUserIdList();
 }

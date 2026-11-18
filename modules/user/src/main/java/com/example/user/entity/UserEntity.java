@@ -1,5 +1,6 @@
 package com.example.user.entity;
 
+import com.baomidou.mybatisplus.annotation.IdType;
 import lombok.Data;
 import java.io.Serializable;
 import java.util.Date;
@@ -21,9 +22,9 @@ public class UserEntity implements Serializable {
     /**
      * 用户ID
      */
-    @Schema(description = "用户ID",name="id",implementation = String.class)
-    @TableId//    @TableId(value = "id", type = IdType.ASSIGN_ID) -ASSIGN_UUID //mybatis-plus ID自动生成策略
-    private String id;
+    @Schema(description = "用户ID",name="id",implementation = Long.class)
+    @TableId(type = IdType.ASSIGN_ID)//    @TableId(type = IdType.ASSIGN_ID) -ASSIGN_UUID //mybatis-plus ID自动生成策略
+    private Long id;
     /**
      * 用户名
      */

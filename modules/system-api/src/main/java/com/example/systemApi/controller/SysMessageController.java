@@ -30,6 +30,6 @@ public class SysMessageController{
     @GetMapping("/box")
     @Operation(summary = "查询当前用户消息盒子数据")
     public R<SysMessageBoxVo> getBox() {
-        return R.ok(messageService.queryMessageBox(LoginHelper.getUserIdStr()));
+        return R.ok(messageService.queryMessageBox(LoginHelper.getUserId()));
     }
 }
