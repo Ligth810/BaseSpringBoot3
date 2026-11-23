@@ -63,6 +63,8 @@ public class UserServiceImpl implements UserService {
     @Resource
     private UserTypeMapper userTypeMapper;
 
+    private final ReentrantLock lock = new ReentrantLock(); //传入true表示公平锁
+
     @Override
     public R<String> register(UserRegisterBo bo) {
         // 验证密码是否一致
@@ -74,10 +76,8 @@ public class UserServiceImpl implements UserService {
         if (user != null) {
             return R.fail("用户名已存在");
         }
-        ReentrantLock lock = new ReentrantLock(); //传入true表示公平锁
         lock.lock();
         try {
-            lock.lock();  // ReentrantLock 重入锁
             Long userTypeDm = 1L;
             UserTypeEntity userType= userTypeMapper.selectById(userTypeDm);
             user = new UserEntity();
@@ -94,7 +94,6 @@ public class UserServiceImpl implements UserService {
         } finally {
             lock.unlock();
         }
-        lock.unlock();  // 释放锁次数要和lock.lock次数一致
         return R.ok("注册成功");
     }
 
