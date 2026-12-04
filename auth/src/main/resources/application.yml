@@ -1,10 +1,4 @@
 server:
-  ssl:
-    key-store: classpath:springboothttps.p12 # 证书路径（classpath表示resources目录下）
-    key-store-password: 123456 # 证书生成时的密码
-    key-store-type: PKCS12 # 证书存储格式（与生成时的-storetype一致）
-    key-alias: springboothttps # 证书别名（与生成时的-alias一致）
-    enabled: false
   shutdown: graceful
   servlet:
     # 应用的访问路径
