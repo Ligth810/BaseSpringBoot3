@@ -77,7 +77,7 @@ springdoc:
     contact:
       name: 黄家力
       email: hfdjl628@163.com
-      url: https://gitee.com/qwertyuiop22222/sa-token-project.git
+      url: https://gitee.com/codinghuang4106/SaTokenModules.git
   components:
     # 鉴权方式配置
     security-schemes:

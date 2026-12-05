@@ -18,34 +18,34 @@ spring:
           type: ${spring.datasource.type}
           driver-class-name: com.mysql.cj.jdbc.Driver
           url: jdbc:mysql://172.20.10.7:3306/bishe?useUnicode=true&characterEncoding=utf-8&useSSL=true&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
-          username: ${DB_USERNAME:root}
-          password: ${DB_PASSWORD:123456}
+          username: ${DB_UN_UBUNTU_MYSQL:root}
+          password: ${DB_PW_UBUNTU_MYSQL:123456}
 #        # 从库数据源
 #        slave:
 #          lazy: true
 #          type: ${spring.datasource.type}
 #          driverClassName: com.mysql.cj.jdbc.Driver
 #          url: jdbc:mysql://<生产数据库地址>:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
-#          username: ${DB_USERNAME:root}
-#          password: ${DB_PASSWORD:root}
+#          username: ${DB_UN_UBUNTU_MYSQL:root}
+#          password: ${DB_PW_UBUNTU_MYSQL:123456}
         postgres:
           type: ${spring.datasource.type}
           driverClassName: org.postgresql.Driver
           url: jdbc:postgresql://172.20.10.7:5432/fjycxt?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
-          username: ${DB_USERNAME:postgres}
-          password: ${DB_PASSWORD:root}
+          username: ${DB_UN_UBUNTU_PG:postgres}
+          password: ${DB_PW_UBUNTU_PG:root}
 #        oracle:
 #          type: ${spring.datasource.type}
 #          driverClassName: oracle.jdbc.OracleDriver
 #          url: jdbc:oracle:thin:@//<生产数据库地址>:1521/XE
-#          username: ${DB_USERNAME:root}
-#          password: ${DB_PASSWORD:root}
+#          username: ${DB_UN_UBUNTU_ORACLE:root}
+#          password: ${DB_PW_UBUNTU_ORACLE:123456}
 #        sqlserver:
 #          type: ${spring.datasource.type}
 #          driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
 #          url: jdbc:sqlserver://<生产数据库地址>:1433;DatabaseName=tempdb;SelectMethod=cursor;encrypt=false;rewriteBatchedStatements=true
-#          username: ${DB_USERNAME:root}
-#          password: ${DB_PASSWORD:root}
+#          username: ${DB_UN_UBUNTU_SQLSERVER:root}
+#          password: ${DB_PW_UBUNTU_SQLSERVER:123456}
       hikari:
         maximum-pool-size: 30       # 最大连接数
         minimum-idle: 10             # 最小空闲连接数
@@ -93,11 +93,11 @@ spring:
     # 发送协议, 如果配置SSL端口，这里的发送协议改为 smtp
     protocol: smtp
     # 发送方，遵循RFC-822标准
-    from: 3398000671@qq.com
+    from: ${MAIL_USERNAME}
     # 发送方的邮箱地址
-    username: 3398000671@qq.com
+    username: ${MAIL_USERNAME}
     # 授权码 (非邮箱密码)
-    password: ${MAIL_PASSWORD:rkxkrkqiuexmchie}
+    password: ${MAIL_PASSWORD}
     # 启用自定义邮件配置
     enabled: true
     # 使用 SSL安全连接
@@ -132,7 +132,7 @@ mybatis-plus:
 
 #魔塔社区api--流式接口无法使用
 deepseek:
-  api-key: ${DEEPSEEK_API_KEY:ms-e9ff31bc-53c0-4ded-9643-dc6eedf50a4b}
+  api-key: ${MODELSCOPE_API_KEY}
   base-url: https://api-inference.modelscope.cn/v1
   model: deepseek-ai/DeepSeek-V4-Pro
   chat-endpoint: /chat/completions
@@ -141,7 +141,7 @@ deepseek:
 
 #deepseek官方api
 #deepseek:
-#  api-key: ${DEEPSEEK_API_KEY:sk-211b96b42bb74392a17c9d506aac4480}
+#  api-key: ${DEEPSEEK_API_KEY}
 #  base-url: https://api.deepseek.com/v1
 #  model: deepseek-v4-flash
 #  chat-endpoint: /chat/completions
@@ -149,9 +149,9 @@ deepseek:
 #  temperature: 0.7
 
 aliyun:
-  accessKeyId: ${ACCESS_KEY_ID:LTAI5tNi2tPrECmZ9JRvBQHK}
-  accessKeySecret: ${ACCESS_KEY_SECRET:zWFIZWeC5NTamXeBCKOX9H1nxIjhL5}
+  accessKeyId: ${ALIYUN_ACCESS_KEY_ID}
+  accessKeySecret: ${ALIYUN_ACCESS_KEY_SECRET}
 
-tencendw:
-  key: ${TENCENDW_KEY:JXXBZ-AGOC3-4OK3J-RMWNP-3ZSPH-26BS4}
+location:
+  key: ${LOCATION_API_KEY}
   url: https://apis.map.qq.com/ws/location/v1/ip

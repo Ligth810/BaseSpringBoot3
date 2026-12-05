@@ -10,5 +10,6 @@ import org.springframework.stereotype.Component;
 public class AliyunAccessKeyProperties {
     private String accessKeyId;
     private String accessKeySecret;
+    private String bucketName;
 }
 

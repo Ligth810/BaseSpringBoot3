@@ -19,34 +19,34 @@ spring:
           type: ${spring.datasource.type}
           driver-class-name: com.mysql.cj.jdbc.Driver
           url: jdbc:mysql://localhost:3306/bishe?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
-          username: root
-          password: root
+          username: ${DB_UN_LOCAL_MYSQL}
+          password: ${DB_PW_LOCAL_MYSQL}
 #        # 从库数据源
 #        slave:
 #          lazy: true
 #          type: ${spring.datasource.type}
 #          driverClassName: com.mysql.cj.jdbc.Driver
 #          url: jdbc:mysql://localhost:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
-#          username: root
-#          password: root
+#          username: ${DB_UN_UBUNTU_MYSQL}
+#          password: ${DB_PW_UBUNTU_MYSQL}
         postgres:
           type: ${spring.datasource.type}
           driverClassName: org.postgresql.Driver
           url: jdbc:postgresql://localhost:5432/fjycxt?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
-          username: postgres
-          password: root
+          username: ${DB_UN_LOCAL_PG}
+          password: ${DB_PW_LOCAL_PG}
 #        oracle:
 #          type: ${spring.datasource.type}
 #          driverClassName: oracle.jdbc.OracleDriver
 #          url: jdbc:oracle:thin:@//localhost:1521/XE
-#          username: ROOT
-#          password: root
+#          username: ${DB_UN_LOCAL_ORACLE}
+#          password: ${DB_PW_LOCAL_ORACLE}
 #        sqlserver:
 #          type: ${spring.datasource.type}
 #          driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
 #          url: jdbc:sqlserver://localhost:1433;DatabaseName=tempdb;SelectMethod=cursor;encrypt=false;rewriteBatchedStatements=true
-#          username: SA
-#          password: root
+#          username: ${DB_UN_LOCAL_SQLSERVER}
+#          password: ${DB_PW_LOCAL_SQLSERVER}
       hikari:
         maximum-pool-size: 20       # 最大连接数
         minimum-idle: 5             # 最小空闲连接数
@@ -94,11 +94,11 @@ spring:
     # 发送协议, 如果配置SSL端口，这里的发送协议改为 smtps
     protocol: smtps
     # 发送方，遵循RFC-822标准
-    from: 3398000671@qq.com
+    from: ${MAIL_USERNAME}
     # 发送方的邮箱地址
-    username: 3398000671@qq.com
+    username: ${MAIL_USERNAME}
     # 授权码 (非邮箱密码)
-    password: rkxkrkqiuexmchie
+    password: ${MAIL_PASSWORD}
     # 启用自定义邮件配置
     enabled: true
     # 使用 SSL安全连接
@@ -134,7 +134,7 @@ mybatis-plus:
 
 #魔塔社区api
 deepseek:
-  api-key: ms-e9ff31bc-53c0-4ded-9643-dc6eedf50a4b
+  api-key: ${MODELSCOPE_API_KEY}
   base-url: https://api-inference.modelscope.cn/v1
   model: deepseek-ai/DeepSeek-V4-Pro-0813
   chat-endpoint: /chat/completions
@@ -143,7 +143,7 @@ deepseek:
 
 #deepseek官方api
 #deepseek:
-#  api-key: sk-211b96b42bb74392a17c9d506aac4480
+#  api-key: ${DEEPSEEK_API_KEY}
 #  base-url: https://api.deepseek.com/v1
 #  model: deepseek-v4-flash
 #  chat-endpoint: /chat/completions
@@ -151,9 +151,10 @@ deepseek:
 #  temperature: 0.7
 
 aliyun:
-  accessKeyId: LTAI5tNi2tPrECmZ9JRvBQHK
-  accessKeySecret: zWFIZWeC5NTamXeBCKOX9H1nxIjhL5
+  accessKeyId: ${ALIYUN_ACCESS_KEY_ID}
+  accessKeySecret: ${ALIYUN_ACCESS_KEY_SECRET}
+  bucketName: ${BUCKET_NAME}
 
 location:
-  key: JXXBZ-AGOC3-4OK3J-RMWNP-3ZSPH-26BS4
+  key: ${LOCATION_API_KEY}
   url: https://apis.map.qq.com/ws/location/v1/ip
