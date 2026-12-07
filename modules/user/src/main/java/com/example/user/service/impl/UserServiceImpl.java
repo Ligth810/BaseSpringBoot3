@@ -218,25 +218,6 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public R<String> addUserToRedis() {
-        List<UserEntity> list = userMapper.selectList();
-        RedisUtils.setCacheList("userList",list);
-        return R.ok("添加成功");
-    }
-
-    @Override
-    public R<List<UserEntity>> getUserListFromRedis() {
-        List<UserEntity> list = RedisUtils.getCacheList("userList");
-        return R.ok(list);
-    }
-
-    @Override
-    public R<UserEntity> getUserByIdFromRedis(Long id) {
-        List<UserEntity> list = RedisUtils.getCacheList("userList");
-        return R.ok(list.stream().filter(user -> user.getId().equals(id)).findFirst().orElse(null));
-    }
-
-    @Override
     public R<String> updateUserInfo(UpdateInfoBo bo) {
         RLock lock = redissonClient.getLock("myLock");
         try {
@@ -256,6 +237,8 @@ public class UserServiceImpl implements UserService {
                     }
                     user.setUpdateTime(new Date());
                     userMapper.updateById(user);
+                    BeanCopyUtils.copy(user, loginUser);
+                    LoginHelper.setLoginUser(loginUser);
                     RedisUtils.deleteObject(KeysEnum.USER_BLOOM_FILTER.getKey() + loginUser.getId());
                 } finally {
                     lock.unlock();

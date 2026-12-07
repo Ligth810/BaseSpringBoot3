@@ -142,27 +142,6 @@ public class UserController {
         return userService.getUserById(id);
     }
 
-    @PostMapping("/addUserToRedis")
-    @Operation(summary = "添加用户到redis")
-    @Log(title = "添加用户到redis", businessType = BusinessType.OTHER)
-    public R<String> addUserToRedis() {
-        return userService.addUserToRedis();
-    }
-
-    @PostMapping("/getUserListFromRedis")
-    @Operation(summary = "从redis中获取用户列表")
-    @Log(title = "从redis中获取用户列表", businessType = BusinessType.OTHER)
-    public R<List<UserEntity>> getUserListFromRedis() {
-        return userService.getUserListFromRedis();
-    }
-
-    @PostMapping("/getUserByIdFromRedis")
-    @Operation(summary = "从redis中根据用户id获取用户信息")
-    @Log(title = "从redis中根据用户id获取用户信息", businessType = BusinessType.OTHER)
-    public R<UserEntity> getUserByIdFromRedis(@Valid @NotNull(message = "用户id不能为空") Long id) {
-        return userService.getUserByIdFromRedis(id);
-    }
-
     @PostMapping("/updateInfo")
     @Operation(summary = "更新用户信息")
     @Log(title = "更新用户信息", businessType = BusinessType.UPDATE)
