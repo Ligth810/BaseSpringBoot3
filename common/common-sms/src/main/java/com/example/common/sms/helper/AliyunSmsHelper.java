@@ -1,5 +1,6 @@
 package com.example.common.sms.helper;
 
+import com.aliyun.dypnsapi20170525.Client;
 import com.aliyun.dypnsapi20170525.models.SendSmsVerifyCodeResponse;
 import com.example.common.core.utils.JsonUtils;
 import jakarta.annotation.Resource;
@@ -11,7 +12,7 @@ import org.springframework.stereotype.Component;
 public class AliyunSmsHelper {
 
     @Resource
-    private com.aliyun.dypnsapi20170525.Client client;
+    private Client client;
 
     /**
      * 发送短信
