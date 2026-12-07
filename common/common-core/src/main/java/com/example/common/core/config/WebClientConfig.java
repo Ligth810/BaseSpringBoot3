@@ -19,7 +19,7 @@ import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
 @Configuration
-@EnableConfigurationProperties(com.example.common.core.config.properties.DeepSeekProperties.class)
+@EnableConfigurationProperties(DeepSeekProperties.class)
 public class WebClientConfig {
 
     @Bean

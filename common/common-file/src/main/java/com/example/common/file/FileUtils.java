@@ -129,4 +129,24 @@ public class FileUtils extends FileUtil {
         return encode.replaceAll("\\+", "%20");
     }
 
+    /**
+     * 校验上传文件的后缀是否在白名单内（忽略大小写）
+     *
+     * @param file              表单文件
+     * @param allowedExtensions 允许的后缀白名单
+     * @return true 在白名单内
+     */
+    public static boolean isAllowedExtension(MultipartFile file, String[] allowedExtensions) {
+        if (file == null || StringUtils.isEmpty(file.getOriginalFilename()))
+        {
+            return false;
+        }
+        return MimeTypeUtils.isAllowedExtension(getExtension(file), allowedExtensions);
+    }
+//    用法示例
+//    public R<String> uploadFile(@RequestParam("file") MultipartFile file) {
+//        if (!FileUtils.isAllowedExtension(file, MimeTypeUtils.IMAGE_UPLOAD_EXTENSION)) {
+//            return R.fail("仅支持 jpg/jpeg/png/webp 格式图片");
+//        }
+//    }
 }

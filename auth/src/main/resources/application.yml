@@ -21,6 +21,8 @@ server:
 spring:
   profiles:
     active: @profiles.active@
+  config:
+    import: optional:file:.env[.properties]
   threads:
     # 开启虚拟线程 仅jdk21可用
     virtual:
