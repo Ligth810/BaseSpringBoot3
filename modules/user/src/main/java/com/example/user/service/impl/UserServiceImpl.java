@@ -28,7 +28,6 @@ import com.example.user.vo.user.GetUserListVo;
 import com.example.user.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import jakarta.annotation.Resource;
-import org.apache.rocketmq.spring.core.RocketMQTemplate;
 import org.redisson.api.RBloomFilter;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
@@ -53,9 +52,6 @@ public class UserServiceImpl implements UserService {
 
     @Resource
     private SearchApiService searchApiService;
-
-    @Resource
-    private RocketMQTemplate rocketMQTemplate;
 
     @Resource
     private RedissonClient redissonClient;
@@ -97,27 +93,32 @@ public class UserServiceImpl implements UserService {
         if (!bo.getPassword().equals(bo.getConfirmPassword())) {
             return R.fail("两次输入的密码不一致");
         }
-        // 检查用户名是否已存在
-        UserEntity user = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getUsername, bo.getUsername()));
-        if (user != null) {
-            return R.fail("用户名已存在");
+        lock.lock();
+        try {
+            // 检查用户名是否已存在
+            UserEntity user = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getUsername, bo.getUsername()));
+            if (user != null) {
+                return R.fail("用户名已存在");
+            }
+            Long userTypeDm = 1L;
+            UserTypeEntity userType = userTypeMapper.selectById(userTypeDm);
+            user = new UserEntity();
+            Date now = new Date();
+            BeanUtils.copyProperties(bo, user);
+            user.setUserTypeName(userType.getTypeName());
+            user.setUsername(bo.getUsername());
+            user.setName("用户" + DateUtils.dateTimeNow());
+            user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(bo.getPassword(), org.mindrot.jbcrypt.BCrypt.gensalt()));
+            user.setSex(2L);
+            user.setCreateTime(now);
+            user.setUpdateTime(now);
+            user.setUserTypeDm(userTypeDm);
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + bo.getUsername() + "完成用户注册";
+            LogUtil.eventLog(null, logStr, "system", LogRateEnum.INFO.getRate());
+            userMapper.insert(user);
+        } finally {
+            lock.unlock();
         }
-        Long userTypeDm = 1L;
-        UserTypeEntity userType= userTypeMapper.selectById(userTypeDm);
-        user = new UserEntity();
-        Date now = new Date();
-        BeanUtils.copyProperties(bo, user);
-        user.setUserTypeName(userType.getTypeName());
-        user.setUsername(bo.getUsername());
-        user.setName("用户"+ DateUtils.dateTimeNow());
-        user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(bo.getPassword(), org.mindrot.jbcrypt.BCrypt.gensalt()));
-        user.setSex(2L);
-        user.setCreateTime(now);
-        user.setUpdateTime(now);
-        user.setUserTypeDm(userTypeDm);
-        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + bo.getUsername() + "完成用户注册";
-        LogUtil.eventLog(null,logStr,"system", LogRateEnum.INFO.getRate());
-        userMapper.insert(user);
         return R.ok("注册成功");
     }
 

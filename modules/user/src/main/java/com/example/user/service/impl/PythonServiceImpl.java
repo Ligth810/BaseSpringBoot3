@@ -24,14 +24,14 @@ public class PythonServiceImpl implements PythonService {
         addBo request = new addBo();
         request.setA(a);
         request.setB(b);
-        addVo responseBody = pythonWebClient.post()
+        // 阻塞直到拿到结果
+        return pythonWebClient.post()
                 .uri("/add")
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(request)
                 .retrieve()
                 .bodyToMono(addVo.class)
-                .block();  // 阻塞直到拿到结果
-        return responseBody;
+                .block();
     }
 
     @Override
