@@ -1,6 +1,6 @@
 package com.example.systemLog.mapper;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.api.domain.entity.EventLogEntity;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
 import com.example.systemLog.bo.eventLog.GetEventLogPageListBo;
@@ -21,7 +21,7 @@ public interface EventLogMapper extends BaseMapperPlus<EventLogMapper, EventLogE
      * @param bo
      * @return IPage<GetLogPageListVo>
      */
-    IPage<GetEventLogPageListVo> getEventLogPageList(IPage<GetEventLogPageListVo> page, @Param("bo") GetEventLogPageListBo bo, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
+    Page<GetEventLogPageListVo> getEventLogPageList(Page<GetEventLogPageListVo> page, @Param("bo") GetEventLogPageListBo bo, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
     
     /**  
      * @description 获取最受欢迎的地区

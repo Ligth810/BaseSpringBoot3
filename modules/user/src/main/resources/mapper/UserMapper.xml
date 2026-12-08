@@ -23,23 +23,37 @@
         <result property="deleted" column="deleted" jdbcType="INTEGER"/>
     </resultMap>
 
-    <select id="selectUserList" resultType="com.example.user.entity.UserEntity">
-        SELECT * FROM user WHERE 1=1
-        <if test="keyword != null and keyword != ''">
-            and (presentation like concat('%', #{keyword}, '%')
-            or address like concat('%', #{keyword}, '%')
-            or username like concat('%', #{keyword}, '%')
-            or name like concat('%', #{keyword}, '%'))
-        </if>
-    </select>
+    <select id="getUserList" resultType="com.example.user.vo.user.GetUserListVo">
+    SELECT
+    user.*
+    FROM user
+    where 1=1 and deleted=0
+    <if test="bo.sex != null">
+        and sex = #{bo.sex}
+    </if>
+    <if test="bo.keyword != null and bo.keyword != ''">
+        and (
+        username like concat('%', #{bo.keyword}, '%')
+        or name like concat('%', #{bo.keyword}, '%')
+        )
+    </if>
+    order by update_time desc
+</select>
 
-    <select id="selectUserPageList" resultType="com.example.user.entity.UserEntity">
-        SELECT * FROM user WHERE 1=1
-        <if test="bo.keyword != null and bo.keyword != ''">
-            and (presentation like concat('%', #{bo.keyword}, '%')
-            or address like concat('%', #{bo.keyword}, '%')
-            or username like concat('%', #{bo.keyword}, '%')
-            or name like concat('%', #{bo.keyword}, '%'))
+    <select id="getUserRecycleList" resultType="com.example.user.vo.user.GetUserListVo">
+        SELECT
+        user.*
+        FROM user
+        where 1=1 and deleted=1
+        <if test="bo.sex != null">
+            and sex = #{bo.sex}
         </if>
+        <if test="bo.keyword != null and bo.keyword != ''">
+            and (
+            username like concat('%', #{bo.keyword}, '%')
+            or name like concat('%', #{bo.keyword}, '%')
+            )
+        </if>
+        order by update_time desc
     </select>
 </mapper>

@@ -2,50 +2,45 @@ package com.example.user.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.crypto.digest.BCrypt;
-import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.api.service.SearchApiService;
+import com.example.common.core.enums.*;
 import com.example.common.core.utils.DateUtils;
 import com.example.common.log.enums.LogRateEnum;
-import com.example.common.log.enums.LogTypeEnum;
 import com.example.common.log.util.LogUtil;
 import com.example.common.redis.bloomFilter.BloomFilterEnums;
 import com.example.common.core.domain.R;
-import com.example.common.core.enums.FormatsType;
-import com.example.common.core.enums.KeysEnum;
-import com.example.common.core.enums.MsgEnum;
-import com.example.common.core.enums.SystemEnums;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.satoken.utils.LoginHelper;
 import com.example.common.core.utils.BeanCopyUtils;
-import com.example.common.thread.utils.VirtualThreadUtils;
+import com.example.user.bo.user.*;
 import com.example.user.entity.UserEntity;
 import com.example.user.mapper.UserMapper;
 import com.example.user.mapper.UserTypeMapper;
 import com.example.user.entity.UserTypeEntity;
-import com.example.user.bo.user.SelectUserListBo;
-import com.example.user.bo.user.UpdateInfoBo;
-import com.example.user.bo.user.UserRegisterBo;
+import com.example.user.vo.user.GetUserListVo;
 import com.example.user.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import jakarta.annotation.Resource;
 import org.apache.rocketmq.spring.core.RocketMQTemplate;
-import org.apache.rocketmq.spring.support.RocketMQHeaders;
 import org.redisson.api.RBloomFilter;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.BeanUtils;
-import org.springframework.messaging.Message;
-import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.*;
+import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -53,6 +48,9 @@ public class UserServiceImpl implements UserService {
 
     @Resource
     private UserMapper userMapper;
+
+    @Resource
+    private SearchApiService searchApiService;
 
     @Resource
     private RocketMQTemplate rocketMQTemplate;
@@ -63,7 +61,33 @@ public class UserServiceImpl implements UserService {
     @Resource
     private UserTypeMapper userTypeMapper;
 
+    @Resource(name = "taskExecutor")
+    private Executor taskExecutor;
+
     private final ReentrantLock lock = new ReentrantLock(); //传入true表示公平锁
+
+    @Override
+    public Page<GetUserListVo> getUserList(PageParam pageParam, GetUserListBo bo) {
+        // 创建分页对象
+        Long userId = LoginHelper.getUserId();
+        String keyword = bo.getKeyword();
+        if(pageParam == null){
+            List<GetUserListVo> list= userMapper.getUserList(bo);
+            Page<GetUserListVo> page = new Page<>();
+            page.setRecords(list);
+            return page;
+        }
+        // 插入搜索记录
+        searchApiService.insertSearch(userId, keyword, SearchEnum.USER.getMsg());
+        // 获取分页数据
+        return userMapper.getUserList(pageParam.build(), bo);
+    }
+
+    @Override
+    public Page<GetUserListVo> getUserRecycleList(PageParam pageParam, GetUserListBo bo) {
+        // 获取分页数据
+        return userMapper.getUserRecycleList(pageParam.build(), bo);
+    }
 
     @Override
     public R<String> register(UserRegisterBo bo) {
@@ -105,58 +129,6 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public R<String> disableUser(Long id) {
-        // 在发送消息时获取操作人信息
-        LoginUserDO loginUser = LoginHelper.getLoginUser();
-        Long adminId = loginUser.getId();
-        UserEntity admin = userMapper.selectById(adminId);
-        UserEntity user = userMapper.selectById(id);
-        if (admin.getUserTypeDm() <= user.getUserTypeDm()) {
-            return R.fail("权限不足，无法禁用用户: " + id);
-        }
-        if (user.getDisable() == 1L) {
-            return R.fail("用户已禁用");
-        }
-        String jsonPayload = JSON.toJSONString(user);
-
-        String topic = "jy-topic:jy-tag";
-        Message<String> msg = MessageBuilder.withPayload(jsonPayload)
-                .setHeader(RocketMQHeaders.KEYS, "sync-key-" + System.currentTimeMillis())
-                .build();
-
-        rocketMQTemplate.syncSend(topic, msg);
-        VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
-            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "禁用用户" + user.getUsername()+"["+id+"]";
-            LogUtil.eventLog(loginUser, LogTypeEnum.SYSTEM.getType(), logStr, LogRateEnum.WARN.getRate());
-        });
-        return R.ok(SystemEnums.DISABLE_USER_SUCCESS.getMsg());
-    }
-
-    @Override
-    public R<String> cancelDisableUser(Long id) {
-        // 从Sa-Token获取登录用户ID
-        LoginUserDO loginUser = LoginHelper.getLoginUser();
-        Long AdminId= loginUser.getId();
-        UserEntity admin = userMapper.selectById(AdminId);
-        UserEntity user = userMapper.selectById(id);
-        if(admin.getUserTypeDm()<= user.getUserTypeDm()){
-            return R.fail(SystemEnums.NO_PERMISSION_ERROR.getMsg());
-        }
-        if (user.getDisable() == 0L) {
-            return R.fail("用户未禁用,无需启用");
-        }
-        synchronized (user){
-            user.setDisable(0L);
-            userMapper.updateById(user);
-        }
-        VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
-            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "启用用户" + user.getUsername()+"["+id+"]";
-            LogUtil.eventLog(loginUser, LogTypeEnum.SYSTEM.getType(), logStr, LogRateEnum.WARN.getRate());
-        });
-        return R.ok(SystemEnums.ENABLE_USER_SUCCESS.getMsg());
-    }
-
-    @Override
     public R<String> updatePassword(String oldPassword, String newPassword, String confirmPassword) {
         // 使用Sa-Token验证登录状态（不再依赖传入的token参数）
         if (!StpUtil.isLogin()) {
@@ -181,17 +153,6 @@ public class UserServiceImpl implements UserService {
         // 密码修改成功后，使当前token失效（登出当前用户）
         StpUtil.logout();
         return R.ok(MsgEnum.UPDATEPASSWORD_SUCCESS.getMsg());
-    }
-
-    @Override
-    public Page<UserEntity> selectUserList(PageParam pageParam, SelectUserListBo bo) {
-        if(pageParam == null){
-            List<UserEntity> list = userMapper.selectUserList(bo);
-            Page<UserEntity> page = new Page<>();
-            page.setRecords(list);
-            return page;
-        }
-        return userMapper.selectUserPageList(pageParam.build(),bo);
     }
 
     @Override
@@ -250,5 +211,386 @@ public class UserServiceImpl implements UserService {
             Thread.currentThread().interrupt();
         }
         return R.ok(SystemEnums.UPDATE_USERINFO_SUCCESS.getMsg());
+    }
+
+    @Override
+    public R<String> deleteUserByAdmin(String id) {
+        // 权限校验
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        Long userTypeDm = loginUser.getUserTypeDm();
+        UserEntity user = userMapper.selectById(id);
+        UserTypeEntity userTypeAdmin= userTypeMapper.selectById(userTypeDm);
+        if (userTypeDm != 3) {
+            return R.fail("您没有权限");
+        }
+        taskExecutor.execute(() -> {
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + userTypeAdmin.getTypeName()+loginUser.getUsername() + "彻底删除用户" + user.getUsername()+"["+id+"]";
+            LogUtil.eventLog(loginUser,logStr ,"system", LogRateEnum.WARN.getRate());
+            userMapper.deleteById(id);
+        });
+        return R.ok("删除用户成功");
+    }
+
+
+    @Override
+    public R<String> recoverUserByAdmin(String id) {
+        // 权限校验
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        Long userTypeDm = loginUser.getUserTypeDm();
+        UserEntity user = userMapper.selectById(id);
+        UserTypeEntity userTypeAdmin= userTypeMapper.selectById(userTypeDm);
+        if (userTypeDm != 3) {
+            return R.fail("您没有权限");
+        }
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + userTypeAdmin.getTypeName()+loginUser.getUsername() + "恢复用户" + user.getUsername()+"["+id+"]";
+        LogUtil.eventLog(loginUser,logStr,"system", LogRateEnum.WARN.getRate());
+        user.setDeleted(0L);
+        userMapper.updateById(user);
+        return R.ok("恢复用户成功");
+    }
+
+    @Override
+    public R<String> deleteUser(String id) {
+        // 权限校验
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        Long userTypeDm = loginUser.getUserTypeDm();
+        UserEntity user = userMapper.selectById(id);
+        UserTypeEntity userTypeAdmin= userTypeMapper.selectById(userTypeDm);
+        if (userTypeDm <=user.getUserTypeDm()) {
+            return R.fail("您没有权限");
+        }
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + userTypeAdmin.getTypeName()+loginUser.getUsername() + "删除用户" + user.getUsername()+"["+id+"]";
+        LogUtil.eventLog(loginUser,logStr,"system", LogRateEnum.WARN.getRate());
+        user.setDeleted(1L);
+        userMapper.updateById(user);
+        return R.ok("删除用户成功");
+    }
+
+    @Override
+    public R<String> deleteUsersByAdmin(List<String> ids) {
+        // 权限校验
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        Long userTypeDm = loginUser.getUserTypeDm();
+        UserTypeEntity userTypeAdmin = userTypeMapper.selectById(userTypeDm);
+        if (userTypeDm != 3) {
+            return R.fail("您没有权限");
+        }
+        // 批量查询用户（用于日志）
+        List<UserEntity> users = userMapper.selectByIds(ids);
+        // 批量删除
+        String usernameList = users.stream()
+                .map(UserEntity::getUsername)
+                .collect(Collectors.joining("、"));
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + userTypeAdmin.getTypeName() + loginUser.getUsername() + "彻底删除用户" + usernameList + "[" + ids + "]";
+        // 日志记录仍按单个用户写入（保持原逻辑，逐条）
+        users.forEach(user -> LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate()));
+        // 批量删除用户
+        userMapper.deleteByIds(ids);
+        return R.ok("删除用户成功，共删除 " + users.size() + " 个用户");
+    }
+
+    @Override
+    public R<String> recoverUsersByAdmin(List<String> ids) {
+        // 权限校验
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        Long userTypeDm = loginUser.getUserTypeDm();
+        // 权限校验
+        UserTypeEntity userTypeAdmin = userTypeMapper.selectById(userTypeDm);
+        if (userTypeDm != 3) {
+            return R.fail("您没有权限");
+        }
+        // 批量查询用户
+        List<UserEntity> users = userMapper.selectBatchIds(ids);
+        // 批量恢复（deleted = 0）
+        userMapper.update(new LambdaUpdateWrapper<UserEntity>().in(UserEntity::getId, ids).set(UserEntity::getDeleted, 0L));
+        // 记录日志
+        String usernameList = users.stream()
+                .map(UserEntity::getUsername)
+                .collect(Collectors.joining("、"));
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + userTypeAdmin.getTypeName() + loginUser.getUsername() + "恢复用户" + usernameList + "[" + ids + "]";
+        users.forEach(user -> LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate()));
+        return R.ok("恢复用户成功，共恢复 " + users.size() + " 个用户");
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public R<String> deleteUsers(List<String> ids) {
+        // 权限校验（管理员只能删比自己级别低的用户）
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        Long userTypeDm = loginUser.getUserTypeDm();
+        UserTypeEntity userTypeAdmin = userTypeMapper.selectById(userTypeDm);
+        // 批量查询用户
+        List<UserEntity> users = userMapper.selectByIds(ids);
+        // 逐个校验权限：不能删同级或更高级别
+        List<UserEntity> noPermissionList = users.stream()
+                .filter(u -> userTypeDm <= u.getUserTypeDm())
+                .collect(Collectors.toList());
+        if (!noPermissionList.isEmpty()) {
+            String noPermissionNames = noPermissionList.stream()
+                    .map(UserEntity::getUsername)
+                    .collect(Collectors.joining("、"));
+            return R.fail("您没有权限删除用户：[" + noPermissionNames + "]");
+        }
+        // 批量逻辑删除（deleted = 1）
+        userMapper.update(new LambdaUpdateWrapper<UserEntity>().in(UserEntity::getId, ids).set(UserEntity::getDeleted, 1L));
+        // 记录日志
+        String usernameList = users.stream()
+                .map(UserEntity::getUsername)
+                .collect(Collectors.joining("、"));
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + userTypeAdmin.getTypeName() + loginUser.getUsername() + "删除用户" + usernameList + "[" + ids + "]";
+        users.forEach(user -> LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate()));
+        return R.ok("删除用户成功，共删除 " + users.size() + " 个用户");
+    }
+
+    @Override
+    public void updateAvatar(String avatarUrl) {
+        Long id = LoginHelper.getLoginUser().getId();
+        UserEntity user = userMapper.selectById(id);
+        user.setUserPic(avatarUrl);
+        userMapper.updateById(user);
+    }
+
+    @Override
+    public R<String> addSystemAdmin(String id) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        String adminUserName = loginUser.getUsername();
+        Long typeDm = loginUser.getUserTypeDm();
+        if (typeDm < 3) {
+            return R.fail("您没有权限");
+        }
+        UserTypeEntity userTypeAdmin= userTypeMapper.selectById(typeDm);
+        UserEntity user = userMapper.selectById(id);
+        Long userTypeDm = 2L;
+        UserTypeEntity userType= userTypeMapper.selectById(userTypeDm);
+        user.setUserTypeDm(userTypeDm);
+        user.setUserTypeName(userType.getTypeName());
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + userTypeAdmin.getTypeName()+adminUserName + "设置用户" + user.getUsername() + "为系统管理员";
+        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+        userMapper.updateById(user);
+        return R.ok("设置成功");
+    }
+
+    @Override
+    public R<String> removeSystemAdmin(String id) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        String adminUserName = loginUser.getUsername();
+        Long typeDm = loginUser.getUserTypeDm();
+        if (typeDm != 3) {
+            return R.fail("您没有权限");
+        }
+        UserEntity user = userMapper.selectById(id);
+        Long userTypeDm = 1L;
+        UserTypeEntity userTypeAdmin= userTypeMapper.selectById(typeDm);
+        UserTypeEntity userType= userTypeMapper.selectById(userTypeDm);
+        user.setUserTypeDm(userTypeDm);
+        user.setUserTypeName(userType.getTypeName());
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + userTypeAdmin.getTypeName()+adminUserName + "撤销" + user.getUsername() + "的系统管理员身份";
+        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+        userMapper.updateById(user);
+        return R.ok("撤销成功");
+    }
+
+    @Override
+    public R<String> resetLoginFailure(String username) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        String adminUserName = loginUser.getUsername();
+        Long typeDm = loginUser.getUserTypeDm();
+        UserTypeEntity userType = userTypeMapper.selectById(typeDm);
+        if (typeDm < 2) {
+            return R.fail("您没有权限");
+        }
+        // 检查用户是否存在
+        LambdaQueryWrapper<UserEntity> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(UserEntity::getUsername, username);
+        UserEntity user = userMapper.selectOne(lambdaQueryWrapper);
+        if (user == null) {
+            return R.fail("用户不存在");
+        }
+        try {
+            // 1. 重置用户名的锁定
+            String usernameFailKey = "login:fail:" + username;
+            String usernameLockKey = "login:lock:" + username;
+            RedisUtils.deleteObject(usernameFailKey);
+            RedisUtils.deleteObject(usernameLockKey);
+
+            // 2. 如果用户有手机号，也重置手机号的锁定
+            if (StringUtils.hasText(user.getPhone())) {
+                String phoneFailKey = "login:fail:phone:" + user.getPhone();
+                String phoneLockKey = "login:lock:" + user.getPhone();
+                RedisUtils.deleteObject(phoneFailKey);
+                RedisUtils.deleteObject(phoneLockKey);
+            }
+
+            // 记录操作日志
+            String logStr = String.format("[%s]管理员 %s 重置了用户 %s 的登录失败次数（用户名和手机号）",
+                    DateUtils.formatDateTime(new Date()), adminUserName, username);
+            LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+            return R.ok("已成功重置用户 " + username + " 的登录失败次数");
+        } catch (Exception e) {
+            return R.fail("重置用户登录失败次数失败");
+        }
+    }
+
+    @Override
+    public R<String> addUser(AddUserBo bo) {
+        try {
+            LoginUserDO loginUser = LoginHelper.getLoginUser();
+            String adminUserName = loginUser.getUsername();
+            Long typeDm = loginUser.getUserTypeDm();
+            Long userTypeDm = 1L;
+            UserTypeEntity userTypeUser= userTypeMapper.selectById(userTypeDm);
+            if (typeDm < 2) {
+                return R.fail("您没有权限");
+            }
+            LambdaQueryWrapper<UserEntity> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+            lambdaQueryWrapper.eq(UserEntity::getUsername, bo.getUsername());
+            UserEntity user = userMapper.selectOne(lambdaQueryWrapper);
+            if (user != null) {
+                return R.fail("用户已存在");
+            }
+            user = new UserEntity();
+            Date now = new Date();
+            BeanUtils.copyProperties(bo, user);
+            if(bo.getSex()==null){
+                user.setSex(2L);
+            }
+            if (bo.getBirthday() != null) {
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+                String birthdayStr = sdf.format(bo.getBirthday());
+                user.setBirthday(birthdayStr);
+            }
+            user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(bo.getPassword(), org.mindrot.jbcrypt.BCrypt.gensalt()));
+            user.setCreateTime(now);
+            user.setUpdateTime(now);
+            user.setUserTypeDm(userTypeDm);
+            user.setUserTypeName(userTypeUser.getTypeName());
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]管理员 " + adminUserName + "添加用户 " + bo.getUsername();
+            LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.INFO.getRate());
+            userMapper.insert(user);
+            return R.ok("添加用户成功");
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+            return R.fail("添加用户失败");
+        }
+    }
+
+    @Override
+    public R<String> resetUserPassword(String username) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        String adminUserName = loginUser.getUsername();
+        Long typeDm = loginUser.getUserTypeDm();
+        if (typeDm < 2) {
+            return R.fail("您没有权限");
+        }
+        String password = ResetPasswordEnum.PASSWORD.getMsg();
+        LambdaQueryWrapper<UserEntity> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(UserEntity::getUsername, username);
+        UserEntity user = userMapper.selectOne(lambdaQueryWrapper);
+        if (user == null) {
+            return R.fail("用户不存在");
+        }
+        Date now = new Date();
+        user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(password, org.mindrot.jbcrypt.BCrypt.gensalt()));
+        user.setUpdateTime(now);
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]管理员 " + adminUserName + "重置了用户 " + username + " 的密码";
+        LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.WARN.getRate());
+        userMapper.updateById(user);
+        return R.ok("重置用户密码成功");
+    }
+
+     @Override
+    public R<String> disableUser(Long id) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        Long AdminId = loginUser.getId();
+        UserEntity admin = userMapper.selectById(AdminId);
+        UserEntity user = userMapper.selectById(id);
+        if(admin.getUserTypeDm()<= user.getUserTypeDm()){
+            return R.fail("您没有权限");
+        }
+        user.setDisable(1L);
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]"+admin.getUserTypeName() + admin.getUsername() + "禁用了用户 " + user.getUsername();
+        LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.WARN.getRate());
+        userMapper.updateById(user);
+        return R.ok("禁用用户成功");
+    }
+
+    @Override
+    public R<String> cancelDisableUser(Long id) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        Long AdminId = loginUser.getId();
+        UserEntity admin = userMapper.selectById(AdminId);
+        UserEntity user = userMapper.selectById(id);
+        if(admin.getUserTypeDm()<= user.getUserTypeDm()){
+            return R.fail("您没有权限");
+        }
+        user.setDisable(0L);
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]"+admin.getUserTypeName() + admin.getUsername() + "取消禁用了用户 " + user.getUsername();
+        LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.WARN.getRate());
+        userMapper.updateById(user);
+        return R.ok("取消禁用用户成功");
+    }
+
+    @Override
+    public R<String> deleteByPassword(String password, String captcha, String captchaKey, String token) {
+        // 从token中解析用户名
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        String adminUserName = loginUser.getUsername();
+        Long typeDm = loginUser.getUserTypeDm();
+        UserEntity user = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getUsername, adminUserName));
+        if (user == null) {
+            return R.fail("用户不存在");
+        }
+        if (typeDm == 3) {
+            return R.fail("您是超级管理员，不能注销账号！");
+        }
+        if (!org.mindrot.jbcrypt.BCrypt.checkpw(password, user.getPassword())) {
+            return R.fail("密码错误");
+        }
+        String storedCaptcha = RedisUtils.getCacheObject("captcha:" + captchaKey);
+        if (storedCaptcha == null) {
+            return R.fail("验证码已过期");
+        }
+        if (!captcha.equalsIgnoreCase(storedCaptcha)) {
+            return R.fail("验证码错误");
+        }
+        RedisUtils.deleteObject("captcha:" + captchaKey);
+        taskExecutor.execute(() -> {
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + "用户"+adminUserName + "注销账号";
+            LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.WARN.getRate());
+            userMapper.deleteById(user.getId());
+        });
+        return R.ok("注销账户成功");
+    }
+
+    @Override
+    public R<String> deleteByPhone(String phone, String code, String token) {
+        // 从token中解析用户名
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        String adminUserName = loginUser.getUsername();
+        Long typeDmAdmin = loginUser.getUserTypeDm();
+        UserEntity user = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getUsername, adminUserName));
+        if (user == null) {
+            return R.fail("用户不存在");
+        }
+        if (typeDmAdmin == 3) {
+            return R.fail("您是超级管理员，不能注销账号！");
+        }
+        String key = SmsEnum.PREFIX_VERIFICATION_CODE.getMsg() + phone;
+        String storedCode = RedisUtils.getCacheObject(key);
+        if (storedCode == null) {
+            return R.fail("验证码已过期");
+        }
+        if (!code.equals(storedCode)) {
+            // 验证码错误，处理失败计数
+            return R.fail("验证码错误");
+        }
+        RedisUtils.deleteObject(key);
+        taskExecutor.execute(() -> {
+            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + "用户"+adminUserName + "注销账号";
+            LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.WARN.getRate());
+            userMapper.deleteById(user.getId());
+        });
+        return R.ok("注销账户成功");
     }
 }
