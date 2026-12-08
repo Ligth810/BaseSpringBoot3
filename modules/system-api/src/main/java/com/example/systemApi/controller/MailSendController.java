@@ -2,6 +2,7 @@ package com.example.systemApi.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
+import com.example.common.core.utils.BeanCopyUtils;
 import com.example.common.mail.constant.EmailBusinessType;
 import com.example.common.mail.utils.EmailTemplateUtil;
 import com.example.common.mybatisPlus.page.PageParam;
@@ -59,13 +60,15 @@ public class MailSendController {
     @PostMapping("/getLogPage")
     @Operation(summary = "分页查询发送记录")
     public R<Page<MailLogVo>> getLogPage(@Valid @RequestBody MailLogQueryBo bo) {
-        return R.ok(mailLogMapper.selectLogPage(new PageParam().build(), bo));
+        PageParam pageParam= BeanCopyUtils.copy(bo, new PageParam());
+        return R.ok(mailLogMapper.selectLogPage(pageParam.build(), bo));
     }
 
     @PostMapping("/getTemplatePage")
     @Operation(summary = "分页查询邮件模板")
     public R<Page<MailTemplateVo>> getTemplatePage(@Valid @RequestBody MailTemplateQueryBo bo) {
-        return R.ok(mailTemplateMapper.selectTemplatePage(new PageParam().build(), bo));
+        PageParam pageParam= BeanCopyUtils.copy(bo, new PageParam());
+        return R.ok(mailTemplateMapper.selectTemplatePage(pageParam.build(), bo));
     }
 
     @PostMapping("/getTemplateById")
