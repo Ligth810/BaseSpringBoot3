@@ -11,7 +11,7 @@
  Target Server Version : 80043 (8.0.43)
  File Encoding         : 65001
 
- Date: 08/12/2026 23:21:17
+ Date: 09/12/2026 02:17:26
 */
 
 SET NAMES utf8mb4;
@@ -46,28 +46,6 @@ CREATE TABLE `search`  (
   `keyword` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '关键字',
   `menu` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '菜单'
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '搜索历史表' ROW_FORMAT = Dynamic;
-
--- ----------------------------
--- Table structure for sys_mail_account
--- ----------------------------
-DROP TABLE IF EXISTS `sys_mail_account`;
-CREATE TABLE `sys_mail_account`  (
-  `id` bigint NOT NULL COMMENT '主键（雪花ID）',
-  `account_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '账号名称（如：QQ邮箱、163邮箱）',
-  `host` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'SMTP服务器地址',
-  `port` int NOT NULL DEFAULT 465 COMMENT 'SMTP端口',
-  `ssl_enable` tinyint(1) NOT NULL DEFAULT 1 COMMENT '是否启用SSL（0否 1是）',
-  `starttls_enable` tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否启用STARTTLS（0否 1是）',
-  `username` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'SMTP登录用户名（邮箱地址）',
-  `password` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '授权码（SM4加密存储）',
-  `from_address` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '发件人邮箱（RFC-822）',
-  `is_default` tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否默认账号（0否 1是）',
-  `status` tinyint(1) NOT NULL DEFAULT 0 COMMENT '状态（0启用 1停用）',
-  `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
-  `create_time` datetime NOT NULL COMMENT '创建时间',
-  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '邮箱账号表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Table structure for sys_mail_log

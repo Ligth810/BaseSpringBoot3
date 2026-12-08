@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.systemApi.mapper.MailLogMapper">
+
+    <!-- 分页查询邮件发送记录 -->
+    <select id="selectLogPage" resultType="com.example.systemApi.vo.mail.MailLogVo">
+        SELECT
+        id,
+        account_name,
+        to_address,
+        cc_address,
+        bcc_address,
+        subject,
+        content,
+        business_type,
+        template_code,
+        status,
+        error_msg,
+        message_id,
+        send_time,
+        create_time
+        FROM sys_mail_log
+        WHERE 1=1
+        <if test="bo.toAddress != null and bo.toAddress != ''">
+            and to_address like concat('%', #{bo.toAddress}, '%')
+        </if>
+        <if test="bo.businessType != null and bo.businessType != ''">
+            and business_type = #{bo.businessType}
+        </if>
+        <if test="bo.templateCode != null and bo.templateCode != ''">
+            and template_code = #{bo.templateCode}
+        </if>
+        <if test="bo.status != null">
+            and status = #{bo.status}
+        </if>
+        order by send_time desc
+    </select>
+</mapper>
