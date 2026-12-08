@@ -1,15 +1,14 @@
 package com.example.user.bo.user;
 
-import com.fjycxt.common.core.constant.RegexConstants;
+import com.example.common.core.constant.RegexConstants;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
-
 import java.io.Serializable;
 
 @Data
-@Schema(description = "绑定手机号dto")
+@Schema(description = "解绑手机号dto")
 public class UnbindPhoneBo implements Serializable {
 
     private static final long serialVersionUID = -1L;

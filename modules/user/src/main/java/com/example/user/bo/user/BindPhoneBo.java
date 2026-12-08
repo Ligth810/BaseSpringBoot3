@@ -1,7 +1,6 @@
 package com.example.user.bo.user;
 
-
-import com.fjycxt.common.core.constant.RegexConstants;
+import com.example.common.core.constant.RegexConstants;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
