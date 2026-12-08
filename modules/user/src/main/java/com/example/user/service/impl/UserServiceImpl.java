@@ -4,7 +4,6 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.StrUtil;
 import com.example.common.mail.utils.EmailTemplateUtil;
 import cn.hutool.crypto.digest.BCrypt;
-import cn.hutool.extra.mail.MailUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -34,7 +33,6 @@ import org.redisson.api.RBloomFilter;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.BeanUtils;
-import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -104,24 +102,22 @@ public class UserServiceImpl implements UserService {
         if (user != null) {
             return R.fail("用户名已存在");
         }
-        lock.lock();
-        try {
-            Long userTypeDm = 1L;
-            UserTypeEntity userType= userTypeMapper.selectById(userTypeDm);
-            user = new UserEntity();
-            Date now = new Date();
-            BeanUtils.copyProperties(bo, user);
-            user.setUserTypeName(userType.getTypeName());
-            user.setUsername(bo.getUsername());
-            user.setPassword(BCrypt.hashpw(bo.getPassword(), BCrypt.gensalt()));
-            user.setSex(2L);
-            user.setCreateTime(now);
-            user.setUpdateTime(now);
-            user.setUserTypeDm(userTypeDm);
-            userMapper.insert(user);
-        } finally {
-            lock.unlock();
-        }
+        Long userTypeDm = 1L;
+        UserTypeEntity userType= userTypeMapper.selectById(userTypeDm);
+        user = new UserEntity();
+        Date now = new Date();
+        BeanUtils.copyProperties(bo, user);
+        user.setUserTypeName(userType.getTypeName());
+        user.setUsername(bo.getUsername());
+        user.setName("用户"+ DateUtils.dateTimeNow());
+        user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(bo.getPassword(), org.mindrot.jbcrypt.BCrypt.gensalt()));
+        user.setSex(2L);
+        user.setCreateTime(now);
+        user.setUpdateTime(now);
+        user.setUserTypeDm(userTypeDm);
+        String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + bo.getUsername() + "完成用户注册";
+        LogUtil.eventLog(null,logStr,"system", LogRateEnum.INFO.getRate());
+        userMapper.insert(user);
         return R.ok("注册成功");
     }
 
