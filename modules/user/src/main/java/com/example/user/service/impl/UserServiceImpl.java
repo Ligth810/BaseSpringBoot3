@@ -1,7 +1,10 @@
 package com.example.user.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
+import cn.hutool.core.util.StrUtil;
+import com.example.common.mail.utils.EmailTemplateUtil;
 import cn.hutool.crypto.digest.BCrypt;
+import cn.hutool.extra.mail.MailUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -31,6 +34,7 @@ import org.redisson.api.RBloomFilter;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.BeanUtils;
+import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -592,5 +596,197 @@ public class UserServiceImpl implements UserService {
             userMapper.deleteById(user.getId());
         });
         return R.ok("注销账户成功");
+    }
+
+    @Override
+    public R<String> changeEmail(String email, String code) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        Long id = loginUser.getId();
+        String username= loginUser.getUsername();
+        Long typeDm = loginUser.getUserTypeDm();
+        if (StrUtil.isBlank(email) || StrUtil.isBlank(code)) {
+            return R.fail("邮箱或验证码不能为空");
+        }
+        // 查询用户
+        UserEntity user1 = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getEmail, email));
+        if (user1 != null) {
+            return R.fail("邮箱已与其他账号绑定");
+        }
+        String redisKey = EmailTemplateUtil.buildKey(email);
+        String storedCode = RedisUtils.getCacheObject(redisKey);
+        if (StrUtil.isBlank(storedCode)) {
+            return R.fail("验证码已过期或不存在");
+        }
+        if (!code.equals(storedCode)) {
+            return R.fail("验证码不正确");
+        }
+        Date now = new Date();
+        UserEntity user = userMapper.selectById(id);
+        UserTypeEntity userType= userTypeMapper.selectById(typeDm);
+        user.setEmail(email);
+        user.setUpdateTime(now);
+        userMapper.updateById(user);
+        // 验证成功后删除验证码（防止重复使用）
+        RedisUtils.deleteObject(redisKey);
+        String logStr = "[" + DateUtils.formatDateTime(now) + "]" + userType.getTypeName()+username  + "修改了邮箱信息";
+        LogUtil.eventLog(loginUser,logStr,"system", LogRateEnum.INFO.getRate());
+        return R.ok("修改邮箱成功");
+    }
+
+    @Override
+    public R<String> deleteEmail(String email, String code) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        Long id = loginUser.getId();
+        String username= loginUser.getUsername();
+        Long typeDm = loginUser.getUserTypeDm();
+        if (StrUtil.isBlank(email) || StrUtil.isBlank(code)) {
+            return R.fail("邮箱或验证码不能为空");
+        }
+        String redisKey = EmailTemplateUtil.buildKey(email);
+        String storedCode = RedisUtils.getCacheObject(redisKey);
+        if (StrUtil.isBlank(storedCode)) {
+            return R.fail("验证码已过期或不存在");
+        }
+        if (!code.equals(storedCode)) {
+            return R.fail("验证码不正确");
+        }
+
+        Date now = new Date();
+        LambdaUpdateWrapper<UserEntity> updateWrapper = new LambdaUpdateWrapper<>();
+        updateWrapper.eq(UserEntity::getId, id).set(UserEntity::getEmail, null).set(UserEntity::getUpdateTime, now);
+        userMapper.update(null, updateWrapper);
+        UserTypeEntity userType = userTypeMapper.selectById(typeDm);
+
+        // 验证成功后删除验证码
+        RedisUtils.deleteObject(redisKey);
+        String logStr = "[" + DateUtils.formatDateTime(now) + "]" + userType.getTypeName() + username + "解绑了邮箱信息";
+        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+        return R.ok("解绑邮箱成功");
+    }
+
+    @Override
+    public R<String> emailResetPassword(EmailResetPasswordBo bo) {
+        LambdaQueryWrapper<UserEntity> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(UserEntity::getEmail, bo.getEmail());
+        UserEntity user = userMapper.selectOne(lambdaQueryWrapper);
+        if (user == null){
+            return R.fail("该邮箱尚未绑定账号");
+        }
+        String redisKey = EmailTemplateUtil.buildKey(bo.getEmail());
+        String storedCode = RedisUtils.getCacheObject(redisKey);
+        if (StrUtil.isBlank(storedCode)) {
+            return R.fail("验证码已过期或不存在");
+        }
+        if (!bo.getCode().equals(storedCode)) {
+            return R.fail("验证码不正确");
+        }
+        if (!bo.getNewPassword().equals(bo.getConfirmPassword())) {
+            return R.fail("新密码与确认密码不一致");
+        }
+        Date now = new Date();
+        user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(bo.getNewPassword(), org.mindrot.jbcrypt.BCrypt.gensalt()));
+        user.setUpdateTime(now);
+        userMapper.updateById(user);
+        RedisUtils.deleteObject(redisKey);
+        String logStr = "[" + DateUtils.formatDateTime(now) + "]" + user.getUserTypeName() + user.getUsername() + "通过邮箱重置密码";
+        LogUtil.eventLog(LoginHelper.getLoginUser(), logStr, "system", LogRateEnum.WARN.getRate());
+        return R.ok("重置密码成功");
+    }
+
+    @Override
+    public R<String> bindPhone(BindPhoneBo bo) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        UserEntity currentUser = userMapper.selectById(loginUser.getId());
+        // 检查用户是否已经绑定手机号
+        if (currentUser.getPhone() != null && !currentUser.getPhone().isEmpty()) {
+            return R.fail("您已经绑定了手机号");
+        }
+        // 从Redis获取验证码并验证
+        String key = SmsEnum.PREFIX_VERIFICATION_CODE.getMsg() + bo.getPhone();
+        String storedCode = RedisUtils.getCacheObject(key);
+        if (storedCode == null) {
+            return R.fail("验证码已过期，请重新获取");
+        }
+        if (!bo.getCode().equals(storedCode)) {
+            // 验证码错误，可以添加错误计数逻辑
+            return R.fail("验证码错误");
+        }
+        // 验证成功后删除验证码
+        RedisUtils.deleteObject(key);
+        // 检查该手机号是否已被其他账号绑定
+        UserEntity existingUser = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getPhone, bo.getPhone()));
+        if (existingUser != null) {
+            return R.fail("该手机号已被其他账号绑定");
+        }
+        // 更新用户手机号
+        Date now = new Date();
+        currentUser.setPhone(bo.getPhone());
+        currentUser.setUpdateTime(now);
+        userMapper.updateById(currentUser);
+        String logStr = "[" + DateUtils.formatDateTime(now) + "]" + currentUser.getUsername() + "绑定了手机号";
+        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.INFO.getRate());
+        return R.ok("手机号绑定成功");
+    }
+
+    @Override
+    public R<String> unbindPhone(UnbindPhoneBo bo) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        UserEntity currentUser = userMapper.selectById(loginUser.getId());
+        // 检查用户是否已经绑定手机号
+        String boundPhone = currentUser.getPhone();
+        if (boundPhone == null || boundPhone.trim().isEmpty()) {
+            return R.fail("您尚未绑定手机号，无需解绑");
+        }
+        // 从Redis获取验证码并验证
+        String key = SmsEnum.PREFIX_VERIFICATION_CODE.getMsg() + currentUser.getPhone();
+        String storedCode = RedisUtils.getCacheObject(key);
+        if (storedCode == null) {
+            return R.fail("验证码已过期，请重新获取");
+        }
+        if (!bo.getCode().equals(storedCode)) {
+            // 验证码错误，可以添加错误计数逻辑
+            return R.fail("验证码错误");
+        }
+        // 验证成功后删除验证码
+        RedisUtils.deleteObject(key);
+        // 更新用户手机号
+        Date now = new Date();
+        currentUser.setPhone("");
+        currentUser.setUpdateTime(now);
+        userMapper.updateById(currentUser);
+        // 记录操作日志
+        String logStr = "[" + DateUtils.formatDateTime(now) + "]" + currentUser.getUsername() + "解绑了手机号";
+        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+        return R.ok("手机号解绑成功");
+    }
+
+    @Override
+    public R<String> phoneResetPassword(PhoneResetPasswordBo bo) {
+        LambdaQueryWrapper<UserEntity> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(UserEntity::getPhone, bo.getPhone());
+        UserEntity user = userMapper.selectOne(lambdaQueryWrapper);
+        if (user == null){
+            return R.fail("该手机号尚未绑定账号");
+        }
+        String key = SmsEnum.PREFIX_VERIFICATION_CODE.getMsg() + bo.getPhone();
+        String storedCode = RedisUtils.getCacheObject(key);
+        if (storedCode == null) {
+            return R.fail("验证码已过期，请重新获取");
+        }
+        if (!bo.getCode().equals(storedCode)) {
+            // 验证码错误，可以添加错误计数逻辑
+            return R.fail("验证码错误");
+        }
+        if(!bo.getNewPassword().equals(bo.getConfirmPassword())){
+            return R.fail("新密码与确认密码不一致");
+        }
+        Date now = new Date();
+        user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(bo.getNewPassword(), org.mindrot.jbcrypt.BCrypt.gensalt()));
+        user.setUpdateTime(now);
+        userMapper.updateById(user);
+        RedisUtils.deleteObject(key);
+        String logStr = "[" + DateUtils.formatDateTime(now) + "]" + user.getUserTypeName() + user.getUsername() + "通过手机号重置密码";
+        LogUtil.eventLog(LoginHelper.getLoginUser(), logStr, "system", LogRateEnum.WARN.getRate());
+        return R.ok("重置密码成功");
     }
 }

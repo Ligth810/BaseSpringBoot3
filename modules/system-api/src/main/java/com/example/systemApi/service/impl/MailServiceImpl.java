@@ -4,7 +4,7 @@ import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.example.systemApi.bo.mail.SendEmailCodeBo;
 import com.example.systemApi.service.MailService;
-import com.example.systemApi.utils.EmailTemplateUtil;
+import com.example.common.mail.utils.EmailTemplateUtil;
 import com.example.common.core.domain.R;
 import com.example.common.mail.constant.EmailBusinessType;
 import com.example.common.mail.utils.MailUtils;

@@ -17,10 +17,7 @@ import com.example.common.log.enums.BusinessType;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.core.utils.BeanCopyUtils;
-import com.example.user.bo.user.AddUserBo;
-import com.example.user.bo.user.GetUserListBo;
-import com.example.user.bo.user.UpdateInfoBo;
-import com.example.user.bo.user.UserRegisterBo;
+import com.example.user.bo.user.*;
 import com.example.user.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import com.example.user.vo.user.GetUserListVo;
@@ -275,5 +272,41 @@ public class UserController {
                                             @Valid @NotBlank(message = "请输入验证码") String captcha,
                                             @RequestHeader("Authorization") String token) {
         return userService.deleteByPhone(phone, captcha, token);
+    }
+
+    @PostMapping("/changeEmail")
+    @Operation(summary = "修改邮箱", description = "修改邮箱")
+    public R<String> changeEmail(String email, String code) {
+        return userService.changeEmail(email, code);
+    }
+
+    @PostMapping("/deleteEmail")
+    @Operation(summary = "解绑邮箱", description = "解绑邮箱")
+    public R<String> deleteEmail(String email, String code) {
+        return userService.deleteEmail(email, code);
+    }
+
+    @PostMapping("/emailResetPassword")
+    @Operation(summary = "重置密码", description = "重置密码")
+    public R<String> emailResetPassword(@Valid @RequestBody EmailResetPasswordBo bo) {
+        return userService.emailResetPassword(bo);
+    }
+
+    @PostMapping("/bindPhone")
+    @Operation(summary = "绑定手机号")
+    public R<String> bindPhone(@Valid @RequestBody BindPhoneBo bo) {
+        return userService.bindPhone(bo);
+    }
+
+    @PostMapping("/unbindPhone")
+    @Operation(summary = "解绑手机号")
+    public R<String> unbindPhone(@Valid @RequestBody UnbindPhoneBo bo) {
+        return userService.unbindPhone(bo);
+    }
+
+    @PostMapping("/phoneResetPassword")
+    @Operation(summary = "重置密码")
+    public R<String> phoneResetPassword(@Valid @RequestBody PhoneResetPasswordBo bo) {
+        return userService.phoneResetPassword(bo);
     }
 }

@@ -8,4 +8,12 @@
     </parent>
     <groupId>com.example.user</groupId>
     <artifactId>user</artifactId>
+    <dependencies>
+        <dependency>
+            <groupId>com.example.common-mail</groupId>
+            <artifactId>common-mail</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
 </project>

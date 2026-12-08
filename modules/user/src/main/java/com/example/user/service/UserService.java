@@ -214,4 +214,57 @@ public interface UserService {
      * @return R<String>
      */
     R<String> deleteByPhone(String phone, String code, String token);
+
+    /**
+     * 修改邮箱
+     * @param email 邮箱地址
+     * code 验证码
+     * @return R<String>
+     */
+    R<String> changeEmail(String email, String code);
+
+    /**
+     * @description 解绑邮箱
+     * @author 黄家力
+     * @date 2026/2/25 上午8:53
+     * @param  email, code
+     * @return R<String>
+     */
+    R<String> deleteEmail(String email, String code);
+
+    /**
+     * @description 重置密码
+     * @author 黄家力
+     * @date 2026/3/25 下午3:07
+     * @param bo
+     * @return R<String>
+     */
+    R<String> emailResetPassword(EmailResetPasswordBo bo);
+
+    /**
+     * @description 绑定手机号
+     * @author 黄家力
+     * @date 2026/2/25 上午9:05
+     * @param  bo
+     * @return R<String>
+     */
+    R<String> bindPhone(BindPhoneBo bo);
+
+    /**
+     * @description 解绑手机号
+     * @author 黄家力
+     * @date 2026/2/25 上午9:32
+     * @param  bo
+     * @return R<String>
+     */
+    R<String> unbindPhone(UnbindPhoneBo bo);
+
+    /**
+     * @description 重置密码
+     * @author 黄家力
+     * @date 2026/3/25 下午3:07
+     * @param  bo
+     * @return R<String>
+     */
+    R<String> phoneResetPassword(PhoneResetPasswordBo bo);
 }
