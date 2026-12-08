@@ -140,8 +140,10 @@ public class UserServiceImpl implements UserService {
         }
         // 从Sa-Token获取登录用户ID
         LoginUserDO loginUser = LoginHelper.getLoginUser();
-        UserEntity user = new UserEntity();
-        BeanCopyUtils.copy(loginUser,user);
+        UserEntity user = userMapper.selectById(loginUser.getId());
+        if (user == null) {
+            return R.fail(SystemEnums.NOUSER_ERROR.getMsg());
+        }
         // 验证旧密码
         if (!BCrypt.checkpw(oldPassword, user.getPassword())) {
             return R.fail(SystemEnums.OLD_PASSWORD_ERROR.getMsg());
