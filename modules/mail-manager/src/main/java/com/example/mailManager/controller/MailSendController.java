@@ -23,7 +23,7 @@ public class MailSendController {
 
     @PostMapping(value = "/send", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @Operation(summary = "发送邮件", description = "accountId 不传使用默认账号；templateCode 不传使用主题/正文直发；支持多附件")
-    public R<String> send(@RequestPart("bo") @Valid MailSendBo bo,
+    public R<String> send(@RequestBody MailSendBo bo,
                           @RequestPart(value = "files", required = false) MultipartFile[] files) {
         return R.ok("邮件发送成功", mailSendService.send(bo, files));
     }

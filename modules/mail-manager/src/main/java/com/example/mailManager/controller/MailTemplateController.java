@@ -8,6 +8,8 @@ import com.example.mailManager.bo.MailTemplateRenderBo;
 import com.example.mailManager.service.MailTemplateService;
 import com.example.mailManager.vo.MailTemplateVo;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,15 +26,18 @@ public class MailTemplateController {
     @Autowired
     private MailTemplateService mailTemplateService;
 
-    @GetMapping("/page")
+    @PostMapping("/page")
     @Operation(summary = "分页查询邮件模板")
-    public R<Page<MailTemplateVo>> page(MailTemplateQueryBo bo) {
+    public R<Page<MailTemplateVo>> page(@Valid @RequestBody MailTemplateQueryBo bo) {
         return R.ok(mailTemplateService.pageList(bo));
     }
 
-    @GetMapping("/get/{id}")
+    @PostMapping("/get")
     @Operation(summary = "根据ID查询邮件模板")
-    public R<MailTemplateVo> getById(@PathVariable Long id) {
+    @Parameters({
+        @Parameter(name = "id", description = "邮件模板ID", required = true)
+    })
+    public R<MailTemplateVo> getById(Long id) {
         return R.ok(mailTemplateService.getById(id));
     }
 
@@ -42,15 +47,18 @@ public class MailTemplateController {
         return R.ok(mailTemplateService.add(bo));
     }
 
-    @PutMapping("/update")
+    @PostMapping("/update")
     @Operation(summary = "修改邮件模板")
     public R<Boolean> update(@Valid @RequestBody MailTemplateBo bo) {
         return R.ok(mailTemplateService.update(bo));
     }
 
-    @DeleteMapping("/delete")
+    @PostMapping("/delete")
     @Operation(summary = "批量删除邮件模板")
-    public R<Boolean> delete(@RequestParam List<Long> ids) {
+    @Parameters({
+        @Parameter(name = "ids", description = "邮件模板ID列表", required = true, example = "1,2,3")
+    })
+    public R<Boolean> delete(List<Long> ids) {
         return R.ok(mailTemplateService.deleteByIds(ids));
     }
 
