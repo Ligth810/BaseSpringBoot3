@@ -19,7 +19,6 @@
         <module>mcp</module>
         <module>captcha</module>
         <module>base-data</module>
-        <module>mail-manager</module>
     </modules>
 
     <dependencies>

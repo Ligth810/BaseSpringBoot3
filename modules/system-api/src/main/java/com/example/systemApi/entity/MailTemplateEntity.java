@@ -1,4 +1,4 @@
-package com.example.mailManager.entity;
+package com.example.systemApi.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
