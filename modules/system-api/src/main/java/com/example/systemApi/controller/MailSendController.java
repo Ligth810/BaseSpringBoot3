@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
@@ -51,29 +52,20 @@ public class MailSendController {
 
     @PostMapping(value = "/sendJSON", consumes = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "发送邮件（JSON）", description = "templateCode 不传使用主题/正文直发，无附件场景")
-    public R<String> sendJson(@RequestBody MailSendBo bo) {
+    public R<String> sendJson(@Valid @RequestBody MailSendBo bo) {
         return mailSendService.send(bo, null);
     }
 
     @PostMapping("/getLogPage")
     @Operation(summary = "分页查询发送记录")
     public R<Page<MailLogVo>> getLogPage(@Valid @RequestBody MailLogQueryBo bo) {
-        // QueryBo 分页字段为 Integer，PageParam 为 int，new PageParam() 默认值为 0，需手动设置，否则 LIMIT 0 查不到数据
-        PageParam pageParam = new PageParam();
-        pageParam.setPageNum(bo.getPageNum() == null ? PageParam.DEFAULT_PAGE_NUM : bo.getPageNum());
-        pageParam.setPageSize(bo.getPageSize() == null ? 10 : bo.getPageSize());
-        Page<MailLogVo> page = mailLogMapper.selectLogPage(pageParam.build(), bo);
-        return R.ok(page);
+        return R.ok(mailLogMapper.selectLogPage(new PageParam().build(), bo));
     }
 
     @PostMapping("/getTemplatePage")
     @Operation(summary = "分页查询邮件模板")
     public R<Page<MailTemplateVo>> getTemplatePage(@Valid @RequestBody MailTemplateQueryBo bo) {
-        // QueryBo 分页字段为 Integer，PageParam 为 int，new PageParam() 默认值为 0，需手动设置，否则 LIMIT 0 查不到数据
-        PageParam pageParam = new PageParam();
-        pageParam.setPageNum(bo.getPageNum() == null ? PageParam.DEFAULT_PAGE_NUM : bo.getPageNum());
-        pageParam.setPageSize(bo.getPageSize() == null ? 10 : bo.getPageSize());
-        return R.ok(mailTemplateMapper.selectTemplatePage(pageParam.build(), bo));
+        return R.ok(mailTemplateMapper.selectTemplatePage(new PageParam().build(), bo));
     }
 
     @PostMapping("/getTemplateById")
@@ -81,7 +73,7 @@ public class MailSendController {
     @Parameters({
             @Parameter(name = "id", description = "邮件模板ID", required = true)
     })
-    public R<MailTemplateVo> getTemplateById(Long id) {
+    public R<MailTemplateVo> getTemplateById(@Valid @NotNull Long id) {
         return R.ok(mailTemplateMapper.selectVoById(id, MailTemplateVo.class));
     }
 

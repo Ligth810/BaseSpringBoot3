@@ -1,5 +1,6 @@
 package com.example.systemApi.bo.mail;
 
+import com.example.common.mybatisPlus.page.PageParam;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -8,13 +9,7 @@ import lombok.Data;
  */
 @Data
 @Schema(description = "邮件模板分页查询请求参数")
-public class MailTemplateQueryBo {
-
-    @Schema(description = "当前页码")
-    private Integer pageNum = 1;
-
-    @Schema(description = "每页显示记录数")
-    private Integer pageSize = 10;
+public class MailTemplateQueryBo extends PageParam {
 
     @Schema(description = "模板名称（模糊查询）")
     private String templateName;
