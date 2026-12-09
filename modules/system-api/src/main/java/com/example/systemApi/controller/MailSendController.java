@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * 邮件发送接口（新增接口：支持自定义模板选择，使用配置文件默认邮箱，不影响原有 /email/** 功能）
@@ -111,7 +112,7 @@ public class MailSendController {
     @GetMapping("/operations")
     @Operation(summary = "获取邮件操作列表", description = "读取 EmailTemplateUtil 支持的操作名称，直接从常量构建，不落数据库")
     public R<List<String>> getOperations() {
-        List<String> operations = List.of(
+        List<String> operations = Stream.of(
                 EmailBusinessType.USER_REGISTER,
                 EmailBusinessType.USER_LOGIN,
                 EmailBusinessType.RESET_PASSWORD,
@@ -123,7 +124,7 @@ public class MailSendController {
                 EmailBusinessType.SECURITY_OPERATION,
                 EmailBusinessType.TEST,
                 EmailBusinessType.DEFAULT
-        ).stream().map(EmailTemplateUtil::getOperationDescription).toList();
+        ).map(EmailTemplateUtil::getOperationDescription).toList();
         return R.ok(operations);
     }
 }
