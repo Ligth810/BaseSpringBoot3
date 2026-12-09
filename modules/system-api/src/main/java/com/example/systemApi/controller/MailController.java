@@ -2,33 +2,46 @@ package com.example.systemApi.controller;
 
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.extra.mail.MailException;
-import com.example.systemApi.bo.mail.SendEmailCodeBo;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.common.core.utils.BeanCopyUtils;
+import com.example.common.mail.constant.EmailBusinessType;
+import com.example.common.mail.utils.EmailTemplateUtil;
+import com.example.common.mybatisPlus.page.PageParam;
+import com.example.systemApi.bo.mail.*;
+import com.example.systemApi.mapper.SysMailTemplateMapper;
 import com.example.systemApi.service.MailService;
 import com.example.common.mail.utils.MailUtils;
 import com.example.common.core.domain.R;
+import com.example.systemApi.vo.mail.MailTemplateVo;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 @Validated
 @RestController
-@RequestMapping("/email")
+@RequestMapping("/mail")
 @Tag(name = "邮件服务", description = "邮件验证码发送与验证接口")
 public class MailController {
 
     @Autowired
     private MailService mailService;
+
+    @Autowired
+    private SysMailTemplateMapper sysMailTemplateMapper;
 
     @PostMapping("/sendCode")
     @Operation(summary = "发送邮箱验证码", description = "发送邮箱验证码到指定邮箱")
@@ -108,5 +121,81 @@ public class MailController {
             }
         }
         return R.ok("邮件发送成功");
+    }
+
+    @PostMapping(value = "/sendMultipart", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Operation(summary = "发送邮件（multipart）", description = "bo 为 JSON part；templateCode 不传使用主题/正文直发；支持多附件")
+    public R<String> sendMultipart(@RequestPart("bo") MailSendBo bo,
+                                   @RequestPart(value = "files", required = false) MultipartFile[] files) {
+        return mailService.send(bo, files);
+    }
+
+    @PostMapping(value = "/sendJSON", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary = "发送邮件（JSON）", description = "templateCode 不传使用主题/正文直发，无附件场景")
+    public R<String> sendJson(@Valid @RequestBody MailSendBo bo) {
+        return mailService.send(bo, null);
+    }
+
+    @PostMapping("/getTemplatePage")
+    @Operation(summary = "分页查询邮件模板")
+    public R<Page<MailTemplateVo>> getTemplatePage(@Valid @RequestBody MailTemplateQueryBo bo) {
+        PageParam pageParam= BeanCopyUtils.copy(bo, new PageParam());
+        return R.ok(sysMailTemplateMapper.selectTemplatePage(pageParam.build(), bo));
+    }
+
+    @PostMapping("/getTemplateById")
+    @Operation(summary = "根据ID查询邮件模板")
+    @Parameters({
+            @Parameter(name = "id", description = "邮件模板ID", required = true)
+    })
+    public R<MailTemplateVo> getTemplateById(@Valid @NotNull Long id) {
+        return R.ok(sysMailTemplateMapper.selectVoById(id, MailTemplateVo.class));
+    }
+
+    @PostMapping("/addTemplate")
+    @Operation(summary = "新增邮件模板", description = "模板编码唯一，正文支持 ${key} 占位符")
+    public R<String> addTemplate(@Valid @RequestBody MailTemplateBo bo) {
+        return R.ok(mailService.add(bo));
+    }
+
+    @PostMapping("/updateTemplate")
+    @Operation(summary = "修改邮件模板")
+    public R<String> updateTemplate(@Valid @RequestBody MailTemplateBo bo) {
+        return R.ok(mailService.update(bo));
+    }
+
+    @PostMapping("/deleteTemplate")
+    @Operation(summary = "批量删除邮件模板")
+    @Parameters({
+            @Parameter(name = "ids", description = "邮件模板ID列表", required = true, example = "1,2,3")
+    })
+    public R<String> deleteTemplate(@RequestBody List<Long> ids) {
+        sysMailTemplateMapper.deleteByIds(ids);
+        return R.ok("删除成功");
+    }
+
+    @PostMapping("/renderTemplate")
+    @Operation(summary = "模板渲染预览", description = "按占位符参数渲染主题和正文，不发送邮件")
+    public R<String[]> renderTemplate(@Valid @RequestBody MailTemplateRenderBo bo) {
+        return R.ok(mailService.renderByCode(bo.getTemplateCode(), bo.getParams()));
+    }
+
+    @GetMapping("/operations")
+    @Operation(summary = "获取邮件操作列表", description = "读取 EmailTemplateUtil 支持的操作名称，直接从常量构建，不落数据库")
+    public R<List<String>> getOperations() {
+        List<String> operations = Stream.of(
+                EmailBusinessType.USER_REGISTER,
+                EmailBusinessType.USER_LOGIN,
+                EmailBusinessType.RESET_PASSWORD,
+                EmailBusinessType.CHANGE_EMAIL,
+                EmailBusinessType.BIND_EMAIL,
+                EmailBusinessType.UNBIND_EMAIL,
+                EmailBusinessType.PAYMENT_VERIFY,
+                EmailBusinessType.IDENTITY_VERIFY,
+                EmailBusinessType.SECURITY_OPERATION,
+                EmailBusinessType.TEST,
+                EmailBusinessType.DEFAULT
+        ).map(EmailTemplateUtil::getOperationDescription).toList();
+        return R.ok(operations);
     }
 }

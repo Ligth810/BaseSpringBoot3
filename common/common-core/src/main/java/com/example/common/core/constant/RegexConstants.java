@@ -68,4 +68,9 @@ public interface RegexConstants extends RegexPool {
      * 用户名：包含字母、数字或特殊字符，长度为6-10个字符
      */
     String USERNAME = "^[A-Za-z0-9!@#$%^&*()_+\\-=\\[\\]{};:'\",.<>?/]{6,10}$";
+
+    /**
+     * 占位符 ${xxx}
+     */
+    String PLACEHOLDER = "\\$\\{(.+?)}";
 }

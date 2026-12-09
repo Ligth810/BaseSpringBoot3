@@ -3,13 +3,13 @@ package com.example.systemApi.mapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.mybatisPlus.mapper.BaseMapperPlus;
 import com.example.systemApi.bo.mail.MailTemplateQueryBo;
-import com.example.systemApi.entity.MailTemplateEntity;
+import com.example.systemApi.entity.SysMailTemplateEntity;
 import com.example.systemApi.vo.mail.MailTemplateVo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 @Mapper
-public interface MailTemplateMapper extends BaseMapperPlus<MailTemplateMapper, MailTemplateEntity> {
+public interface SysMailTemplateMapper extends BaseMapperPlus<SysMailTemplateMapper, SysMailTemplateEntity> {
 
     /**
      * @description 分页查询邮件模板（动态条件见 MailTemplateMapper.xml）
@@ -24,7 +24,7 @@ public interface MailTemplateMapper extends BaseMapperPlus<MailTemplateMapper, M
      * @param templateCode 模板编码
      * @return MailTemplateEntity
      */
-    MailTemplateEntity selectEnabledByCode(@Param("templateCode") String templateCode);
+    SysMailTemplateEntity selectEnabledByCode(@Param("templateCode") String templateCode);
 
     /**
      * @description 统计模板编码相同的模板数量（excludeId 非空时排除该模板自身）

@@ -18,7 +18,7 @@ import java.util.Date;
 @NoArgsConstructor
 @TableName(value = "sys_mail_template")
 @Schema(description = "邮件模板实体")
-public class MailTemplateEntity implements Serializable {
+public class SysMailTemplateEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

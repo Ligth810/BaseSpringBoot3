@@ -18,7 +18,7 @@ import java.util.Date;
 @NoArgsConstructor
 @TableName(value = "sys_mail_log")
 @Schema(description = "邮件发送记录实体")
-public class MailLogEntity implements Serializable {
+public class SysMailLogEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
