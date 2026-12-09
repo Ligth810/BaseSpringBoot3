@@ -151,7 +151,21 @@ public class MailSendServiceImpl implements MailSendService {
         String subject = render(entity.getSubject(), params);
         String content = render(entity.getContent(), params);
         // 渲染后仍存在占位符说明参数缺失
-        String missing = findPlaceholders(subject + content);
+        String text = subject + content;
+        String missing;
+        if (StringUtils.isBlank(text)) {
+            missing = "";
+        } else {
+            Matcher matcher = PLACEHOLDER_PATTERN.matcher(text);
+            StringBuilder names = new StringBuilder();
+            while (matcher.find()) {
+                if (!names.isEmpty()) {
+                    names.append(",");
+                }
+                names.append(matcher.group(1).trim());
+            }
+            missing = names.toString();
+        }
         if (StringUtils.isNotBlank(missing)) {
             throw new ServiceException("模板参数缺失: " + missing);
         }
@@ -171,23 +185,5 @@ public class MailSendServiceImpl implements MailSendService {
             }
         }
         return text;
-    }
-
-    /**
-     * 查找文本中剩余的占位符参数名，逗号分隔返回
-     */
-    private String findPlaceholders(String text) {
-        if (StringUtils.isBlank(text)) {
-            return "";
-        }
-        Matcher matcher = PLACEHOLDER_PATTERN.matcher(text);
-        StringBuilder names = new StringBuilder();
-        while (matcher.find()) {
-            if (!names.isEmpty()) {
-                names.append(",");
-            }
-            names.append(matcher.group(1).trim());
-        }
-        return names.toString();
     }
 }
