@@ -33,7 +33,7 @@ public class FileUploadController {
         // 上传文件
         String originalFilename= file.getOriginalFilename();
         // 防止文件名重复
-        String fileName = UUID.randomUUID().toString() + originalFilename.substring(originalFilename.lastIndexOf("."));
+        String fileName = UUID.randomUUID() + originalFilename.substring(originalFilename.lastIndexOf("."));
         // 上传到阿里云oss
         String url = AliOssUtil.uploadFile(fileName, file.getInputStream());
         //file.transferTo(new File("C:\\Users\\HJL\\Desktop\\imgs\\"+fileName));
