@@ -43,7 +43,7 @@ public class CaptchaController {
 
     @PostMapping(value = "/picCodeStream")
     @Operation(summary = "图形验证码(流式)")
-    @RateLimiter(time = 10, count = 1, limitType = LimitType.IP)
+    @RateLimiter(time = 1, count = 10, limitType = LimitType.IP)
     public void getCodeStream(HttpServletResponse response) {
         captchaService.picCodeStream(response);
     }
