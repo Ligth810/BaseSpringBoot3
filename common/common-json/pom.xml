@@ -6,7 +6,7 @@
         <artifactId>common</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
-    <groupId>com.example.json</groupId>
+    <groupId>com.example.common-json</groupId>
     <artifactId>common-json</artifactId>
 
     <description>

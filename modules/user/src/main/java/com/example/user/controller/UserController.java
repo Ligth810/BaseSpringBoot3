@@ -81,6 +81,7 @@ public class UserController {
         return R.ok(page);
     }
 
+    @RepeatSubmit
     @PostMapping("/register")
     @Operation(summary = "用户注册")
     @Log(title = "用户注册", businessType = BusinessType.INSERT)
@@ -101,7 +102,6 @@ public class UserController {
 
     @PostMapping("/info")
     @Operation(summary = "获取用户信息")
-    @RepeatSubmit
     @Log(title = "获取用户信息", businessType = BusinessType.OTHER)
     public R<LoginUserDO> getUserInfo() {
         return userService.getUserInfo();
