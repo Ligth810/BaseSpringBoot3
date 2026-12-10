@@ -1,5 +1,8 @@
 package com.example.systemApi.controller;
 
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
+import com.example.common.log.enums.LogRateEnum;
 import com.example.systemApi.service.ChatService;
 import com.example.systemApi.vo.chat.ChatResponse;
 import com.example.common.core.config.properties.DeepSeekProperties;
@@ -43,6 +46,7 @@ public class ChatController {
     @Parameters({
             @Parameter(name = "request", description = "请求参数", required = true)
     })
+    @Log(title = "操作日志", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public ChatResponse generateJson(@Valid @NotBlank(message = "内容不能为空") String request) {
         return chatService.generateJson(request);
     }
