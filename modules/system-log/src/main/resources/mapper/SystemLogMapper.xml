@@ -28,9 +28,6 @@
         SELECT *
         FROM system_log
         <where>
-            <if test="bo.username != null and bo.username != ''">
-                AND username LIKE CONCAT('%', #{bo.username}, '%')
-            </if>
             <if test="bo.userTypeDm != null">
                 AND user_type_dm = #{bo.userTypeDm}
             </if>
@@ -40,23 +37,17 @@
             <if test="bo.businessType != null">
                 AND business_type = #{bo.businessType}
             </if>
-            <if test="bo.operatorType != null">
-                AND operator_type = #{bo.operatorType}
+            <if test="bo.requestMethod != null">
+                AND request_method = #{bo.requestMethod}
             </if>
             <if test="bo.status != null">
                 AND status = #{bo.status}
             </if>
-            <if test="bo.ip != null and bo.ip != ''">
-                AND ip = #{bo.ip}
+            <if test="bo.time != null">
+                AND DATE(time) = DATE(#{bo.time})
             </if>
-            <if test="bo.location != null and bo.location != ''">
-                AND location LIKE CONCAT('%', #{bo.location}, '%')
-            </if>
-            <if test="bo.startTime != null">
-                AND time &gt;= #{bo.startTime}
-            </if>
-            <if test="bo.endTime != null">
-                AND time &lt;= #{bo.endTime}
+            <if test="bo.rate != null and bo.rate != ''">
+                AND rate = #{bo.rate}
             </if>
         </where>
         ORDER BY time DESC
@@ -66,9 +57,6 @@
         SELECT *
         FROM system_log
         <where>
-            <if test="username != null and username != ''">
-                AND username LIKE CONCAT('%', #{username}, '%')
-            </if>
             <if test="userTypeDm != null">
                 AND user_type_dm = #{userTypeDm}
             </if>
@@ -78,23 +66,17 @@
             <if test="businessType != null">
                 AND business_type = #{businessType}
             </if>
-            <if test="operatorType != null">
-                AND operator_type = #{operatorType}
+            <if test="requestMethod != null">
+                AND request_method = #{requestMethod}
             </if>
             <if test="status != null">
                 AND status = #{status}
             </if>
-            <if test="ip != null and ip != ''">
-                AND ip = #{ip}
+            <if test="time != null">
+                AND DATE(time) = DATE(#{time})
             </if>
-            <if test="location != null and location != ''">
-                AND location LIKE CONCAT('%', #{location}, '%')
-            </if>
-            <if test="startTime != null">
-                AND time &gt;= #{startTime}
-            </if>
-            <if test="endTime != null">
-                AND time &lt;= #{endTime}
+            <if test="rate != null and rate != ''">
+                AND rate = #{rate}
             </if>
         </where>
         ORDER BY time DESC
