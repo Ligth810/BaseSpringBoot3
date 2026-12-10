@@ -50,7 +50,7 @@ public class TableController {
     @Parameters({
             @Parameter(name = "sql", description = "SQL语句", required = true)
     })
-    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
+    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public R<Map<String, Object>> getDataBySql(@Valid @NotBlank(message = "SQL语句不能为空") String sql) {
         return tableService.getDataBySql(sql);
     }

@@ -1,5 +1,8 @@
 package com.example.systemApi.controller;
 
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
+import com.example.common.log.enums.LogRateEnum;
 import com.example.systemApi.vo.message.SysMessageBoxVo;
 import com.example.systemApi.service.ISysMessageService;
 import com.example.common.core.domain.R;
@@ -29,6 +32,7 @@ public class SysMessageController{
      */
     @GetMapping("/box")
     @Operation(summary = "查询当前用户消息盒子数据")
+    @Log(title = "消息记录", businessType = BusinessType.SELECT,logRate= LogRateEnum.INFO)
     public R<SysMessageBoxVo> getBox() {
         return R.ok(messageService.queryMessageBox(LoginHelper.getUserId()));
     }

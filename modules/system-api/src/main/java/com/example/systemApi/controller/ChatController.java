@@ -46,7 +46,7 @@ public class ChatController {
     @Parameters({
             @Parameter(name = "request", description = "请求参数", required = true)
     })
-    @Log(title = "操作日志", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
+    @Log(title = "deepseek对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public ChatResponse generateJson(@Valid @NotBlank(message = "内容不能为空") String request) {
         return chatService.generateJson(request);
     }
@@ -56,6 +56,7 @@ public class ChatController {
     @Parameters({
             @Parameter(name = "request", description = "请求参数", required = true)
     })
+    @Log(title = "deepseek对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public String generateMarkdown(@Valid @NotBlank(message = "内容不能为空") String request) {
         return chatService.generateMarkdown(request);
     }
@@ -68,6 +69,7 @@ public class ChatController {
     @Parameters({
             @Parameter(name = "prompt", description = "对话内容", required = true)
     })
+    @Log(title = "deepseek对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public Flux<ServerSentEvent<String>> generateStream(@Valid @NotBlank(message = "内容不能为空") String prompt) {
         return chatService.generateStream(prompt)
                 .map(content -> ServerSentEvent.<String>builder()
@@ -88,6 +90,7 @@ public class ChatController {
     @Parameters({
             @Parameter(name = "prompt", description = "对话内容", required = true)
     })
+    @Log(title = "deepseek对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public Flux<String> generateStreamText(@Valid @NotBlank(message = "内容不能为空") String prompt) {
         return chatService.generateStream(prompt)
                 .map(chunk -> "data: " + chunk + "\n\n")
@@ -97,6 +100,7 @@ public class ChatController {
 
     @PostMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @Operation(summary = "聊天接口")
+    @Log(title = "deepseek对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public Flux<ChatCompletionResponse> chatAdvanced(String prompt) {
         ChatCompletionRequest request = ChatCompletionRequest.builder()
                 .model(deepSeekProperties.getModel())

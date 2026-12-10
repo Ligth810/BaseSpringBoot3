@@ -5,6 +5,9 @@ import com.example.api.service.MessageService;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.PushSourceEnum;
 import com.example.common.core.enums.PushTypeEnum;
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
+import com.example.common.log.enums.LogRateEnum;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +37,7 @@ public class WebSocketController {
      */
     @GetMapping("/send")
     @Operation(summary = "发送消息")
+    @Log(title = "websocket发送消息接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<Void> send(Long userId, String message) {
         PushPayloadDTO payload = PushPayloadDTO.of(
             PushTypeEnum.MESSAGE,

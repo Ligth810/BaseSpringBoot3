@@ -2,6 +2,9 @@ package com.example.systemApi.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.common.core.domain.R;
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
+import com.example.common.log.enums.LogRateEnum;
 import com.example.common.satoken.utils.LoginHelper;
 import com.example.systemApi.entity.SearchEntity;
 import com.example.systemApi.mapper.SearchMapper;
@@ -25,7 +28,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("search")
-@Tag(name = "搜索历史", description = "搜索历史接口")
+@Tag(name = "搜索历史")
 public class SearchController {
 
     @Autowired
@@ -36,6 +39,7 @@ public class SearchController {
     @Parameters({
             @Parameter(name = "id", description = "搜索词id", required = true)
     })
+    @Log(title = "搜索历史", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<Void> deleteSearch(@Valid @NotNull(message = "搜索词id不能为空") Long id) {
         searchMapper.deleteById(id);
         return R.ok("删除成功");
@@ -46,6 +50,7 @@ public class SearchController {
     @Parameters({
             @Parameter(name = "menu", description = "菜单", required = true)
     })
+    @Log(title = "搜索历史", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<Void> deleteSearchByIds(@Valid @NotBlank(message = "菜单不能为空") String menu) {
         Long userId = LoginHelper.getUserId();
         searchMapper.delete(new LambdaQueryWrapper<SearchEntity>()
@@ -60,6 +65,7 @@ public class SearchController {
     @Parameters({
             @Parameter(name = "menu", description = "菜单", required = true)
     })
+    @Log(title = "搜索历史", businessType = BusinessType.SELECT,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public R<List<GetUserSearchVo>> getMySearchList(@Valid @NotBlank(message = "菜单不能为空") String menu) {
         Long userId = LoginHelper.getUserId();
         return R.ok(searchMapper.getMySearchList(userId, menu));

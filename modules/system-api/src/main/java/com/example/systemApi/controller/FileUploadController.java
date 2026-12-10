@@ -2,6 +2,9 @@ package com.example.systemApi.controller;
 
 import com.aliyun.oss.model.OSSObjectSummary;
 import com.example.common.core.domain.R;
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
+import com.example.common.log.enums.LogRateEnum;
 import com.example.common.oss.AliOssUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,11 +27,12 @@ import java.util.UUID;
 @Validated
 @RestController
 @RequestMapping("/upload")
-@Tag(name = "文件上传", description = "文件上传")
+@Tag(name = "文件上传")
 public class FileUploadController {
 
     @PostMapping("/upload")
     @Operation(summary = "上传文件")
+    @Log(title = "文件上传", businessType = BusinessType.UPLOAD,logRate= LogRateEnum.INFO)
     public R<String> upload(@RequestParam("file") MultipartFile file) throws Exception {
         // 上传文件
         String originalFilename= file.getOriginalFilename();
@@ -42,12 +46,14 @@ public class FileUploadController {
 
     @PostMapping("/uploads")
     @Operation(summary = "批量上传文件")
+    @Log(title = "文件上传", businessType = BusinessType.UPLOAD,logRate= LogRateEnum.INFO)
     public List<String> uploads(MultipartFile[] files) throws IOException {
         return AliOssUtil.uploads(files);
     }
 
     @PostMapping("deleteByObjectName")
     @Operation(summary = "根据objectName删除文件")
+    @Log(title = "文件上传", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<String> deleteByObjectName(String objectName) {
         AliOssUtil.delete(objectName);
         return R.ok("删除成功");
@@ -55,6 +61,7 @@ public class FileUploadController {
 
     @PostMapping("deleteByUrl")
     @Operation(summary = "根据url删除文件")
+    @Log(title = "文件上传", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<String> deleteByUrl(String url) throws Exception {
         String objectName = new URI(url).getPath().substring(1);
 //        String objectName = url.substring(url.lastIndexOf("/") + 1);
@@ -64,6 +71,7 @@ public class FileUploadController {
 
     @PostMapping("/deletesByObjectNameList")
     @Operation(summary = "根据objectName删除多个文件")
+    @Log(title = "文件上传", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<String> deletesByObjectNameList(@RequestBody List<String> objectNames) {
         AliOssUtil.deletes(objectNames);
         return R.ok("删除成功,共删除"+objectNames.size()+"个文件");
@@ -71,6 +79,7 @@ public class FileUploadController {
 
     @PostMapping("/deletesByUrlList")
     @Operation(summary = "根据url删除多个文件")
+    @Log(title = "文件上传", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<String> deletesByUrlList(@RequestBody List<String> urls) throws Exception {
         List<String> objectNames = new ArrayList<>();
         for (String url : urls) {
@@ -82,6 +91,7 @@ public class FileUploadController {
 
     @PostMapping("/deletesByUrlListTwoWay")
     @Operation(summary = "根据url删除多个文件")
+    @Log(title = "文件上传", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<String> deletesByUrlListTwoWay(@RequestBody List<String> urls) {
         List<String> keys = urls.stream()
                 .map(url -> {
@@ -99,12 +109,14 @@ public class FileUploadController {
     @PostMapping("filelist")
     @ResponseBody
     @Operation(summary = "查询oss上的所有文件")
+    @Log(title = "文件上传", businessType = BusinessType.SELECT,logRate= LogRateEnum.INFO)
     public List<OSSObjectSummary> list() throws Exception {
         return AliOssUtil.list();
     }
 
     @PostMapping("downloadByObjectName")
     @Operation(summary = "根据objectName下载oss上的文件")
+    @Log(title = "文件上传", businessType = BusinessType.EXPORT,logRate= LogRateEnum.WARN)
     public void downloadByObjectName(String objectName, HttpServletResponse response) throws IOException {
         response.setContentType(MediaType.APPLICATION_OCTET_STREAM_VALUE);
         response.setHeader("Content-Disposition", "attachment; filename=\"" + objectName + "\"");
@@ -117,6 +129,7 @@ public class FileUploadController {
 
     @PostMapping("downloadByObjectNameTwoWay")
     @Operation(summary = "根据objectName下载oss上的文件")
+    @Log(title = "文件上传", businessType = BusinessType.EXPORT,logRate= LogRateEnum.WARN)
     public ResponseEntity<InputStreamResource> downloadByObjectNameTwoWay(String objectName) throws IOException {
         InputStream is = AliOssUtil.exportOssFile(objectName);
         ContentDisposition cd = ContentDisposition.attachment()
@@ -131,6 +144,7 @@ public class FileUploadController {
 
     @PostMapping("downloadByUrl")
     @Operation(summary = "根据url下载oss上的文件")
+    @Log(title = "文件上传", businessType = BusinessType.EXPORT,logRate= LogRateEnum.WARN)
     public void downloadByUrl(String url, HttpServletResponse response) throws IOException, URISyntaxException {
         String objectName = new URI(url).getPath().substring(1);
         response.setContentType(MediaType.APPLICATION_OCTET_STREAM_VALUE);
@@ -144,6 +158,7 @@ public class FileUploadController {
 
     @PostMapping("downloadByUrlTwoWay")
     @Operation(summary = "根据url下载oss上的文件")
+    @Log(title = "文件上传", businessType = BusinessType.EXPORT,logRate= LogRateEnum.WARN)
     public ResponseEntity<InputStreamResource> downloadByUrlTwoWay(String url) throws URISyntaxException {
         String objectName = new URI(url).getPath().substring(1);
         InputStream is = AliOssUtil.exportOssFile(objectName);

@@ -63,7 +63,7 @@ public class SystemLogController {
 
     @PostMapping("/clean")
     @Operation(summary = "清空操作日志记录")
-    @Log(title = "操作日志", businessType = BusinessType.CLEAN,logRate= LogRateEnum.WARN)
+    @Log(title = "操作日志", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<Void> clean() {
         systemLogService.cleanLog();
         return R.ok();

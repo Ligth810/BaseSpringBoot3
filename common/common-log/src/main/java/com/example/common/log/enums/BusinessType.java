@@ -60,12 +60,22 @@ public enum BusinessType {
     FORCE,
 
     /**
-     * 生成代码
+     * 上传
      */
-    GENCODE,
+    UPLOAD,
 
     /**
-     * 清空数据
+     * 验证码
      */
-    CLEAN,
+    CAPTCHA,
+
+    /**
+     * 邮件
+     */
+    MAIL,
+
+    /**
+     * 短信
+     */
+    SMS,
 }

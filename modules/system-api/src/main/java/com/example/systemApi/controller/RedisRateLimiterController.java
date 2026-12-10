@@ -1,6 +1,9 @@
 package com.example.systemApi.controller;
 
 import com.example.common.core.domain.R;
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
+import com.example.common.log.enums.LogRateEnum;
 import com.example.common.ratelimiter.annotation.RateLimiter;
 import com.example.common.ratelimiter.enums.LimitType;
 import io.swagger.v3.oas.annotations.Operation;
@@ -17,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 @RestController
 @RequestMapping("/demo/rateLimiter")
-@Tag(name = "Redis分布式限流样例", description = "Redis分布式限流样例")
+@Tag(name = "Redis分布式限流样例")
 public class RedisRateLimiterController {
 
     /**
@@ -27,6 +30,7 @@ public class RedisRateLimiterController {
     @RateLimiter(count = 2, time = 10)
     @GetMapping("/test")
     @Operation(summary = "测试全局限流")
+    @Log(title = "Redis分布式限流样例", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<String> test(String value) {
         return R.ok(value);
     }
@@ -38,6 +42,7 @@ public class RedisRateLimiterController {
     @RateLimiter(count = 2, time = 10, limitType = LimitType.IP)
     @GetMapping("/testip")
     @Operation(summary = "测试请求IP限流")
+    @Log(title = "Redis分布式限流样例", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<String> testip(String value) {
         return R.ok(value);
     }
@@ -49,6 +54,7 @@ public class RedisRateLimiterController {
     @RateLimiter(count = 2, time = 10, limitType = LimitType.CLUSTER)
     @GetMapping("/testcluster")
     @Operation(summary = "测试集群实例限流")
+    @Log(title = "Redis分布式限流样例", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<String> testcluster(String value) {
         return R.ok(value);
     }
@@ -62,6 +68,7 @@ public class RedisRateLimiterController {
     @RateLimiter(count = 2, time = 10, limitType = LimitType.IP, key = "#value")
     @GetMapping("/testObj")
     @Operation(summary = "测试请求IP限流(key基于参数获取)")
+    @Log(title = "Redis分布式限流样例", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<String> testObj(String value) {
         return R.ok(value);
     }
