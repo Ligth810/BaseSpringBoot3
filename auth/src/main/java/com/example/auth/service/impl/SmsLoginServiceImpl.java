@@ -86,11 +86,10 @@ public class SmsLoginServiceImpl implements SmsLoginService {
         loginUser.setLoginDeviceType(DeviceType.PC);
         LoginHelper.loginByDevice(loginUser, DeviceType.PC);
         // 更新最后登录时间
-        Date now = new Date();
-        user.setLastLoginTime(now);
+        user.setLastLoginTime(DateUtils.getTime());
         userMapper.updateById(user);
         VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
-            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "通过手机号登录系统";
+            String logStr = "[" + DateUtils.getTime() + "]" + loginUser.getUsername() + "通过手机号登录系统";
             LogUtil.eventLog(loginUser, LogTypeEnum.LOGIN.getType(), logStr, LogRateEnum.INFO.getRate());
         });
         scheduledExecutorService.schedule(() -> {

@@ -3,7 +3,6 @@ package com.example.common.satoken.domain;
 import com.example.common.core.enums.DeviceType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import java.util.Date;
 
 @Data
 @Schema(description = "登录用户")
@@ -26,11 +25,11 @@ public class LoginUserDO {
     @Schema(description = "个人介绍")
     private String presentation;
     @Schema(description = "最后登录时间")
-    private Date lastLoginTime;
+    private String lastLoginTime;
     @Schema(description = "创建时间")
-    private Date createTime;
+    private String createTime;
     @Schema(description = "更新时间")
-    private Date updateTime;
+    private String updateTime;
     @Schema(description = "是否禁用，0为否，1为是")
     private Long disable;
     @Schema(description = "用户类型")

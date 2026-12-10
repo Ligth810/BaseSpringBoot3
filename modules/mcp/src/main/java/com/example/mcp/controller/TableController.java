@@ -1,6 +1,9 @@
 package com.example.mcp.controller;
 
 import com.example.common.core.domain.R;
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
+import com.example.common.log.enums.LogRateEnum;
 import com.example.mcp.service.TableService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -27,6 +30,7 @@ public class TableController {
 
     @PostMapping("/getTableNames")
     @Operation(summary = "获取数据库表名称列表")
+    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<List<String>> getTableNames() {
         return tableService.getTableNames();
     }
@@ -36,6 +40,7 @@ public class TableController {
     @Parameters({
             @Parameter(name = "tableName", description = "表名称", required = true)
     })
+    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<List<Map<String, Object>>> getTableInfo(@Valid @NotBlank(message = "表名称不能为空") String tableName) {
         return tableService.getTableInfo(tableName);
     }
@@ -45,6 +50,7 @@ public class TableController {
     @Parameters({
             @Parameter(name = "sql", description = "SQL语句", required = true)
     })
+    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<Map<String, Object>> getDataBySql(@Valid @NotBlank(message = "SQL语句不能为空") String sql) {
         return tableService.getDataBySql(sql);
     }
@@ -54,6 +60,7 @@ public class TableController {
     @Parameters({
             @Parameter(name = "sql", description = "SQL语句", required = true)
     })
+    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.WARN)
     public R<Map<String, Object>> executeUpdateBySql(@Valid @NotBlank(message = "SQL语句不能为空") String sql) {
         return tableService.executeUpdateBySql(sql);
     }

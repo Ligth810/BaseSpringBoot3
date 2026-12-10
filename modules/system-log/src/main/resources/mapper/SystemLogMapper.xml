@@ -28,9 +28,6 @@
         SELECT *
         FROM system_log
         <where>
-            <if test="bo.userId != null and bo.userId != ''">
-                AND user_id = #{bo.userId}
-            </if>
             <if test="bo.username != null and bo.username != ''">
                 AND username LIKE CONCAT('%', #{bo.username}, '%')
             </if>
@@ -69,9 +66,6 @@
         SELECT *
         FROM system_log
         <where>
-            <if test="userId != null and userId != ''">
-                AND user_id = #{userId}
-            </if>
             <if test="username != null and username != ''">
                 AND username LIKE CONCAT('%', #{username}, '%')
             </if>

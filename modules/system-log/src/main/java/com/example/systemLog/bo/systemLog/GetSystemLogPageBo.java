@@ -16,9 +16,6 @@ public class GetSystemLogPageBo extends PageParam implements Serializable {
     @Schema(description = "日志主键")
     private Long id;
 
-    @Schema(description = "用户id")
-    private String userId;
-
     @Schema(description = "用户名")
     private String username;
 

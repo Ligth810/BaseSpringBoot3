@@ -3,6 +3,9 @@ package com.example.captcha.controller;
 import java.util.Map;
 import com.example.captcha.service.LineCaptchaService;
 import com.example.common.core.domain.R;
+import com.example.common.log.annotation.Log;
+import com.example.common.log.enums.BusinessType;
+import com.example.common.log.enums.LogRateEnum;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
@@ -21,12 +24,14 @@ public class LineCaptchaController {
 
     @PostMapping("/base64")
     @Operation(summary = "获取线段干扰验证码（Base64编码方式）")
+    @Log(title = "线段干扰验证码接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<Map<String, String>> getLineCaptchaBase64() {
         return lineCaptchaService.getLineCaptchaBase64();
     }
 
     @PostMapping("/stream")
     @Operation(summary = "获取线段干扰验证码（图片流方式）")
+    @Log(title = "线段干扰验证码接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public void getLineCaptchaStream(HttpServletResponse response) {
         lineCaptchaService.getLineCaptchaStream(response);
     }

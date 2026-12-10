@@ -6,6 +6,7 @@ import com.example.common.core.utils.BeanCopyUtils;
 import com.example.common.excel.utils.ExcelUtil;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
+import com.example.common.log.enums.LogRateEnum;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.systemLog.bo.systemLog.GetSystemLogPageBo;
 import com.example.systemLog.vo.systemLog.SystemLogVo;
@@ -33,7 +34,6 @@ public class SystemLogController {
 
     @PostMapping("/list")
     @Operation(summary = "获取操作日志记录列表")
-    @Log(title = "操作日志", businessType = BusinessType.OTHER)
     public Page<SystemLogVo> list(@RequestBody GetSystemLogPageBo bo) {
         PageParam pageParam = BeanCopyUtils.copy(bo,new PageParam());
         return systemLogService.selectPageLogList(bo, pageParam);
@@ -41,7 +41,7 @@ public class SystemLogController {
 
     @PostMapping("/export")
     @Operation(summary = "导出操作日志记录")
-    @Log(title = "操作日志", businessType = BusinessType.EXPORT)
+    @Log(title = "操作日志", businessType= BusinessType.EXPORT,logRate= LogRateEnum.WARN)
     public void export(@RequestBody GetSystemLogPageBo operLog, HttpServletResponse response) {
         List<SystemLogVo> list = systemLogMapper.selectLogList(operLog);
         ExcelUtil.exportExcel(list, "操作日志", SystemLogVo.class, response);
@@ -49,21 +49,21 @@ public class SystemLogController {
 
     @PostMapping("/{operIds}")
     @Operation(summary = "删除操作日志记录")
-    @Log(title = "操作日志", businessType = BusinessType.DELETE)
+    @Log(title = "操作日志", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<Void> remove(@PathVariable @RequestBody Long[] operIds) {
         return R.ok(systemLogService.deleteLogByIds(operIds));
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "获取操作日志记录详情")
-    @Log(title = "操作日志", businessType = BusinessType.OTHER)
+    @Log(title = "操作日志", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<SystemLogVo> detail(@PathVariable Long id) {
         return systemLogService.selectLogById(id);
     }
 
     @PostMapping("/clean")
     @Operation(summary = "清空操作日志记录")
-    @Log(title = "操作日志", businessType = BusinessType.CLEAN)
+    @Log(title = "操作日志", businessType = BusinessType.CLEAN,logRate= LogRateEnum.WARN)
     public R<Void> clean() {
         systemLogService.cleanLog();
         return R.ok();

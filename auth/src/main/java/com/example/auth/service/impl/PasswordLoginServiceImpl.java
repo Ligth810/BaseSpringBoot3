@@ -79,10 +79,10 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         // 登录成功，设置登录用户信息
         LoginHelper.loginByDevice(loginUser, DeviceType.PC);
         // 更新最后登录时间
-        user.setLastLoginTime(new Date());
+        user.setLastLoginTime(DateUtils.getTime());
         userMapper.updateById(user);
         VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
-            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "通过账密登录系统";
+            String logStr = "[" + DateUtils.getTime() + "]" + loginUser.getUsername() + "通过账密登录系统";
             LogUtil.eventLog(loginUser, LogTypeEnum.LOGIN.getType(), logStr, LogRateEnum.INFO.getRate());
         });
         scheduledExecutorService.schedule(() -> {
@@ -144,10 +144,10 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         PasswordLoginUtil.clearLoginFailureCount(bo.getUsername());
         LoginHelper.loginByDevice(loginUser, DeviceType.PC);
         // 更新最后登录时间
-        user.setLastLoginTime(new Date());
+        user.setLastLoginTime(DateUtils.getTime());
         userMapper.updateById(user);
         VirtualThreadUtils.virtualThreadExecutors().execute(() -> {
-            String logStr = "[" + DateUtils.formatDateTime(new Date()) + "]" + loginUser.getUsername() + "通过账密登录系统";
+            String logStr = "[" + DateUtils.getTime() + "]" + loginUser.getUsername() + "通过账密登录系统";
             LogUtil.eventLog(loginUser, LogTypeEnum.LOGIN.getType(), logStr, LogRateEnum.INFO.getRate());
         });
         scheduledExecutorService.schedule(() -> {

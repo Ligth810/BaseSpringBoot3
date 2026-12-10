@@ -68,18 +68,18 @@ public class UserEntity implements Serializable {
     /**
      * 最后登录时间
      */
-    @Schema(description = "最后登录时间",name="lastLoginTime",implementation = Date.class)
-    private Date lastLoginTime;
+    @Schema(description = "最后登录时间",name="lastLoginTime",implementation = String.class)
+    private String lastLoginTime;
     /**
      * 创建时间
      */
-    @Schema(description = "创建时间",name="createTime",implementation = Date.class)
-    private Date createTime;
+    @Schema(description = "创建时间",name="createTime",implementation = String.class)
+    private String createTime;
     /**
      * 更新时间
      */
-    @Schema(description = "更新时间",name="updateTime",implementation = Date.class)
-    private Date updateTime;
+    @Schema(description = "更新时间",name="updateTime",implementation = String.class)
+    private String updateTime;
     /**
      * 是否禁用，0为否，1为是
      */
