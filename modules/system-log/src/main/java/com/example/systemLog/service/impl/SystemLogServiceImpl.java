@@ -52,11 +52,6 @@ public class SystemLogServiceImpl implements SystemLogService {
     }
 
     @Override
-    public int deleteLogByIds(Long[] operIds) {
-        return baseMapper.deleteBatchIds(Arrays.asList(operIds));
-    }
-
-    @Override
     public R<SystemLogVo> selectLogById(Long id) {
         SystemLogEntity systemLogEntity = baseMapper.selectById(id);
         if (systemLogEntity == null) {
@@ -65,10 +60,5 @@ public class SystemLogServiceImpl implements SystemLogService {
         SystemLogVo systemLogVo = new SystemLogVo();
         BeanCopyUtils.copy(systemLogEntity, systemLogVo);
         return R.ok(systemLogVo);
-    }
-
-    @Override
-    public void cleanLog() {
-        baseMapper.delete(new LambdaQueryWrapper<>());
     }
 }

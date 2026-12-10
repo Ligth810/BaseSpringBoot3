@@ -1,5 +1,6 @@
 package com.example.systemLog.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
 import com.example.common.excel.utils.ExcelUtil;
@@ -15,8 +16,12 @@ import com.example.systemLog.vo.systemLog.SystemLogVo;
 import com.example.systemLog.service.SystemLogService;
 import com.example.systemLog.mapper.SystemLogMapper;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -52,17 +57,23 @@ public class SystemLogController {
         ExcelUtil.exportExcel(data, "操作日志", SystemLogVo.class, response);
     }
 
-    @PostMapping("/{operIds}")
+    @PostMapping("/removeSystemLog")
     @Operation(summary = "删除系统日志记录")
     @Log(title = "系统日志", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
-    public R<Void> remove(@PathVariable @RequestBody Long[] operIds) {
-        return R.ok(systemLogService.deleteLogByIds(operIds));
+    @Parameters({
+            @Parameter(name = "operIds", description = "要删除的操作日志记录id列表", required = true)
+    })
+    public R<Void> remove(@Valid @NotNull(message = "请选择要删除的操作日志记录") List<Long> operIds) {
+        return R.ok(systemLogMapper.deleteByIds(operIds));
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/getLogInfoById")
     @Operation(summary = "获取系统日志记录详情")
     @Log(title = "系统日志", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
-    public R<SystemLogVo> detail(@PathVariable Long id) {
+    @Parameters({
+            @Parameter(name = "id", description = "操作日志记录id", required = true)
+    })
+    public R<SystemLogVo> detail(Long id) {
         return systemLogService.selectLogById(id);
     }
 
@@ -70,7 +81,7 @@ public class SystemLogController {
     @Operation(summary = "清空系统日志记录")
     @Log(title = "系统日志", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<Void> clean() {
-        systemLogService.cleanLog();
+        systemLogMapper.delete(new LambdaQueryWrapper<>());
         return R.ok();
     }
 

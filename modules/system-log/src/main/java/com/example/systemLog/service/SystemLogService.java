@@ -9,44 +9,28 @@ import com.example.systemLog.vo.systemLog.SystemLogVo;
 public interface SystemLogService {
 
     /**
-     * @description 查询操作日志分页列表
+     * @description 查询系统日志分页列表
      * @author 黄家力
      * @date 2026/8/29 02:17
-     * @param bo 操作日志查询对象
+     * @param bo 系统日志查询对象
      * @return Page<SystemLogVo>
      */
     Page<SystemLogVo> getSystemLogPage(GetSystemLogPageBo bo);
 
     /**
-     * @description 新增操作日志
+     * @description 新增系统日志
      * @author 黄家力
      * @date 2026/8/29 02:18
-     * @param bo 操作日志对象
+     * @param bo 系统日志对象
      */
     void insertLog(SystemLogBo bo);
 
     /**
-     * @description 批量删除系统操作日志
-     * @author 黄家力
-     * @date 2026/8/29 02:28
-     * @param operIds 操作日志ID数组
-     * @return 影响行数
-     */
-    int deleteLogByIds(Long[] operIds);
-
-    /**
-     * @description 查询操作日志详细
+     * @description 查询系统日志详细
      * @author 黄家力
      * @date 2026/8/29 02:29
-     * @param id 操作日志ID
-     * @return 操作日志对象
+     * @param id 系统日志ID
+     * @return 系统日志对象
      */
     R<SystemLogVo> selectLogById(Long id);
-
-    /**
-     * @description 清空操作日志
-     * @author 黄家力
-     * @date 2026/8/29 02:27
-     */
-    void cleanLog();
 }

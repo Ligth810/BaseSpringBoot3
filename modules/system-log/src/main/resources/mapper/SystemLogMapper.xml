@@ -53,7 +53,7 @@
             <if test="bo.status != null and bo.status != ''">
                 AND status = #{bo.status}
             </if>
-            <if test="bo.time != null and bo.time != ''">
+            <if test="bo.time != null">
                 AND DATE(time) = DATE(#{bo.time})
             </if>
             <if test="bo.rate != null and bo.rate != ''">
