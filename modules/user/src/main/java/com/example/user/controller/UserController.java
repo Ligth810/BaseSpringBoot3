@@ -1,24 +1,15 @@
 package com.example.user.controller;
 
 import cn.dev33.satoken.stp.StpUtil;
-import cn.hutool.core.date.DatePattern;
-import cn.hutool.core.date.DateUtil;
-import com.alibaba.excel.EasyExcel;
-import com.alibaba.excel.support.ExcelTypeEnum;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.MsgEnum;
-import com.example.common.core.utils.ServletUtils;
 import com.example.common.excel.utils.ExcelUtil;
-import com.example.common.file.FileUtils;
 import com.example.common.idempotent.annotation.RepeatSubmit;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.common.log.enums.LogRateEnum;
-import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.satoken.domain.LoginUserDO;
-import com.example.common.core.utils.BeanCopyUtils;
 import com.example.user.bo.user.*;
 import com.example.user.mapper.UserMapper;
 import com.example.user.vo.user.GetUserByIdVo;
@@ -37,7 +28,6 @@ import org.hibernate.validator.constraints.URL;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import java.util.Date;
 import java.util.List;
 
 @Validated
@@ -71,9 +61,8 @@ public class UserController {
     @PostMapping("/getUserRecycleList")
     @Operation(summary = "获取用户回收站列表")
     @Log(title = "用户管理", businessType = BusinessType.SELECT,logRate= LogRateEnum.INFO,isSaveResponseData = false)
-    public R<IPage<GetUserListVo>> getUserRecycleList(@Valid @RequestBody GetUserListBo bo) {
-        PageParam pageParam= BeanCopyUtils.copy(bo, new PageParam());
-        IPage<GetUserListVo> page = userService.getUserRecycleList(pageParam, bo);
+    public R<Page<GetUserListVo>> getUserRecycleList(@Valid @RequestBody GetUserListBo bo) {
+        Page<GetUserListVo> page = userService.getUserRecycleList(bo);
         return R.ok(page);
     }
 

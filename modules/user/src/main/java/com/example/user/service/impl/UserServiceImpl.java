@@ -14,7 +14,6 @@ import com.example.common.log.enums.LogRateEnum;
 import com.example.common.log.util.LogUtil;
 import com.example.common.redis.bloomFilter.BloomFilterEnums;
 import com.example.common.core.domain.R;
-import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.satoken.utils.LoginHelper;
@@ -72,9 +71,9 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Page<GetUserListVo> getUserRecycleList(PageParam pageParam, GetUserListBo bo) {
+    public Page<GetUserListVo> getUserRecycleList(GetUserListBo bo) {
         // 获取分页数据
-        return userMapper.getUserRecycleList(pageParam.build(), bo);
+        return userMapper.getUserRecycleList(bo.build(), bo);
     }
 
     @Override

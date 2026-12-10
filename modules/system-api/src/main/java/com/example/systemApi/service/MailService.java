@@ -5,7 +5,6 @@ import com.example.systemApi.bo.mail.MailSendBo;
 import com.example.systemApi.bo.mail.MailTemplateBo;
 import com.example.systemApi.bo.mail.SendEmailCodeBo;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.util.Map;
 
 /**

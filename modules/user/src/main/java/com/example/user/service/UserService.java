@@ -27,7 +27,7 @@ public interface UserService {
      * @param bo
      * @return GetUserListVo
      */
-    Page<GetUserListVo> getUserRecycleList(PageParam pageParam, GetUserListBo bo);
+    Page<GetUserListVo> getUserRecycleList(GetUserListBo bo);
 
     /**
      * @description 注册

@@ -3,13 +3,11 @@ package com.example.systemApi.controller;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.extra.mail.MailException;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.example.common.core.utils.BeanCopyUtils;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.common.log.enums.LogRateEnum;
 import com.example.common.mail.constant.EmailBusinessType;
 import com.example.common.mail.utils.EmailTemplateUtil;
-import com.example.common.mybatisPlus.page.PageParam;
 import com.example.systemApi.bo.mail.*;
 import com.example.systemApi.mapper.SysMailTemplateMapper;
 import com.example.systemApi.service.MailService;
@@ -150,8 +148,7 @@ public class MailController {
     @Operation(summary = "分页查询邮件模板")
     @Log(title = "邮件服务", businessType = BusinessType.SELECT,logRate= LogRateEnum.INFO)
     public R<Page<MailTemplateVo>> getTemplatePage(@Valid @RequestBody MailTemplateQueryBo bo) {
-        PageParam pageParam= BeanCopyUtils.copy(bo, new PageParam());
-        return R.ok(sysMailTemplateMapper.selectTemplatePage(pageParam.build(), bo));
+        return R.ok(sysMailTemplateMapper.selectTemplatePage(bo.build(), bo));
     }
 
     @PostMapping("/getTemplateById")
