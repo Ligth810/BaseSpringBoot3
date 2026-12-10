@@ -64,20 +64,11 @@ public class UserServiceImpl implements UserService {
     private final ReentrantLock lock = new ReentrantLock(); //传入true表示公平锁
 
     @Override
-    public Page<GetUserListVo> getUserList(PageParam pageParam, GetUserListBo bo) {
-        // 创建分页对象
-        Long userId = LoginHelper.getUserId();
-        String keyword = bo.getKeyword();
-        if(pageParam == null){
-            List<GetUserListVo> list= userMapper.getUserList(bo);
-            Page<GetUserListVo> page = new Page<>();
-            page.setRecords(list);
-            return page;
-        }
+    public Page<GetUserListVo> getUserList(GetUserListBo bo) {
         // 插入搜索记录
-        searchApiService.insertSearch(userId, keyword, SearchEnum.USER.getMsg());
+        searchApiService.insertSearch(LoginHelper.getUserId(), bo.getKeyword(), SearchEnum.USER.getMsg());
         // 获取分页数据
-        return userMapper.getUserList(pageParam.build(), bo);
+        return userMapper.getUserList(bo.build(), bo);
     }
 
     @Override

@@ -6,8 +6,8 @@ import com.example.systemLog.entity.SystemLogEntity;
 import com.example.systemLog.bo.systemLog.GetSystemLogPageBo;
 import com.example.systemLog.vo.systemLog.SystemLogVo;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
-
 import java.util.List;
 
 @Mapper
@@ -20,7 +20,7 @@ public interface SystemLogMapper extends BaseMapperPlus<SystemLogMapper, SystemL
      * @param bo
      * @return Page<LogVo>
      */
-    Page<SystemLogVo> selectLogPage(Page<SystemLogVo> page, GetSystemLogPageBo bo);
+    Page<SystemLogVo> getSystemLogPage(Page<SystemLogVo> page, @Param("bo") GetSystemLogPageBo bo, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
 
     /**
      * @description 查询操作日志记录表列表
@@ -29,7 +29,7 @@ public interface SystemLogMapper extends BaseMapperPlus<SystemLogMapper, SystemL
      * @param bo
      * @return List<SystemLogVo>
      */
-    List<SystemLogVo> selectLogList(GetSystemLogPageBo bo);
+    List<SystemLogVo> getSystemLogPage(@Param("bo") GetSystemLogPageBo bo, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
 
     /**
      * @description 获取所有模块名

@@ -2,12 +2,12 @@ package com.example.systemLog.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
-import com.example.common.core.utils.BeanCopyUtils;
 import com.example.common.excel.utils.ExcelUtil;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.common.log.enums.LogRateEnum;
-import com.example.common.mybatisPlus.page.PageParam;
+import com.example.common.satoken.domain.LoginUserDO;
+import com.example.common.satoken.utils.LoginHelper;
 import com.example.systemLog.bo.systemLog.GetSystemLogPageBo;
 import com.example.systemLog.vo.systemLog.BusinessTypeVO;
 import com.example.systemLog.vo.systemLog.StatusVo;
@@ -20,14 +20,13 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.ArrayList;
 import java.util.List;
 
 @Validated
 @RestController
-@RequestMapping("log")
-@Tag(name = "操作日志")
+@RequestMapping("/systemLog")
+@Tag(name = "系统日志")
 public class SystemLogController {
 
     @Autowired
@@ -36,38 +35,40 @@ public class SystemLogController {
     @Autowired
     private SystemLogMapper systemLogMapper;
 
-    @PostMapping("/list")
-    @Operation(summary = "获取操作日志记录列表")
-    public Page<SystemLogVo> list(@RequestBody GetSystemLogPageBo bo) {
-        PageParam pageParam = BeanCopyUtils.copy(bo,new PageParam());
-        return systemLogService.selectPageLogList(bo, pageParam);
+    @PostMapping("/getSystemLogPage")
+    @Operation(summary = "获取系统日志记录列表")
+    public Page<SystemLogVo> getSystemLogPage(@RequestBody GetSystemLogPageBo bo) {
+        return systemLogService.getSystemLogPage(bo);
     }
 
     @PostMapping("/export")
-    @Operation(summary = "导出操作日志记录")
-    @Log(title = "操作日志", businessType= BusinessType.EXPORT,logRate= LogRateEnum.WARN)
+    @Operation(summary = "导出系统日志记录")
+    @Log(title = "系统日志", businessType= BusinessType.EXPORT,logRate= LogRateEnum.WARN)
     public void export(@RequestBody GetSystemLogPageBo operLog, HttpServletResponse response) {
-        List<SystemLogVo> list = systemLogMapper.selectLogList(operLog);
-        ExcelUtil.exportExcel(list, "操作日志", SystemLogVo.class, response);
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        String username = loginUser.getUsername();
+        Long userTypeDm = loginUser.getUserTypeDm();
+        List<SystemLogVo> data = systemLogMapper.getSystemLogPage(operLog, username, userTypeDm);
+        ExcelUtil.exportExcel(data, "操作日志", SystemLogVo.class, response);
     }
 
     @PostMapping("/{operIds}")
-    @Operation(summary = "删除操作日志记录")
-    @Log(title = "操作日志", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
+    @Operation(summary = "删除系统日志记录")
+    @Log(title = "系统日志", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<Void> remove(@PathVariable @RequestBody Long[] operIds) {
         return R.ok(systemLogService.deleteLogByIds(operIds));
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "获取操作日志记录详情")
-    @Log(title = "操作日志", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
+    @Operation(summary = "获取系统日志记录详情")
+    @Log(title = "系统日志", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<SystemLogVo> detail(@PathVariable Long id) {
         return systemLogService.selectLogById(id);
     }
 
     @PostMapping("/clean")
-    @Operation(summary = "清空操作日志记录")
-    @Log(title = "操作日志", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
+    @Operation(summary = "清空系统日志记录")
+    @Log(title = "系统日志", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
     public R<Void> clean() {
         systemLogService.cleanLog();
         return R.ok();

@@ -18,7 +18,7 @@ public interface UserService {
      * @param bo
      * @return vo
      */
-    Page<GetUserListVo> getUserList(PageParam pageParam, GetUserListBo bo);
+    Page<GetUserListVo> getUserList(GetUserListBo bo);
 
     /**
      * @description 获取用户回收站列表

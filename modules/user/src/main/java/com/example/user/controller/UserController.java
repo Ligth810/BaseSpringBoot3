@@ -10,6 +10,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.MsgEnum;
 import com.example.common.core.utils.ServletUtils;
+import com.example.common.excel.utils.ExcelUtil;
 import com.example.common.file.FileUtils;
 import com.example.common.idempotent.annotation.RepeatSubmit;
 import com.example.common.log.annotation.Log;
@@ -19,6 +20,7 @@ import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.core.utils.BeanCopyUtils;
 import com.example.user.bo.user.*;
+import com.example.user.mapper.UserMapper;
 import com.example.user.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import com.example.user.vo.user.GetUserListVo;
@@ -47,34 +49,23 @@ public class UserController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private UserMapper userMapper;
+
     @PostMapping("/getUserList")
     @Operation(summary = "获取用户列表")
     @Log(title = "用户管理", businessType = BusinessType.SELECT,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public R<Page<GetUserListVo>> getUserList(@Valid @RequestBody GetUserListBo bo) {
-        PageParam pageParam= BeanCopyUtils.copy(bo, new PageParam());
-        Page<GetUserListVo> page = userService.getUserList(pageParam, bo);
+        Page<GetUserListVo> page = userService.getUserList(bo);
         return R.ok(page);
     }
 
     @PostMapping("/exportUserList")
     @Operation(summary = "导出用户列表")
     @Log(title = "用户管理", businessType = BusinessType.EXPORT,logRate= LogRateEnum.INFO,isSaveResponseData = false)
-    public void exportUserList(@Valid @RequestBody GetUserListBo bo) {
-        Page<GetUserListVo> page = userService.getUserList(null, bo);
-        List<GetUserListVo> data = page.getRecords();
-        try {
-            final HttpServletResponse response = ServletUtils.getResponse();
-            FileUtils.setAttachmentResponseHeader(response, "用户列表" + DateUtil.format(new Date(), DatePattern.PURE_DATETIME_PATTERN) + ".csv");
-            EasyExcel.write(response.getOutputStream(), GetUserListVo.class)
-                    .excelType(ExcelTypeEnum.CSV)
-                    //一定要设置true，否则写入结束时不会自动关闭文件流
-                    .autoCloseStream(true)
-                    .sheet("Sheet1")
-                    .doWrite(data);
-        }catch (Exception e){
-            e.printStackTrace();
-            R.fail("导出失败",e.getMessage());
-        }
+    public void exportUserList(@Valid @RequestBody GetUserListBo bo, HttpServletResponse response) {
+        List<GetUserListVo> data = userMapper.getUserList(bo);
+        ExcelUtil.exportExcel(data, "用户列表", GetUserListVo.class, response);
     }
 
     @PostMapping("/getUserRecycleList")

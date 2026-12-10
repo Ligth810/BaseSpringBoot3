@@ -24,59 +24,40 @@
         <result property="rate" column="rate" jdbcType="VARCHAR"/>
     </resultMap>
 
-    <select id="selectLogPage" resultType="com.example.systemLog.vo.systemLog.SystemLogVo">
+    <select id="getSystemLogPage" resultType="com.example.systemLog.vo.systemLog.SystemLogVo">
         SELECT *
         FROM system_log
         <where>
-            <if test="bo.userTypeDm != null">
+            <if test="username != null and username != ''">
+                <choose>
+                    <when test="userTypeDm == 1">
+                        and username = #{username}
+                    </when>
+                    <when test="userTypeDm == 2">
+                        and (username = #{username} or user_type_dm = 1)
+                    </when>
+                </choose>
+            </if>
+            <if test="bo.userTypeDm != null and bo.userTypeDm != ''">
                 AND user_type_dm = #{bo.userTypeDm}
             </if>
             <if test="bo.title != null and bo.title != ''">
                 AND title LIKE CONCAT('%', #{bo.title}, '%')
             </if>
-            <if test="bo.businessType != null">
+            <if test="bo.businessType != null and bo.businessType != ''">
                 AND business_type = #{bo.businessType}
             </if>
-            <if test="bo.requestMethod != null">
+            <if test="bo.requestMethod != null and bo.requestMethod != ''">
                 AND request_method = #{bo.requestMethod}
             </if>
-            <if test="bo.status != null">
+            <if test="bo.status != null and bo.status != ''">
                 AND status = #{bo.status}
             </if>
-            <if test="bo.time != null">
+            <if test="bo.time != null and bo.time != ''">
                 AND DATE(time) = DATE(#{bo.time})
             </if>
             <if test="bo.rate != null and bo.rate != ''">
                 AND rate = #{bo.rate}
-            </if>
-        </where>
-        ORDER BY time DESC
-    </select>
-
-    <select id="selectLogList" resultType="com.example.systemLog.vo.systemLog.SystemLogVo">
-        SELECT *
-        FROM system_log
-        <where>
-            <if test="userTypeDm != null">
-                AND user_type_dm = #{userTypeDm}
-            </if>
-            <if test="title != null and title != ''">
-                AND title LIKE CONCAT('%', #{title}, '%')
-            </if>
-            <if test="businessType != null">
-                AND business_type = #{businessType}
-            </if>
-            <if test="requestMethod != null">
-                AND request_method = #{requestMethod}
-            </if>
-            <if test="status != null">
-                AND status = #{status}
-            </if>
-            <if test="time != null">
-                AND DATE(time) = DATE(#{time})
-            </if>
-            <if test="rate != null and rate != ''">
-                AND rate = #{rate}
             </if>
         </where>
         ORDER BY time DESC

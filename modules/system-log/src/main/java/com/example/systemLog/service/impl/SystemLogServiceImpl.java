@@ -7,7 +7,8 @@ import com.example.common.core.utils.BeanCopyUtils;
 import com.example.common.core.utils.MapstructUtils;
 import com.example.common.core.utils.ip.AddressUtils;
 import com.example.common.log.domain.SystemLog;
-import com.example.common.mybatisPlus.page.PageParam;
+import com.example.common.satoken.domain.LoginUserDO;
+import com.example.common.satoken.utils.LoginHelper;
 import com.example.systemLog.mapper.SystemLogMapper;
 import com.example.systemLog.entity.SystemLogEntity;
 import com.example.systemLog.bo.systemLog.GetSystemLogPageBo;
@@ -43,8 +44,11 @@ public class SystemLogServiceImpl implements SystemLogService {
     }
 
     @Override
-    public Page<SystemLogVo> selectPageLogList(GetSystemLogPageBo bo, PageParam pageParam) {
-        return baseMapper.selectLogPage(pageParam.build(), bo);
+    public Page<SystemLogVo> getSystemLogPage(GetSystemLogPageBo bo) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        String username = loginUser.getUsername();
+        Long userTypeDm = loginUser.getUserTypeDm();
+        return baseMapper.getSystemLogPage(bo.build(), bo, username, userTypeDm);
     }
 
     @Override

@@ -7,6 +7,7 @@ import com.example.systemLog.bo.eventLog.GetEventLogPageListBo;
 import com.example.systemLog.vo.eventLog.GetEventLogPageListVo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import java.util.List;
 
 @Mapper
 public interface EventLogMapper extends BaseMapperPlus<EventLogMapper, EventLogEntity> {
@@ -16,7 +17,16 @@ public interface EventLogMapper extends BaseMapperPlus<EventLogMapper, EventLogE
      * @author 黄家力
      * @date 2026/1/2 下午10:37
      * @param bo
-     * @return IPage<GetLogPageListVo>
+     * @return Page<GetEventLogPageListVo>
      */
-    Page<GetEventLogPageListVo> getEventLogPageList(Page<GetEventLogPageListVo> page, @Param("bo") GetEventLogPageListBo bo, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
+    Page<GetEventLogPageListVo> getEventLogPage(Page<GetEventLogPageListVo> page, @Param("bo") GetEventLogPageListBo bo, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
+
+    /**
+     * @description 获取日志列表
+     * @author 黄家力
+     * @date 2026/1/2 下午10:37
+     * @param bo
+     * @return List<GetEventLogPageListVo>
+     */
+    List<GetEventLogPageListVo> getEventLogPage(@Param("bo") GetEventLogPageListBo bo, @Param("username") String username, @Param("userTypeDm") Long userTypeDm);
 }

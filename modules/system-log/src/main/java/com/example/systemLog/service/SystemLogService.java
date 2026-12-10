@@ -2,7 +2,6 @@ package com.example.systemLog.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
-import com.example.common.mybatisPlus.page.PageParam;
 import com.example.systemLog.bo.systemLog.GetSystemLogPageBo;
 import com.example.systemLog.bo.systemLog.SystemLogBo;
 import com.example.systemLog.vo.systemLog.SystemLogVo;
@@ -16,7 +15,7 @@ public interface SystemLogService {
      * @param bo 操作日志查询对象
      * @return Page<SystemLogVo>
      */
-    Page<SystemLogVo> selectPageLogList(GetSystemLogPageBo bo, PageParam pageParam);
+    Page<SystemLogVo> getSystemLogPage(GetSystemLogPageBo bo);
 
     /**
      * @description 新增操作日志

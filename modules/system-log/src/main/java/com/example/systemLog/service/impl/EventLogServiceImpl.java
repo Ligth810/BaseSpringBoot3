@@ -1,6 +1,5 @@
 package com.example.systemLog.service.impl;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.satoken.utils.LoginHelper;
@@ -20,11 +19,10 @@ public class EventLogServiceImpl implements EventLogService {
     private EventLogMapper eventLogMapper;
 
     @Override
-    public Page<GetEventLogPageListVo> getEventLogPageList(GetEventLogPageListBo bo) {
+    public Page<GetEventLogPageListVo> getEventLogPage(GetEventLogPageListBo bo) {
         LoginUserDO loginUser = LoginHelper.getLoginUser();
         String username = loginUser.getUsername();
         Long userTypeDm = loginUser.getUserTypeDm();
-        Page<GetEventLogPageListVo> page = new Page<>(bo.getPageNum(), bo.getPageSize());
-        return eventLogMapper.getEventLogPageList(page, bo, username, userTypeDm);
+        return eventLogMapper.getEventLogPage(bo.build(), bo, username, userTypeDm);
     }
 }

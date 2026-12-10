@@ -14,7 +14,7 @@
         <result property="rate" column="rate" jdbcType="VARCHAR"/>
     </resultMap>
 
-    <select id="getEventLogPageList" resultType="com.example.systemLog.vo.eventLog.GetEventLogPageListVo">
+    <select id="getEventLogPage" resultType="com.example.systemLog.vo.eventLog.GetEventLogPageListVo">
         select * from event_log
         where 1=1
         <if test="username != null and username != ''">
@@ -30,15 +30,15 @@
         <if test="bo.type != null and bo.type != ''">
             and type=#{bo.type}
         </if>
-        <if test="bo.userTypeDm != null">
+        <if test="bo.userTypeDm != null and bo.userTypeDm != ''">
             and user_type_dm = #{bo.userTypeDm}
         </if>
         <if test="bo.logRate != null and bo.logRate != ''">
             and rate = #{bo.logRate}
         </if>
-        <if test="bo.time != null">
+        <if test="bo.time != null and bo.time != ''">
             and DATE(time) = DATE(#{bo.time})
-         </if>
+        </if>
         <if test="bo.keyword != null and bo.keyword != ''">
             and (
             username like concat('%', #{bo.keyword}, '%')
