@@ -14,9 +14,9 @@ public class BusinessTypeVO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @Schema(description = "业务类型")
-    private String type;
+    @Schema(description = "业务类型编码")
+    private String code;
 
-    @Schema(description = "业务类型描述")
-    private String msg;
+    @Schema(description = "业务类型名称")
+    private String name;
 }

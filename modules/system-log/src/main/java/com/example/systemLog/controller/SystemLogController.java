@@ -84,21 +84,21 @@ public class SystemLogController {
     @Operation(summary = "获取所有业务类型")
     public R<List<BusinessTypeVO>> getBusinessTypes() {
         List<BusinessTypeVO> list = new ArrayList<>();
-        list.add(new BusinessTypeVO("OTHER",   "其它"));
-        list.add(new BusinessTypeVO("LOGIN",   "登录"));
-        list.add(new BusinessTypeVO("LOGOUT",  "登出"));
-        list.add(new BusinessTypeVO("SELECT",  "查询"));
-        list.add(new BusinessTypeVO("INSERT",  "新增"));
-        list.add(new BusinessTypeVO("UPDATE",  "修改"));
-        list.add(new BusinessTypeVO("DELETE",  "删除"));
-        list.add(new BusinessTypeVO("GRANT",   "授权"));
-        list.add(new BusinessTypeVO("EXPORT",  "导出"));
-        list.add(new BusinessTypeVO("IMPORT",  "导入"));
-        list.add(new BusinessTypeVO("FORCE",   "强退"));
-        list.add(new BusinessTypeVO("UPLOAD",  "上传"));
-        list.add(new BusinessTypeVO("CAPTCHA", "验证码"));
-        list.add(new BusinessTypeVO("MAIL",    "邮件"));
-        list.add(new BusinessTypeVO("SMS",     "短信"));
+        list.add(new BusinessTypeVO("1",   "其它"));
+        list.add(new BusinessTypeVO("2",   "登录"));
+        list.add(new BusinessTypeVO("3",  "登出"));
+        list.add(new BusinessTypeVO("4",  "查询"));
+        list.add(new BusinessTypeVO("5",  "新增"));
+        list.add(new BusinessTypeVO("6",  "修改"));
+        list.add(new BusinessTypeVO("7",  "删除"));
+        list.add(new BusinessTypeVO("8",   "授权"));
+        list.add(new BusinessTypeVO("9",  "导出"));
+        list.add(new BusinessTypeVO("10",  "导入"));
+        list.add(new BusinessTypeVO("11",   "强退"));
+        list.add(new BusinessTypeVO("12",  "上传"));
+        list.add(new BusinessTypeVO("13", "验证码"));
+        list.add(new BusinessTypeVO("14",    "邮件"));
+        list.add(new BusinessTypeVO("15",     "短信"));
         return R.ok(list);
     }
 
