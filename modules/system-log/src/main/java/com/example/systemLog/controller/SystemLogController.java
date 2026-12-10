@@ -37,8 +37,8 @@ public class SystemLogController {
 
     @PostMapping("/getSystemLogPage")
     @Operation(summary = "获取系统日志记录列表")
-    public Page<SystemLogVo> getSystemLogPage(@RequestBody GetSystemLogPageBo bo) {
-        return systemLogService.getSystemLogPage(bo);
+    public R<Page<SystemLogVo>> getSystemLogPage(@RequestBody GetSystemLogPageBo bo) {
+        return R.ok(systemLogService.getSystemLogPage(bo));
     }
 
     @PostMapping("/export")
@@ -82,7 +82,7 @@ public class SystemLogController {
 
     @GetMapping("/getBusinessTypes")
     @Operation(summary = "获取所有业务类型")
-    public List<BusinessTypeVO> getBusinessTypes() {
+    public R<List<BusinessTypeVO>> getBusinessTypes() {
         List<BusinessTypeVO> list = new ArrayList<>();
         list.add(new BusinessTypeVO("OTHER",   "其它"));
         list.add(new BusinessTypeVO("LOGIN",   "登录"));
@@ -99,7 +99,7 @@ public class SystemLogController {
         list.add(new BusinessTypeVO("CAPTCHA", "验证码"));
         list.add(new BusinessTypeVO("MAIL",    "邮件"));
         list.add(new BusinessTypeVO("SMS",     "短信"));
-        return list;
+        return R.ok(list);
     }
 
     @GetMapping("/getAllRequestMethods")
@@ -110,16 +110,16 @@ public class SystemLogController {
 
     @Operation(summary = "获取操作状态列表")
     @GetMapping("/getStatusList")
-    public List<StatusVo> getStatusList() {
+    public R<List<StatusVo>> getStatusList() {
         List<StatusVo> list = new ArrayList<>();
         list.add(new StatusVo("0", "正常"));
         list.add(new StatusVo("1", "异常"));
-        return list;
+        return R.ok(list);
     }
 
     @Operation(summary = "获取所有日志级别")
     @GetMapping("/getLogRates")
-    public List<String> getLogRates() {
-        return List.of("DEBUG", "INFO", "WARN", "ERROR");
+    public R<List<String>> getLogRates() {
+        return R.ok(List.of("DEBUG", "INFO", "WARN", "ERROR"));
     }
 }

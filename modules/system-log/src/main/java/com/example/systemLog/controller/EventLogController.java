@@ -52,7 +52,7 @@ public class EventLogController {
 
     @Operation(summary = "获取所有操作日志类型")
     @GetMapping("/getLogTypes")
-    public List<String> getLogTypes() {
-        return List.of("login", "system");
+    public R<List<String>> getLogTypes() {
+        return R.ok(List.of("login", "system"));
     }
 }
