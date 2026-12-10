@@ -9,6 +9,8 @@ import com.example.common.log.enums.BusinessType;
 import com.example.common.log.enums.LogRateEnum;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.systemLog.bo.systemLog.GetSystemLogPageBo;
+import com.example.systemLog.vo.systemLog.BusinessTypeVO;
+import com.example.systemLog.vo.systemLog.StatusVo;
 import com.example.systemLog.vo.systemLog.SystemLogVo;
 import com.example.systemLog.service.SystemLogService;
 import com.example.systemLog.mapper.SystemLogMapper;
@@ -18,6 +20,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Validated
@@ -67,5 +71,54 @@ public class SystemLogController {
     public R<Void> clean() {
         systemLogService.cleanLog();
         return R.ok();
+    }
+
+    @GetMapping("/getAllTitle")
+    @Operation(summary = "获取所有模块名")
+    public R<List<String>> getAllTitle() {
+        return R.ok(systemLogMapper.getAllTitle());
+    }
+
+    @GetMapping("/getBusinessTypes")
+    @Operation(summary = "获取所有业务类型")
+    public List<BusinessTypeVO> getBusinessTypes() {
+        List<BusinessTypeVO> list = new ArrayList<>();
+        list.add(new BusinessTypeVO("OTHER",   "其它"));
+        list.add(new BusinessTypeVO("LOGIN",   "登录"));
+        list.add(new BusinessTypeVO("LOGOUT",  "登出"));
+        list.add(new BusinessTypeVO("SELECT",  "查询"));
+        list.add(new BusinessTypeVO("INSERT",  "新增"));
+        list.add(new BusinessTypeVO("UPDATE",  "修改"));
+        list.add(new BusinessTypeVO("DELETE",  "删除"));
+        list.add(new BusinessTypeVO("GRANT",   "授权"));
+        list.add(new BusinessTypeVO("EXPORT",  "导出"));
+        list.add(new BusinessTypeVO("IMPORT",  "导入"));
+        list.add(new BusinessTypeVO("FORCE",   "强退"));
+        list.add(new BusinessTypeVO("UPLOAD",  "上传"));
+        list.add(new BusinessTypeVO("CAPTCHA", "验证码"));
+        list.add(new BusinessTypeVO("MAIL",    "邮件"));
+        list.add(new BusinessTypeVO("SMS",     "短信"));
+        return list;
+    }
+
+    @GetMapping("/getAllRequestMethods")
+    @Operation(summary = "获取所有请求方式")
+    public R<List<String>> getAllRequestMethods() {
+        return R.ok(systemLogMapper.getAllRequestMethods());
+    }
+
+    @Operation(summary = "获取操作状态列表")
+    @GetMapping("/getStatusList")
+    public List<StatusVo> getStatusList() {
+        List<StatusVo> list = new ArrayList<>();
+        list.add(new StatusVo("0", "正常"));
+        list.add(new StatusVo("1", "异常"));
+        return list;
+    }
+
+    @Operation(summary = "获取所有日志级别")
+    @GetMapping("/getLogRates")
+    public List<String> getLogRates() {
+        return List.of("DEBUG", "INFO", "WARN", "ERROR");
     }
 }

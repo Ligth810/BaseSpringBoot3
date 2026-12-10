@@ -15,6 +15,15 @@ public class GetEventLogPageListBo extends PageParam implements Serializable {
     @Schema(description = "类型")
     private String type;
 
+    @Schema(description = "用户类型")
+    private Long userTypeDm;
+
+    @Schema(description = "日志级别")
+    private String logRate;
+
+    @Schema(description = "时间")
+    private String time;
+
     @Schema(description = "关键字")
     private String keyword;
 }

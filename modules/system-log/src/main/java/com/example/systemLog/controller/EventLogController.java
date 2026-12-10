@@ -9,10 +9,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Validated
 @RestController
@@ -28,5 +27,11 @@ public class EventLogController {
     public R<IPage<GetEventLogPageListVo>> getLogPageList(@Validated @RequestBody GetEventLogPageListBo bo) {
         IPage<GetEventLogPageListVo> page = eventLogService.getEventLogPageList(bo);
         return R.ok(page);
+    }
+
+    @Operation(summary = "获取所有日志类型")
+    @GetMapping("/getLogTypes")
+    public List<String> getLogTypes() {
+        return List.of("login", "system");
     }
 }

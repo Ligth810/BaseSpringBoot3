@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/fastapi")
-@Tag(name = "FastAPI接口", description = "FastAPI接口")
+@Tag(name = "FastAPI接口")
 public class CalculateController {
 
     @Autowired

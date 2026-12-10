@@ -6,6 +6,8 @@ import com.example.systemLog.entity.SystemLogEntity;
 import com.example.systemLog.bo.systemLog.GetSystemLogPageBo;
 import com.example.systemLog.vo.systemLog.SystemLogVo;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+
 import java.util.List;
 
 @Mapper
@@ -28,4 +30,20 @@ public interface SystemLogMapper extends BaseMapperPlus<SystemLogMapper, SystemL
      * @return List<SystemLogVo>
      */
     List<SystemLogVo> selectLogList(GetSystemLogPageBo bo);
+
+    /**
+     * @description 获取所有模块名
+     * @author 黄家力
+     * @date 2026/12/11 02:23
+     */
+    @Select("select distinct title from system_log")
+    List<String> getAllTitle();
+
+    /**
+     * @description 获取所有请求方式
+     * @author 黄家力
+     * @date 2026/12/11 02:23
+     */
+    @Select("select distinct request_method from system_log")
+    List<String> getAllRequestMethods();
 }
