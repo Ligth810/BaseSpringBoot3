@@ -44,6 +44,7 @@
         <kaptcha.version>2.3.2</kaptcha.version>
         <commons-io.version>2.15.1</commons-io.version>
         <deepseek.version>1.4.3</deepseek.version>
+        <okhttp.version>4.12.0</okhttp.version>
         <sms.version>2.0.0</sms.version>
         <easyexcel.version>3.3.4</easyexcel.version>
         <lombok.version>1.18.42</lombok.version>
@@ -158,6 +159,16 @@
                 <groupId>io.github.pig-mesh.ai</groupId>
                 <artifactId>deepseek-spring-boot-starter</artifactId>
                 <version>${deepseek.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.squareup.okhttp3</groupId>
+                <artifactId>okhttp</artifactId>
+                <version>${okhttp.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.squareup.okhttp3</groupId>
+                <artifactId>okhttp-sse</artifactId>
+                <version>${okhttp.version}</version>
             </dependency>
             <!-- Source: https://mvnrepository.com/artifact/com.aliyun/dypnsapi20170525 -->
             <dependency>

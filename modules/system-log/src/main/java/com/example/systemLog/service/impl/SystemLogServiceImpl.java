@@ -1,9 +1,9 @@
 package com.example.systemLog.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
 import com.example.common.core.utils.BeanCopyUtils;
+import com.example.common.core.utils.DateUtils;
 import com.example.common.core.utils.MapstructUtils;
 import com.example.common.core.utils.ip.AddressUtils;
 import com.example.common.log.domain.SystemLog;
@@ -19,8 +19,7 @@ import jakarta.annotation.Resource;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
-import java.util.Arrays;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Service
 public class SystemLogServiceImpl implements SystemLogService {
@@ -39,7 +38,7 @@ public class SystemLogServiceImpl implements SystemLogService {
     @Override
     public void insertLog(SystemLogBo bo) {
         SystemLogEntity systemLogEntity = MapstructUtils.convert(bo, SystemLogEntity.class);
-        systemLogEntity.setTime(new Date());
+        systemLogEntity.setTime(LocalDateTime.now());
         baseMapper.insert(systemLogEntity);
     }
 

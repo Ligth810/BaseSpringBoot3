@@ -3,7 +3,7 @@ package com.example.systemLog.vo.systemLog;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Data
 @Schema(description = "获取操作日志记录Vo")
@@ -60,7 +60,7 @@ public class SystemLogVo implements Serializable {
     private String errorMsg;
 
     @Schema(description = "操作时间")
-    private Date time;
+    private LocalDateTime time;
 
     @Schema(description = "消耗时间")
     private Long costTime;

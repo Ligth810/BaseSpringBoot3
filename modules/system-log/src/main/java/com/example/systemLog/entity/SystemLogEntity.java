@@ -8,7 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Data
 @AllArgsConstructor
@@ -103,8 +103,8 @@ public class SystemLogEntity implements Serializable {
     /**
      * 操作时间
      */
-    @Schema(description = "操作时间",name="time",implementation = Date.class)
-    private Date time;
+    @Schema(description = "操作时间",name="time",implementation = LocalDateTime.class)
+    private LocalDateTime time;
     /**
      * 消耗时间
      */
