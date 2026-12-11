@@ -77,11 +77,11 @@ public class SysMessage implements Serializable {
      */
     @Schema(description = "创建者",name="createBy",implementation = Long.class)
     @TableField(fill = FieldFill.INSERT)
-    private String createBy;
+    private Long createBy;
     /**
      * 创建时间
      */
-    @Schema(description = "创建时间",name="createTime",implementation = Date.class)
+    @Schema(description = "创建时间",name="createTime",implementation = LocalDateTime.class)
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
     /**
@@ -89,11 +89,11 @@ public class SysMessage implements Serializable {
      */
     @Schema(description = "更新者",name="updateBy",implementation = Long.class)
     @TableField(fill = FieldFill.INSERT_UPDATE)
-    private String updateBy;
+    private Long updateBy;
     /**
      * 更新时间
      */
-    @Schema(description = "更新时间",name="updateTime",implementation = Date.class)
+    @Schema(description = "更新时间",name="updateTime",implementation = LocalDateTime.class)
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 }
