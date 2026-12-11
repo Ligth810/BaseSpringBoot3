@@ -8,7 +8,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.io.Serializable;
-import java.time.LocalDateTime;
 
 @Data
 @AllArgsConstructor
@@ -53,8 +52,8 @@ public class EventLogEntity implements Serializable {
     /**
      * 时间
      */
-    @Schema(description = "时间",name="time",implementation = LocalDateTime.class)
-    private LocalDateTime time;
+    @Schema(description = "时间",name="time",implementation = String.class)
+    private String time;
     /**
      * 事件内容
      */

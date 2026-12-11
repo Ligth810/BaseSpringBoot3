@@ -1,12 +1,12 @@
 package com.example.common.log.util;
 
 import com.example.api.domain.bo.EventLogBo;
+import com.example.common.core.utils.DateUtils;
 import com.example.common.core.utils.SpringUtils;
 import com.example.common.log.enums.LogRateEnum;
 import com.example.common.log.enums.LogTypeEnum;
 import com.example.common.satoken.domain.LoginUserDO;
 import com.example.common.log.service.AsyncLogService;
-import java.time.LocalDateTime;
 
 public class LogUtil {
 
@@ -23,7 +23,7 @@ public class LogUtil {
             }
             log.setUserTypeDm(1L);
             log.setUserTypeName("普通用户");
-            log.setTime(LocalDateTime.now());
+            log.setTime(DateUtils.getTime());
             log.setEvent(event);
             if (level == null) {
                 log.setRate(LogRateEnum.INFO.getRate());
@@ -42,7 +42,7 @@ public class LogUtil {
         }
         log.setUserTypeDm(user.getUserTypeDm());
         log.setUserTypeName(user.getUserTypeName());
-        log.setTime(LocalDateTime.now());
+        log.setTime(DateUtils.getTime());
         log.setEvent(event);
         if (level == null) {
             log.setRate(LogRateEnum.INFO.getRate());
