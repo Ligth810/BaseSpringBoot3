@@ -301,46 +301,46 @@ public class $!{tableName} {
 * 1.点击Group Name右边的+号，新建一组映射表，输入名称：人大金仓数据库
 * 2.按下表依次输入映射关系，完成后点击 Apply -> OK
 
-| matchType | columnType               | javaType          |
-| --------- | ------------------------ | ----------------- |
-| REGEX     | ```varchar(\(\d+\))?```  | java.lang.String  |
-| REGEX     | ```varchar2(\(\d+\))?``` | java.lang.String  |
-| REGEX     | ```bpchar(\(\d+\))?```   | java.lang.String  |
-| REGEX     | ```date(\(\d+\))?```     | java.util.Date    |
-| REGEX     | ```int2(\(\d+\))?```     | java.lang.Integer |
-| REGEX     | ```int4(\(\d+\))?```     | java.lang.Long    |
-| REGEX     | ```int8(\(\d+\))?```     | java.lang.Long    |
-| REGEX     | ```numeric(\(\d+\))?```  | java.lang.Double  |
-| REGEX     | ```datetime(\(.*\))```   | java.util.Date    |
-| ORDINARY  | ```char(1)```            | java.lang.String  |
-| ORDINARY  | ```number(*)```          | java.lang.Integer |
-| ORDINARY  | ```int(11)```            | java.lang.Integer |
-| ORDINARY  | ```datetime```           | java.util.Date    |
+| matchType | columnType               | javaType                |
+| --------- | ------------------------ |-------------------------|
+| REGEX     | ```varchar(\(\d+\))?```  | java.lang.String        |
+| REGEX     | ```varchar2(\(\d+\))?``` | java.lang.String        |
+| REGEX     | ```bpchar(\(\d+\))?```   | java.lang.String        |
+| REGEX     | ```date(\(\d+\))?```     | java.util.Date          |
+| REGEX     | ```int2(\(\d+\))?```     | java.lang.Integer       |
+| REGEX     | ```int4(\(\d+\))?```     | java.lang.Long          |
+| REGEX     | ```int8(\(\d+\))?```     | java.lang.Long          |
+| REGEX     | ```numeric(\(\d+\))?```  | java.lang.Double        |
+| REGEX     | ```datetime(\(.*\))```   | java.time.LocalDateTime |
+| ORDINARY  | ```char(1)```            | java.lang.String        |
+| ORDINARY  | ```number(*)```          | java.lang.Integer       |
+| ORDINARY  | ```int(11)```            | java.lang.Integer       |
+| ORDINARY  | ```datetime```           | java.time.LocalDateTime |
 
 MySQL数据库
 
-| matchType | columnType               | javaType          |
-| --------- | ------------------------ | ----------------- |
-| REGEX     | ```varchar(\(\d+\))?```  | java.lang.String  |
-| REGEX     | ```varchar2(\(\d+\))?``` | java.lang.String  |
-| REGEX     | ```bpchar(\(\d+\))?```   | java.lang.String  |
-| REGEX     | ```date(\(\d+\))?```     | java.util.Date    |
-| REGEX     | ```int2(\(\d+\))?```     | java.lang.Integer |
-| REGEX     | ```int4(\(\d+\))?```     | java.lang.Long    |
-| REGEX     | ```int8(\(\d+\))?```     | java.lang.Long    |
-| REGEX     | ```numeric(\(\d+\))?```  | java.lang.Double  |
-| REGEX     | ```datetime(\(.*\))```   | java.util.Date    |
-| ORDINARY  | ```char(1)```            | java.lang.String  |
-| ORDINARY  | ```number(*)```          | java.lang.Integer |
-| ORDINARY  | ```int(11)```            | java.lang.Integer |
-| ORDINARY  | ```datetime```           | java.util.Date    |
-| ORDINARY  | ```date```               | java.util.Date    |
-| ORDINARY  | ```time```               | java.util.Date    |
-| ORDINARY  | ```timestamp```          | java.util.Date    |
-| REGEX     | ```char(\(\d+\))?```     | java.lang.String  |
-| REGEX     | ```int(\(\d+\))?```      | java.lang.Integer |
-| ORDINARY  | ```text```               | java.lang.String  |
-| ORDINARY  | ```bigint```             | java.lang.Long    |
+| matchType | columnType               | javaType                |
+| --------- | ------------------------ |-------------------------|
+| REGEX     | ```varchar(\(\d+\))?```  | java.lang.String        |
+| REGEX     | ```varchar2(\(\d+\))?``` | java.lang.String        |
+| REGEX     | ```bpchar(\(\d+\))?```   | java.lang.String        |
+| REGEX     | ```date(\(\d+\))?```     | java.util.Date          |
+| REGEX     | ```int2(\(\d+\))?```     | java.lang.Integer       |
+| REGEX     | ```int4(\(\d+\))?```     | java.lang.Long          |
+| REGEX     | ```int8(\(\d+\))?```     | java.lang.Long          |
+| REGEX     | ```numeric(\(\d+\))?```  | java.lang.Double        |
+| REGEX     | ```datetime(\(.*\))```   | java.time.LocalDateTime |
+| ORDINARY  | ```char(1)```            | java.lang.String        |
+| ORDINARY  | ```number(*)```          | java.lang.Integer       |
+| ORDINARY  | ```int(11)```            | java.lang.Integer       |
+| ORDINARY  | ```datetime```           | java.time.LocalDateTime |
+| ORDINARY  | ```date```               | java.util.Date          |
+| ORDINARY  | ```time```               | java.util.Date          |
+| ORDINARY  | ```timestamp```          | java.util.Date          |
+| REGEX     | ```char(\(\d+\))?```     | java.lang.String        |
+| REGEX     | ```int(\(\d+\))?```      | java.lang.Integer       |
+| ORDINARY  | ```text```               | java.lang.String        |
+| ORDINARY  | ```bigint```             | java.lang.Long          |
 
 南大通用数据库8s
 
