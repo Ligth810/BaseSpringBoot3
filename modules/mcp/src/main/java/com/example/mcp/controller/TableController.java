@@ -35,6 +35,13 @@ public class TableController {
         return tableService.getTableNames();
     }
 
+    @PostMapping("/getTableNum")
+    @Operation(summary = "获取数据库表数量")
+    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
+    public R<Integer> getTableNum() {
+        return tableService.getTableCount();
+    }
+
     @PostMapping("/getTableInfo")
     @Operation(summary = "获取数据库表结构信息")
     @Parameters({
@@ -43,6 +50,28 @@ public class TableController {
     @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<List<Map<String, Object>>> getTableInfo(@Valid @NotBlank(message = "表名称不能为空") String tableName) {
         return tableService.getTableInfo(tableName);
+    }
+
+    @PostMapping("/getTableColumns")
+    @Operation(summary = "获取数据库表字段列表")
+    @Parameters({
+            @Parameter(name = "tableName", description = "表名称", required = true)
+    })
+    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
+    public R<List<String>> getTableColumns(@Valid @NotBlank(message = "表名称不能为空") String tableName) {
+        return tableService.getTableColumns(tableName);
+    }
+
+    @PostMapping("/getColumnInfo")
+    @Operation(summary = "获取数据库表字段信息")
+    @Parameters({
+            @Parameter(name = "tableName", description = "表名称", required = true),
+            @Parameter(name = "columnName", description = "字段名称", required = true)
+    })
+    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
+    public R<Map<String, Object>> getColumnInfo(@Valid @NotBlank(message = "表名称不能为空") String tableName,
+                                                @Valid @NotBlank(message = "字段名称不能为空") String columnName) {
+        return tableService.getColumnInfo(tableName, columnName);
     }
 
     @PostMapping("/getDataBySql")

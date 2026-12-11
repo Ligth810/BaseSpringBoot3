@@ -14,6 +14,14 @@ public interface TableService {
     */
     R<List<String>> getTableNames();
 
+     /**
+     * @description 获取数据库中所有表的数量
+     * @author 黄家力
+     * @date 2026/1/14 15:55
+     * @return Integer
+     */
+    R<Integer> getTableCount();
+
     /**
     *@Description 获取数据库表结构信息
     *@author 黄家力
@@ -22,6 +30,25 @@ public interface TableService {
     *@return List<Map<String, Object>>
     */
     R<List<Map<String, Object>>> getTableInfo(String tableName);
+
+    /**
+     * @description 获取数据库表字段列表
+     * @author 黄家力
+     * @date 2026/12/11 17:43
+     * @param tableName
+     * @return List<String>
+     */
+    R<List<String>> getTableColumns(String tableName);
+
+    /**
+     * @description 获取数据库表字段信息
+     * @author 黄家力
+     * @date 2026/12/11 17:43
+     * @param tableName
+     * @param columnName
+     * @return Map<String, Object>
+     */
+    R<Map<String, Object>> getColumnInfo(String tableName, String columnName);
 
     /**
      *@Description 使用SQL语句直接获取数据

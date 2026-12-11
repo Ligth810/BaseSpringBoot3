@@ -25,6 +25,14 @@ public class TableServiceImpl implements TableService {
     }
 
     @Override
+    @Tool(name = "getTableCount", description = "获取数据库表数量")
+    public R<Integer> getTableCount() {
+        String sql = "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class);
+        return R.ok(count == null ? 0 : count);
+    }
+
+    @Override
     @Tool(name = "getTableInfo", description = "获取数据库表结构信息")
     public R<List<Map<String, Object>>> getTableInfo(String tableName) {
         try {
@@ -59,6 +67,72 @@ public class TableServiceImpl implements TableService {
         } catch (SQLException e) {
             return R.fail("获取表结构信息失败: " + e.getMessage());
         }
+    }
+
+    @Override
+    @Tool(name = "getTableColumns", description = "获取数据库表字段列表")
+    public R<List<String>> getTableColumns(String tableName) {
+        try {
+            List<Map<String, Object>> allColumns = fetchColumns(tableName);
+            List<String> columnNames = new ArrayList<>(allColumns.size());
+            for (Map<String, Object> col : allColumns) {
+                columnNames.add((String) col.get("columnName"));
+            }
+            return R.ok(columnNames);
+        } catch (SQLException e) {
+            return R.fail("获取表字段列表失败: " + e.getMessage());
+        }
+    }
+
+    @Override
+    @Tool(name = "getColumnInfo", description = "获取数据库表字段信息")
+    public R<Map<String, Object>> getColumnInfo(String tableName, String columnName) {
+        if (columnName == null || columnName.trim().isEmpty()) {
+            return R.fail("字段名不能为空");
+        }
+        try {
+            List<Map<String, Object>> allColumns = fetchColumns(tableName);
+            for (Map<String, Object> col : allColumns) {
+                // 注意：部分数据库字段名大小写敏感，这里用 equalsIgnoreCase 兼容
+                if (columnName.equalsIgnoreCase((String) col.get("columnName"))) {
+                    return R.ok(col);
+                }
+            }
+            return R.fail("表 [" + tableName + "] 中不存在字段 [" + columnName + "]");
+        } catch (SQLException e) {
+            return R.fail("获取字段信息失败: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 私有方法：获取指定表的全部列元数据
+     */
+    private List<Map<String, Object>> fetchColumns(String tableName) throws SQLException {
+        List<Map<String, Object>> columnInfoList = new ArrayList<>();
+        Connection conn = null;
+        ResultSet columns = null;
+        try {
+            conn = jdbcTemplate.getDataSource().getConnection();
+            String databaseName = conn.getCatalog();
+            DatabaseMetaData metaData = conn.getMetaData();
+            columns = metaData.getColumns(databaseName, null, tableName, null);
+            while (columns.next()) {
+                Map<String, Object> columnInfo = new LinkedHashMap<>();
+                columnInfo.put("columnName", columns.getString("COLUMN_NAME"));
+                columnInfo.put("dataType", columns.getString("DATA_TYPE"));
+                columnInfo.put("typeName", columns.getString("TYPE_NAME"));
+                columnInfo.put("columnSize", columns.getInt("COLUMN_SIZE"));
+                columnInfo.put("isNullable", columns.getString("IS_NULLABLE"));
+                columnInfo.put("columnDefault", columns.getString("COLUMN_DEF"));
+                columnInfo.put("remarks", columns.getString("REMARKS"));
+                columnInfo.put("isAutoIncrement", columns.getString("IS_AUTOINCREMENT"));
+                columnInfoList.add(columnInfo);
+            }
+        } finally {
+            JdbcUtils.closeResultSet(columns);
+            JdbcUtils.closeConnection(conn);
+        }
+        return columnInfoList;
     }
 
     @Tool(name = "getDataBySql",description = "使用SQL语句直接获取数据")
