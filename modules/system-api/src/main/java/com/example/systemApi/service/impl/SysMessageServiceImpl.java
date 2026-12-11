@@ -224,7 +224,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
         message.setContent(resolveContent(payload));
         message.setDataJson(JsonUtils.toJsonString(payload.getData()));
         message.setPath(payload.getPath());
-        message.setCreateBy(LoginHelper.getUserIdStr());
+        message.setCreateBy(LoginHelper.getUserId());
         message.setCreateTime(LocalDateTime.now());
         // 设置接收人（无则为全局广播）
         message.setSendUserIds(CollUtil.isEmpty(userIds) ? GLOBAL_USER_IDS : StringUtils.joinComma(userIds));

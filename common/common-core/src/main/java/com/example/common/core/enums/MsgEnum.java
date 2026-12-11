@@ -4,7 +4,7 @@ public enum MsgEnum {
 
     LOGIN_SUCCESS("登录成功！"),
     LOGIN_SUCCESS_MSG("，欢迎登录Base管理系统！"),
-    KICKOUT_MSG("您的账号已被管理员踢下线！"),
+    KICKOUT_MSG("，您的账号已被管理员踢下线！"),
     LOGOUT_SUCCESS("退出登录成功！"),
     QUERY_SUCCESS("查询成功！"),
     SAVE_SUCCESS("保存成功！"),
