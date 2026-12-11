@@ -103,7 +103,7 @@ public class SmsLoginServiceImpl implements SmsLoginService {
                     )
             );
             log.info("用户 {} 成功登录系统", user.getName());
-        }, 5, TimeUnit.SECONDS);
+        }, 3, TimeUnit.SECONDS);
         return R.ok(StpUtil.getTokenInfo());
     }
 }

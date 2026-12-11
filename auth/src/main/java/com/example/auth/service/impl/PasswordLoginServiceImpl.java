@@ -95,7 +95,7 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
                     )
             );
             log.info("用户 {} 成功登录系统", user.getName());
-        }, 5, TimeUnit.SECONDS);
+        }, 3, TimeUnit.SECONDS);
         // 返回 Token 信息
         return R.ok(StpUtil.getTokenInfo());
     }
@@ -159,7 +159,7 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
                     )
             );
             log.info("用户 {} 成功登录系统", user.getName());
-        }, 5, TimeUnit.SECONDS);
+        }, 3, TimeUnit.SECONDS);
         return R.ok(StpUtil.getTokenInfo());    //  StpUtil.getTokenValue();//只返回token，不返回其他信息
     }
 }

@@ -133,8 +133,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IOException.class)
     public void handleRuntimeException(IOException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
-        if (requestURI.contains("sse")) {
-            // sse 经常性连接中断 例如关闭浏览器 直接屏蔽
+        if (requestURI.contains("sse") || requestURI.contains("/resource/message")) {
+            // sse/消息推送经常性连接中断 例如关闭浏览器 直接屏蔽
             return;
         }
         log.error("请求地址'{}',连接中断", requestURI, e);
