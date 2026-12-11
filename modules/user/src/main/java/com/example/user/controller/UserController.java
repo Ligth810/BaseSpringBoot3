@@ -15,6 +15,7 @@ import com.example.user.mapper.UserMapper;
 import com.example.user.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import com.example.user.vo.user.GetUserListVo;
+import com.example.user.vo.user.OnlineUserVo;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
@@ -321,5 +322,18 @@ public class UserController {
     @Log(title = "用户管理", businessType = BusinessType.LOGOUT, logRate = LogRateEnum.WARN)
     public R<String> kickoutUser(@Valid @NotBlank(message = "用户名不能为空") String username) {
         return userService.kickoutUser(username);
+    }
+
+    @GetMapping("/getOnlineUserList")
+    @Operation(summary = "获取在线用户列表")
+    @Log(title = "在线用户", businessType = BusinessType.SELECT)
+    public R<List<OnlineUserVo>> getOnlineUserList() {
+        return userService.getOnlineUserList();
+    }
+    @PostMapping("/kickoutByToken")
+    @Operation(summary = "根据token会话踢人下线")
+    @Log(title = "在线用户", businessType = BusinessType.LOGOUT, logRate = LogRateEnum.WARN)
+    public R<String> kickoutByToken(@Valid @NotBlank(message = "会话token不能为空") String tokenValue) {
+        return userService.kickoutByToken(tokenValue);
     }
 }

@@ -28,6 +28,7 @@ import com.example.user.mapper.UserTypeMapper;
 import com.example.user.entity.UserTypeEntity;
 import com.example.user.vo.user.GetUserListVo;
 import com.example.user.vo.user.GetUserByIdVo;
+import com.example.user.vo.user.OnlineUserVo;
 import com.example.user.service.UserService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -806,6 +807,91 @@ public class UserServiceImpl implements UserService {
                         null
                 )
         );
+        return R.ok("踢人下线成功");
+    }
+
+    /**
+     * 获取在线用户列表
+     *
+     * @description 基于 Sa-Token 的 Redis 会话搜索实现：token 仍存在即视为在线，
+     * 同一账号多端登录（is-share=false 每次登录新建 token）会出现多行，每行一个会话
+     * @author 黄家力
+     * @date 2026/12/12 10:30
+     * @return R<List<OnlineUserVo>>
+     */
+    @Override
+    public R<List<OnlineUserVo>> getOnlineUserList() {
+        List<OnlineUserVo> list = new ArrayList<>();
+        // 搜索 Redis 中所有登录 token 的 key，格式：satoken:login:token:<tokenValue>
+        List<String> keys = StpUtil.searchTokenValue("", 0, -1, false);
+        for (String key : keys) {
+            String tokenValue = key.substring(key.lastIndexOf(":") + 1);
+            // 残留/被踢/过期的 token 取会话时会抛异常（不止 NotLoginException），跳过即可
+            LoginUserDO loginUser;
+            try {
+                loginUser = LoginHelper.getLoginUser(tokenValue);
+            } catch (Exception e) {
+                log.debug("跳过无效token会话: {}", tokenValue);
+                continue;
+            }
+            if (loginUser == null) {
+                continue;
+            }
+            OnlineUserVo vo = new OnlineUserVo();
+            vo.setTokenValue(tokenValue);
+            vo.setUsername(loginUser.getUsername());
+            vo.setName(loginUser.getName());
+            vo.setUserTypeDm(loginUser.getUserTypeDm());
+            vo.setUserTypeName(loginUser.getUserTypeName());
+            vo.setLoginDeviceType(loginUser.getLoginDeviceType() == null ? null : loginUser.getLoginDeviceType().getDevice());
+            vo.setLastLoginTime(loginUser.getLastLoginTime());
+            list.add(vo);
+        }
+        return R.ok(list);
+    }
+
+    /**
+     * 根据 token 会话踢人下线
+     *
+     * @description 与 kickoutUser 不同：按 token 精确踢掉某一个会话，
+     * 不影响同账号在其他设备上的其他登录会话
+     * @author 黄家力
+     * @date 2026/12/12 10:30
+     * @param tokenValue 会话 token
+     * @return R<String>
+     */
+    @Override
+    public R<String> kickoutByToken(String tokenValue) {
+        LoginUserDO current = LoginHelper.getLoginUser();
+        LoginUserDO target;
+        try {
+            target = LoginHelper.getLoginUser(tokenValue);
+        } catch (Exception e) {
+            return R.fail("该会话已下线");
+        }
+        if (target == null) {
+            return R.fail("该会话已下线");
+        }
+        if (current.getUsername().equals(target.getUsername())) {
+            return R.fail("不能踢当前用户");
+        }
+        if (current.getUserTypeDm() <= target.getUserTypeDm()) {
+            return R.fail("您的权限不足");
+        }
+        StpUtil.kickoutByTokenValue(tokenValue);
+        String logStr = "[" + DateUtils.getTime() + "]" + current.getUsername() + "将用户" + target.getUsername() + "的会话踢下线";
+        LogUtil.eventLog(current, LogTypeEnum.SYSTEM.getType(), logStr, LogRateEnum.WARN.getRate());
+        // 会话被踢但 SSE 连接仍在，直接推送通知被踢用户，前端收到后强制返回登录页
+        messageService.publishMessage(
+                List.of(target.getId()),
+                PushPayloadDTO.of(
+                        PushTypeEnum.MESSAGE,
+                        PushSourceEnum.BACKEND,
+                        target.getName() + MsgEnum.KICKOUT_MSG.getMsg(),
+                        null
+                )
+        );
+        log.info("用户 {} 的会话已被 {} 踢下线", target.getName(), current.getName());
         return R.ok("踢人下线成功");
     }
 }

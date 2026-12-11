@@ -7,6 +7,7 @@ import com.example.common.satoken.domain.LoginUserDO;
 import com.example.user.bo.user.*;
 import com.example.user.vo.user.GetUserListVo;
 import com.example.user.vo.user.GetUserByIdVo;
+import com.example.user.vo.user.OnlineUserVo;
 import java.util.List;
 
 public interface UserService {
@@ -276,4 +277,19 @@ public interface UserService {
      * @return R<String>
      */
     R<String> kickoutUser(String username);
+
+    /**
+     * 获取在线用户列表（按 token 会话维度，同一账号多端登录会出现多行）
+     *
+     * @return R<List<OnlineUserVo>>
+     */
+    R<List<OnlineUserVo>> getOnlineUserList();
+
+    /**
+     * 根据 token 会话踢人下线
+     *
+     * @param tokenValue 会话 token
+     * @return R<String>
+     */
+    R<String> kickoutByToken(String tokenValue);
 }
