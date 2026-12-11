@@ -44,24 +44,6 @@ public class EmailTemplateUtil {
     }
 
     /**
-     * 构建Redis Key
-     * @param email 邮箱
-     * @return Redis key
-     */
-    public static String buildKey(String email) {
-        return KeysEnum.REDIS_KEY_PREFIX.getKey() + email;
-    }
-
-    /**
-     * 构建频率限制的Redis Key
-     * @param email 邮箱
-     * @return Redis key
-     */
-    public static String buildFrequencyKey(String email) {
-        return KeysEnum.REDIS_KEY_PREFIX.getKey() + "lock:" + email;
-    }
-
-    /**
      * 构建邮件内容
      */
     public static String buildEmailContent(String code, String businessType) {

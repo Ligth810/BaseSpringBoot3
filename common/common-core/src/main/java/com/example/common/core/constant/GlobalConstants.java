@@ -16,6 +16,11 @@ public interface GlobalConstants {
     String CAPTCHA_CODE_KEY = GLOBAL_REDIS_KEY + "captcha_";
 
     /**
+     * 验证码发送频率限制key
+     */
+    String CAPTCHA_EXPIRATION_KEY = CAPTCHA_CODE_KEY + "lock:";
+
+    /**
      * 防重提交 redis key
      */
     String REPEAT_SUBMIT_KEY = GLOBAL_REDIS_KEY + "repeat_submit:";

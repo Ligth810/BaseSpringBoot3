@@ -3,8 +3,8 @@ package com.example.user.service.impl;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.StrUtil;
 import com.example.api.service.MessageService;
+import com.example.common.core.constant.GlobalConstants;
 import com.example.common.log.enums.LogTypeEnum;
-import com.example.common.mail.utils.EmailTemplateUtil;
 import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -114,7 +114,7 @@ public class UserServiceImpl implements UserService {
             user.setUpdateTime(dateTime);
             user.setUserTypeDm(userTypeDm);
             String logStr = "[" + dateTime + "]" + bo.getUsername() + "完成用户注册";
-            LogUtil.eventLog(null, logStr, "system", LogRateEnum.INFO.getRate());
+            LogUtil.eventLog(null,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.INFO.getRate());
             userMapper.insert(user);
         } finally {
             lock.unlock();
@@ -227,7 +227,7 @@ public class UserServiceImpl implements UserService {
         }
         taskExecutor.execute(() -> {
             String logStr = "[" + DateUtils.getTime() + "]" + userTypeAdmin.getTypeName()+loginUser.getUsername() + "彻底删除用户" + user.getUsername()+"["+id+"]";
-            LogUtil.eventLog(loginUser,logStr ,"system", LogRateEnum.WARN.getRate());
+            LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
             userMapper.deleteById(id);
         });
         return R.ok("删除用户成功");
@@ -245,7 +245,7 @@ public class UserServiceImpl implements UserService {
             return R.fail("您没有权限");
         }
         String logStr = "[" + DateUtils.getTime() + "]" + userTypeAdmin.getTypeName()+loginUser.getUsername() + "恢复用户" + user.getUsername()+"["+id+"]";
-        LogUtil.eventLog(loginUser,logStr,"system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         user.setDeleted(0L);
         userMapper.updateById(user);
         return R.ok("恢复用户成功");
@@ -262,7 +262,7 @@ public class UserServiceImpl implements UserService {
             return R.fail("您没有权限");
         }
         String logStr = "[" + DateUtils.getTime() + "]" + userTypeAdmin.getTypeName()+loginUser.getUsername() + "删除用户" + user.getUsername()+"["+id+"]";
-        LogUtil.eventLog(loginUser,logStr,"system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         user.setDeleted(1L);
         userMapper.updateById(user);
         return R.ok("删除用户成功");
@@ -285,7 +285,7 @@ public class UserServiceImpl implements UserService {
                 .collect(Collectors.joining("、"));
         String logStr = "[" + DateUtils.getTime() + "]" + userTypeAdmin.getTypeName() + loginUser.getUsername() + "彻底删除用户" + usernameList + "[" + ids + "]";
         // 日志记录仍按单个用户写入（保持原逻辑，逐条）
-        users.forEach(user -> LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate()));
+        users.forEach(user -> LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate()));
         // 批量删除用户
         userMapper.deleteByIds(ids);
         return R.ok("删除用户成功，共删除 " + users.size() + " 个用户");
@@ -310,7 +310,7 @@ public class UserServiceImpl implements UserService {
                 .map(UserEntity::getUsername)
                 .collect(Collectors.joining("、"));
         String logStr = "[" + DateUtils.getTime() + "]" + userTypeAdmin.getTypeName() + loginUser.getUsername() + "恢复用户" + usernameList + "[" + ids + "]";
-        users.forEach(user -> LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate()));
+        users.forEach(user -> LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate()));
         return R.ok("恢复用户成功，共恢复 " + users.size() + " 个用户");
     }
 
@@ -340,7 +340,7 @@ public class UserServiceImpl implements UserService {
                 .map(UserEntity::getUsername)
                 .collect(Collectors.joining("、"));
         String logStr = "[" + DateUtils.getTime() + "]" + userTypeAdmin.getTypeName() + loginUser.getUsername() + "删除用户" + usernameList + "[" + ids + "]";
-        users.forEach(user -> LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate()));
+        users.forEach(user -> LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate()));
         return R.ok("删除用户成功，共删除 " + users.size() + " 个用户");
     }
 
@@ -367,7 +367,7 @@ public class UserServiceImpl implements UserService {
         user.setUserTypeDm(userTypeDm);
         user.setUserTypeName(userType.getTypeName());
         String logStr = "[" + DateUtils.getTime() + "]" + userTypeAdmin.getTypeName()+adminUserName + "设置用户" + user.getUsername() + "为系统管理员";
-        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         userMapper.updateById(user);
         return R.ok("设置成功");
     }
@@ -387,7 +387,7 @@ public class UserServiceImpl implements UserService {
         user.setUserTypeDm(userTypeDm);
         user.setUserTypeName(userType.getTypeName());
         String logStr = "[" + DateUtils.getTime() + "]" + userTypeAdmin.getTypeName()+adminUserName + "撤销" + user.getUsername() + "的系统管理员身份";
-        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         userMapper.updateById(user);
         return R.ok("撤销成功");
     }
@@ -426,7 +426,7 @@ public class UserServiceImpl implements UserService {
             // 记录操作日志
             String logStr = String.format("[%s]管理员 %s 重置了用户 %s 的登录失败次数（用户名和手机号）",
                     DateUtils.getTime(), adminUserName, username);
-            LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+            LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
             return R.ok("已成功重置用户 " + username + " 的登录失败次数");
         } catch (Exception e) {
             return R.fail("重置用户登录失败次数失败");
@@ -466,7 +466,7 @@ public class UserServiceImpl implements UserService {
             user.setUserTypeDm(userTypeDm);
             user.setUserTypeName(userTypeUser.getTypeName());
             String logStr = "[" + dateTime + "]管理员 " + adminUserName + "添加用户 " + bo.getUsername();
-            LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.INFO.getRate());
+            LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.INFO.getRate());
             userMapper.insert(user);
             return R.ok("添加用户成功");
         }
@@ -493,7 +493,7 @@ public class UserServiceImpl implements UserService {
         user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(password, org.mindrot.jbcrypt.BCrypt.gensalt()));
         user.setUpdateTime(DateUtils.getTime());
         String logStr = "[" + DateUtils.getTime() + "]管理员 " + adminUserName + "重置了用户 " + username + " 的密码";
-        LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         userMapper.updateById(user);
         return R.ok("重置用户密码成功");
     }
@@ -509,7 +509,7 @@ public class UserServiceImpl implements UserService {
         }
         user.setDisable(1L);
         String logStr = "[" + DateUtils.getTime() + "]"+admin.getUserTypeName() + admin.getUsername() + "禁用了用户 " + user.getUsername();
-        LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         userMapper.updateById(user);
         return R.ok("禁用用户成功");
     }
@@ -525,7 +525,7 @@ public class UserServiceImpl implements UserService {
         }
         user.setDisable(0L);
         String logStr = "[" + DateUtils.getTime() + "]"+admin.getUserTypeName() + admin.getUsername() + "取消禁用了用户 " + user.getUsername();
-        LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         userMapper.updateById(user);
         return R.ok("取消禁用用户成功");
     }
@@ -556,7 +556,7 @@ public class UserServiceImpl implements UserService {
         RedisUtils.deleteObject("captcha:" + captchaKey);
         taskExecutor.execute(() -> {
             String logStr = "[" + DateUtils.getTime() + "]" + "用户"+adminUserName + "注销账号";
-            LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.WARN.getRate());
+            LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
             userMapper.deleteById(user.getId());
         });
         return R.ok("注销账户成功");
@@ -587,7 +587,7 @@ public class UserServiceImpl implements UserService {
         RedisUtils.deleteObject(key);
         taskExecutor.execute(() -> {
             String logStr = "[" + DateUtils.getTime() + "]" + "用户"+adminUserName + "注销账号";
-            LogUtil.eventLog(loginUser,logStr, "system", LogRateEnum.WARN.getRate());
+            LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
             userMapper.deleteById(user.getId());
         });
         return R.ok("注销账户成功");
@@ -596,9 +596,6 @@ public class UserServiceImpl implements UserService {
     @Override
     public R<String> changeEmail(String email, String code) {
         LoginUserDO loginUser = LoginHelper.getLoginUser();
-        Long id = loginUser.getId();
-        String username= loginUser.getUsername();
-        Long typeDm = loginUser.getUserTypeDm();
         if (StrUtil.isBlank(email) || StrUtil.isBlank(code)) {
             return R.fail("邮箱或验证码不能为空");
         }
@@ -607,7 +604,7 @@ public class UserServiceImpl implements UserService {
         if (user1 != null) {
             return R.fail("邮箱已与其他账号绑定");
         }
-        String redisKey = EmailTemplateUtil.buildKey(email);
+        String redisKey = GlobalConstants.CAPTCHA_CODE_KEY + email;
         String storedCode = RedisUtils.getCacheObject(redisKey);
         if (StrUtil.isBlank(storedCode)) {
             return R.fail("验证码已过期或不存在");
@@ -615,28 +612,26 @@ public class UserServiceImpl implements UserService {
         if (!code.equals(storedCode)) {
             return R.fail("验证码不正确");
         }
-        UserEntity user = userMapper.selectById(id);
-        UserTypeEntity userType= userTypeMapper.selectById(typeDm);
+        UserEntity user = userMapper.selectById(loginUser.getId());
         user.setEmail(email);
         user.setUpdateTime(DateUtils.getTime());
         userMapper.updateById(user);
+        loginUser.setEmail(email);
+        LoginHelper.setLoginUser(loginUser);
         // 验证成功后删除验证码（防止重复使用）
         RedisUtils.deleteObject(redisKey);
-        String logStr = "[" + DateUtils.getTime() + "]" + userType.getTypeName()+username  + "修改了邮箱信息";
-        LogUtil.eventLog(loginUser,logStr,"system", LogRateEnum.INFO.getRate());
+        String logStr = "[" + DateUtils.getTime() + "]" + loginUser.getUserTypeName() + loginUser.getUsername() + "修改了邮箱信息";
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.INFO.getRate());
         return R.ok("修改邮箱成功");
     }
 
     @Override
     public R<String> deleteEmail(String email, String code) {
         LoginUserDO loginUser = LoginHelper.getLoginUser();
-        Long id = loginUser.getId();
-        String username= loginUser.getUsername();
-        Long typeDm = loginUser.getUserTypeDm();
         if (StrUtil.isBlank(email) || StrUtil.isBlank(code)) {
             return R.fail("邮箱或验证码不能为空");
         }
-        String redisKey = EmailTemplateUtil.buildKey(email);
+        String redisKey = GlobalConstants.CAPTCHA_CODE_KEY + email;
         String storedCode = RedisUtils.getCacheObject(redisKey);
         if (StrUtil.isBlank(storedCode)) {
             return R.fail("验证码已过期或不存在");
@@ -647,14 +642,14 @@ public class UserServiceImpl implements UserService {
 
         Date now = new Date();
         LambdaUpdateWrapper<UserEntity> updateWrapper = new LambdaUpdateWrapper<>();
-        updateWrapper.eq(UserEntity::getId, id).set(UserEntity::getEmail, null).set(UserEntity::getUpdateTime, now);
+        updateWrapper.eq(UserEntity::getId, loginUser.getId()).set(UserEntity::getEmail, null).set(UserEntity::getUpdateTime, now);
         userMapper.update(null, updateWrapper);
-        UserTypeEntity userType = userTypeMapper.selectById(typeDm);
-
+        loginUser.setEmail(null);
+        LoginHelper.setLoginUser(loginUser);
         // 验证成功后删除验证码
         RedisUtils.deleteObject(redisKey);
-        String logStr = "[" + DateUtils.getTime() + "]" + userType.getTypeName() + username + "解绑了邮箱信息";
-        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+        String logStr = "[" + DateUtils.getTime() + "]" + loginUser.getUserTypeName() + loginUser.getUsername() + "解绑了邮箱信息";
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         return R.ok("解绑邮箱成功");
     }
 
@@ -666,7 +661,7 @@ public class UserServiceImpl implements UserService {
         if (user == null){
             return R.fail("该邮箱尚未绑定账号");
         }
-        String redisKey = EmailTemplateUtil.buildKey(bo.getEmail());
+        String redisKey = GlobalConstants.CAPTCHA_CODE_KEY + bo.getEmail();
         String storedCode = RedisUtils.getCacheObject(redisKey);
         if (StrUtil.isBlank(storedCode)) {
             return R.fail("验证码已过期或不存在");
@@ -682,7 +677,7 @@ public class UserServiceImpl implements UserService {
         userMapper.updateById(user);
         RedisUtils.deleteObject(redisKey);
         String logStr = "[" + DateUtils.getTime() + "]" + user.getUserTypeName() + user.getUsername() + "通过邮箱重置密码";
-        LogUtil.eventLog(LoginHelper.getLoginUser(), logStr, "system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(LoginHelper.getLoginUser(),LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         return R.ok("重置密码成功");
     }
 
@@ -716,7 +711,7 @@ public class UserServiceImpl implements UserService {
         currentUser.setUpdateTime(DateUtils.getTime());
         userMapper.updateById(currentUser);
         String logStr = "[" + DateUtils.getTime() + "]" + currentUser.getUsername() + "绑定了手机号";
-        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.INFO.getRate());
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.INFO.getRate());
         return R.ok("手机号绑定成功");
     }
 
@@ -747,7 +742,7 @@ public class UserServiceImpl implements UserService {
         userMapper.updateById(currentUser);
         // 记录操作日志
         String logStr = "[" + DateUtils.getTime() + "]" + currentUser.getUsername() + "解绑了手机号";
-        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         return R.ok("手机号解绑成功");
     }
 
@@ -776,7 +771,7 @@ public class UserServiceImpl implements UserService {
         userMapper.updateById(user);
         RedisUtils.deleteObject(key);
         String logStr = "[" + DateUtils.getTime() + "]" + user.getUserTypeName() + user.getUsername() + "通过手机号重置密码";
-        LogUtil.eventLog(LoginHelper.getLoginUser(), logStr, "system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(LoginHelper.getLoginUser(),LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());
         return R.ok("重置密码成功");
     }
 

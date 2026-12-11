@@ -2,6 +2,7 @@ package com.example.systemApi.service.impl;
 
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
+import com.example.common.core.constant.GlobalConstants;
 import com.example.common.core.constant.RegexConstants;
 import com.example.common.core.exception.ServiceException;
 import com.example.common.core.utils.BeanCopyUtils;
@@ -23,7 +24,6 @@ import jakarta.annotation.Resource;
 import org.apache.commons.io.FileUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.io.File;
 import java.io.IOException;
 import java.time.Duration;
@@ -48,7 +48,7 @@ public class MailServiceImpl implements MailService {
         String email = bo.getEmail();
         String businessType = StrUtil.isNotBlank(bo.getBusinessType()) ? bo.getBusinessType() : EmailBusinessType.DEFAULT;
 
-        String frequencyKey  = EmailTemplateUtil.buildFrequencyKey(email);
+        String frequencyKey  = GlobalConstants.CAPTCHA_EXPIRATION_KEY + email;
         Boolean hasFrequencyKey = RedisUtils.hasKey(frequencyKey);
         // 检查发送频率 - 如果需要保留，可以基于邮箱限制
         if (hasFrequencyKey) {
@@ -63,10 +63,10 @@ public class MailServiceImpl implements MailService {
         String messageId = MailUtils.sendHtml(email, emailSubject, emailContent);
         if (StrUtil.isNotBlank(messageId)) {
             // 保存验证码到Redis
-            String redisKey = EmailTemplateUtil.buildKey(email);
+            String redisKey = GlobalConstants.CAPTCHA_CODE_KEY + email;
             RedisUtils.setCacheObject(redisKey, code, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
             // 设置发送频率限制
-            String lockKey = EmailTemplateUtil.buildFrequencyKey(email);
+            String lockKey = GlobalConstants.CAPTCHA_EXPIRATION_KEY + email;
             RedisUtils.setCacheObject(lockKey, "1", Duration.ofMinutes(Constants.CAPTCHA_SMSSENDINTERVAL));
             return R.ok("验证码发送成功", messageId);
         } else {
@@ -79,7 +79,7 @@ public class MailServiceImpl implements MailService {
         if (StrUtil.isBlank(email) || StrUtil.isBlank(code)) {
             return R.fail("邮箱或验证码不能为空");
         }
-        String redisKey = EmailTemplateUtil.buildKey(email);
+        String redisKey = GlobalConstants.CAPTCHA_CODE_KEY + email;
         String storedCode = RedisUtils.getCacheObject(redisKey);
         if (StrUtil.isBlank(storedCode)) {
             return R.fail("验证码已过期或不存在");
@@ -94,7 +94,7 @@ public class MailServiceImpl implements MailService {
 
     @Override
     public boolean checkCodeExists(String email, String businessType) {
-        String redisKey = EmailTemplateUtil.buildKey(email);
+        String redisKey = GlobalConstants.CAPTCHA_CODE_KEY + email;
         String storedCode = RedisUtils.getCacheObject(redisKey);
         return StrUtil.isNotBlank(storedCode);
     }
