@@ -9,6 +9,8 @@ import com.example.systemApi.service.SysMailLogService;
 import org.springframework.stereotype.Service;
 import jakarta.annotation.Resource;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
 import java.util.Date;
 
 /**
@@ -42,8 +44,8 @@ public class SysMailLogServiceImpl implements SysMailLogService {
         logEntity.setStatus(status);
         logEntity.setErrorMsg(errorMsg);
         logEntity.setMessageId(messageId);
-        logEntity.setSendTime(new Date());
-        logEntity.setCreateTime(new Date());
+        logEntity.setSendTime(LocalDateTime.now());
+        logEntity.setCreateTime(LocalDateTime.now());
         sysMailLogMapper.insert(logEntity);
     }
 }

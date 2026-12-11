@@ -8,7 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 邮件模板实体
@@ -71,11 +71,11 @@ public class SysMailTemplateEntity implements Serializable {
     /**
      * 创建时间
      */
-    @Schema(description = "创建时间", name = "createTime", implementation = Date.class)
-    private Date createTime;
+    @Schema(description = "创建时间", name = "createTime", implementation = LocalDateTime.class)
+    private LocalDateTime createTime;
     /**
      * 更新时间
      */
-    @Schema(description = "更新时间", name = "updateTime", implementation = Date.class)
-    private Date updateTime;
+    @Schema(description = "更新时间", name = "updateTime", implementation = LocalDateTime.class)
+    private LocalDateTime updateTime;
 }

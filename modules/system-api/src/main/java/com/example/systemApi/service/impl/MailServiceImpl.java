@@ -27,8 +27,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 import java.io.IOException;
 import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -155,7 +155,7 @@ public class MailServiceImpl implements MailService {
         }
         SysMailTemplateEntity entity = BeanCopyUtils.copy(bo, SysMailTemplateEntity.class);
         entity.setId(null);
-        entity.setCreateTime(new Date());
+        entity.setCreateTime(LocalDateTime.now());
         sysMailTemplateMapper.insert(entity);
         return R.ok("新增成功");
     }
@@ -169,7 +169,7 @@ public class MailServiceImpl implements MailService {
             return R.fail("模板编码已存在: " + bo.getTemplateCode());
         }
         SysMailTemplateEntity entity = BeanCopyUtils.copy(bo, SysMailTemplateEntity.class);
-        entity.setUpdateTime(new Date());
+        entity.setUpdateTime(LocalDateTime.now());
         sysMailTemplateMapper.updateById(entity);
         return R.ok("修改成功");
     }

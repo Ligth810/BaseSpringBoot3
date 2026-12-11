@@ -6,7 +6,7 @@ import io.github.linpeilie.annotations.AutoMappers;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Data
 @Schema(description = "插入系统日志bo")
@@ -33,7 +33,7 @@ public class EventLogBo implements Serializable {
     private String userTypeName;
 
     @Schema(description = "操作时间")
-    private Date time;
+    private LocalDateTime time;
 
     @Schema(description = "操作内容")
     private String event;
