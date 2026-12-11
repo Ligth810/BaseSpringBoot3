@@ -28,8 +28,8 @@ import java.time.Duration;
 @Slf4j
 @Validated
 @RestController
-@RequestMapping("/deepseek")
-@Tag(name = "deepseek对话接口")
+@RequestMapping("/AIChat")
+@Tag(name = "AI对话接口")
 public class ChatController {
 
     @Autowired
@@ -46,7 +46,7 @@ public class ChatController {
     @Parameters({
             @Parameter(name = "request", description = "请求参数", required = true)
     })
-    @Log(title = "deepseek对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
+    @Log(title = "AI对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public ChatResponse generateJson(@Valid @NotBlank(message = "内容不能为空") String request) {
         return chatService.generateJson(request);
     }
@@ -56,7 +56,7 @@ public class ChatController {
     @Parameters({
             @Parameter(name = "request", description = "请求参数", required = true)
     })
-    @Log(title = "deepseek对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
+    @Log(title = "AI对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public String generateMarkdown(@Valid @NotBlank(message = "内容不能为空") String request) {
         return chatService.generateMarkdown(request);
     }
@@ -69,7 +69,7 @@ public class ChatController {
     @Parameters({
             @Parameter(name = "prompt", description = "对话内容", required = true)
     })
-    @Log(title = "deepseek对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
+    @Log(title = "AI对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public Flux<ServerSentEvent<String>> generateStream(@Valid @NotBlank(message = "内容不能为空") String prompt) {
         return chatService.generateStream(prompt)
                 .map(content -> ServerSentEvent.<String>builder()
@@ -90,7 +90,7 @@ public class ChatController {
     @Parameters({
             @Parameter(name = "prompt", description = "对话内容", required = true)
     })
-    @Log(title = "deepseek对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
+    @Log(title = "AI对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public Flux<String> generateStreamText(@Valid @NotBlank(message = "内容不能为空") String prompt) {
         return chatService.generateStream(prompt)
                 .map(chunk -> "data: " + chunk + "\n\n")
@@ -103,7 +103,7 @@ public class ChatController {
     @Parameters({
             @Parameter(name = "prompt", description = "对话内容", required = true)
     })
-    @Log(title = "deepseek对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
+    @Log(title = "AI对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
     public Flux<ChatCompletionResponse> chatAdvanced(@Valid @NotBlank(message = "内容不能为空") String prompt) {
         ChatCompletionRequest request = ChatCompletionRequest.builder()
                 .model(deepSeekProperties.getModel())

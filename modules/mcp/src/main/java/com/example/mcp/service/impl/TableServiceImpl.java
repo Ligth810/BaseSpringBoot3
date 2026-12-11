@@ -124,6 +124,7 @@ public class TableServiceImpl implements TableService {
         return columnInfoList;
     }
 
+    @Override
     @Tool(name = "getDataBySql",description = "使用SQL语句直接获取数据")
     public R<Map<String, Object>> getDataBySql(String sql) {
         try {
@@ -152,6 +153,7 @@ public class TableServiceImpl implements TableService {
         }
     }
 
+    @Override
     @Tool(name = "executeUpdateBySql",description = "执行SQL（INSERT/UPDATE/DELETE），返回影响的行数")
     public R<Map<String, Object>> executeUpdateBySql(String sql) {
         try {
