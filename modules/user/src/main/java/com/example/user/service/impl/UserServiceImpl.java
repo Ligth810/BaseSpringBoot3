@@ -346,10 +346,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void updateAvatar(String avatarUrl) {
-        Long id = LoginHelper.getLoginUser().getId();
-        UserEntity user = userMapper.selectById(id);
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        UserEntity user = userMapper.selectById(loginUser.getId());
         user.setUserPic(avatarUrl);
         userMapper.updateById(user);
+        loginUser.setUserPic(avatarUrl);
+        LoginHelper.setLoginUser(loginUser);
     }
 
     @Override
@@ -710,6 +712,8 @@ public class UserServiceImpl implements UserService {
         currentUser.setPhone(bo.getPhone());
         currentUser.setUpdateTime(DateUtils.getTime());
         userMapper.updateById(currentUser);
+        loginUser.setPhone(bo.getPhone());
+        LoginHelper.setLoginUser(loginUser);
         String logStr = "[" + DateUtils.getTime() + "]" + currentUser.getUsername() + "绑定了手机号";
         LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.INFO.getRate());
         return R.ok("手机号绑定成功");
@@ -740,6 +744,8 @@ public class UserServiceImpl implements UserService {
         currentUser.setPhone("");
         currentUser.setUpdateTime(DateUtils.getTime());
         userMapper.updateById(currentUser);
+        loginUser.setPhone(null);
+        LoginHelper.setLoginUser(loginUser);
         // 记录操作日志
         String logStr = "[" + DateUtils.getTime() + "]" + currentUser.getUsername() + "解绑了手机号";
         LogUtil.eventLog(loginUser,LogTypeEnum.SYSTEM.getType(),logStr, LogRateEnum.WARN.getRate());

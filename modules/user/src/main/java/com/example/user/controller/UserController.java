@@ -179,6 +179,7 @@ public class UserController {
         userService.updateAvatar(avatarUrl);
         return R.ok("更新用户头像成功");
     }
+
     @PostMapping("/addSystemAdmin")
     @Operation(summary = "超级管理员设置系统管理员")
     @Parameters({

@@ -45,15 +45,6 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
 
     @Override
     public R<String> simpleLogin(String username, String password) {
-
-        // 检查是否被锁定
-        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + username;
-        // 检查用户是否被锁定
-        String lockValue = RedisUtils.getCacheObject(lockKey);
-        if (lockValue != null) {
-            long expireTime = RedisUtils.getTimeToLive(lockKey);
-            return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
-        }
         // 查询用户
         UserEntity user = userMapper.findByPropertyVoOne(UserEntity::getUsername,username,UserEntity.class);
         if (user == null) {
@@ -62,6 +53,14 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         // 检查是否禁用
         if (user.getDisable() != 0) {
             return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
+        }
+        // 检查是否被锁定
+        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + username;
+        // 检查用户是否被锁定
+        String lockValue = RedisUtils.getCacheObject(lockKey);
+        if (lockValue != null) {
+            long expireTime = RedisUtils.getTimeToLive(lockKey);
+            return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
         }
         // 验证密码
         if (!BCrypt.checkpw(password, user.getPassword())) {
@@ -103,7 +102,15 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
 
     @Override
     public R<String> passwordLogin(PasswordLoginBo bo) {
-
+        // 查询用户
+        UserEntity user = userMapper.findByPropertyVoOne(UserEntity::getUsername,bo.getUsername(),UserEntity.class);
+        if(user == null){
+            return R.fail(MsgEnum.NOUSER_ERROR.getMsg());
+        }
+        Long disable = user.getDisable();
+        if (disable != 0) {
+            return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
+        }
         // 先检查是否被锁定
         String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + bo.getUsername();
         // 检查用户是否被锁定
@@ -120,15 +127,6 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
             return R.fail(CaptchaEnums.ERROR.getMsg());
         }
         RedisUtils.deleteObject(KeysEnum.CAPTCHA.getKey() + bo.getCaptchaKey());
-        // 查询用户
-        UserEntity user = userMapper.findByPropertyVoOne(UserEntity::getUsername,bo.getUsername(),UserEntity.class);
-        if(user == null){
-            return R.fail(MsgEnum.NOUSER_ERROR.getMsg());
-        }
-        Long disable = user.getDisable();
-        if (disable != 0) {
-            return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
-        }
         // 验证密码
         if (!BCrypt.checkpw(bo.getPassword(), user.getPassword())) {
             return PasswordLoginUtil.handleFailedLogin(bo.getUsername());
