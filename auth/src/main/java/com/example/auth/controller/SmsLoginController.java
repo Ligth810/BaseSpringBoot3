@@ -32,14 +32,14 @@ public class SmsLoginController {
 
     @PostMapping("/sendCode")
     @Operation(summary = "发送验证码")
-    @Log(title = "发送验证码", businessType = BusinessType.OTHER, logRate = LogRateEnum.INFO)
+    @Log(title = "短信服务", businessType = BusinessType.OTHER, logRate = LogRateEnum.INFO)
     public R<String> sendVerificationCode(@Valid @RequestBody SendCodeBo bo) {
         return smsService.sendCode(bo.getPhone());
     }
 
     @PostMapping("/login")
     @Operation(summary = "手机号登录")
-    @Log(title = "手机号登录", businessType = BusinessType.LOGIN, logRate = LogRateEnum.INFO)
+    @Log(title = "短信登录", businessType = BusinessType.LOGIN, logRate = LogRateEnum.INFO)
     public R<String> login(@Valid @RequestBody PhoneLoginBo bo) {
         return smsLoginService.login(bo);
     }

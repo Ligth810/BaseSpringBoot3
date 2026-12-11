@@ -768,4 +768,21 @@ public class UserServiceImpl implements UserService {
         LogUtil.eventLog(LoginHelper.getLoginUser(), logStr, "system", LogRateEnum.WARN.getRate());
         return R.ok("重置密码成功");
     }
+
+    @Override
+    public R<String> kickoutUser(String username) {
+        LoginUserDO loginUser = LoginHelper.getLoginUser();
+        if (loginUser.getUsername().equals(username)) {
+            return R.fail("不能踢当前用户");
+        }
+        // 检查用户是否存在
+        UserEntity user = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getUsername, username));
+        if (loginUser.getUserTypeDm() <= user.getUserTypeDm()) {
+            return R.fail("您的权限不足");
+        }
+        StpUtil.kickout(username);
+        String logStr = "[" + DateUtils.getTime() + "]" + loginUser.getUsername() + "将用户" + username + "踢下线";
+        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+        return R.ok("踢人下线成功");
+    }
 }

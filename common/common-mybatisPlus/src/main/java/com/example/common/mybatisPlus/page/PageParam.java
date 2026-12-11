@@ -9,9 +9,11 @@ import com.example.common.core.utils.SqlUtil;
 import com.example.common.core.utils.StringUtils;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
 import java.util.ArrayList;
 import java.util.List;
 
+@Data
 @Schema(description="分页查询参数类")
 public class PageParam {
 
@@ -41,46 +43,6 @@ public class PageParam {
      * 每页显示记录数 默认值 默认查全部
      */
     public static final int DEFAULT_PAGE_SIZE = Integer.MAX_VALUE;
-
-    public int getPageNum() {
-        return pageNum;
-    }
-
-    public void setPageNum(int pageNum) {
-        this.pageNum = pageNum;
-    }
-
-    public int getPageSize() {
-        return pageSize;
-    }
-
-    public void setPageSize(int pageSize) {
-        this.pageSize = pageSize;
-    }
-
-    public String getOrderByColumn() {
-        return orderByColumn;
-    }
-
-    public void setOrderByColumn(String orderByColumn) {
-        this.orderByColumn = orderByColumn;
-    }
-
-    public String getIsAsc() {
-        return isAsc;
-    }
-
-    public void setIsAsc(String isAsc) {
-        this.isAsc = isAsc;
-    }
-
-    public boolean getIsOptimizeCountSql() {
-        return isOptimizeCountSql;
-    }
-
-    public void setOptimizeCountSql(boolean optimizeCountSql) {
-        isOptimizeCountSql = optimizeCountSql;
-    }
 
     /**
      * 构建分页对象。

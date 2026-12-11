@@ -314,4 +314,11 @@ public class UserController {
     public R<String> phoneResetPassword(@Valid @RequestBody PhoneResetPasswordBo bo) {
         return userService.phoneResetPassword(bo);
     }
+
+    @PostMapping("/kickoutUser")
+    @Operation(summary = "踢人下线")
+    @Log(title = "用户管理", businessType = BusinessType.LOGOUT,logRate= LogRateEnum.WARN)
+    public R<String> kickoutUser(@Valid @NotBlank(message = "用户名不能为空") String username) {
+        return userService.kickoutUser(username);
+    }
 }

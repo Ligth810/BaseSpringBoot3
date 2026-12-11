@@ -37,7 +37,7 @@
         or name like concat('%', #{bo.keyword}, '%')
         )
     </if>
-    order by update_time desc
+    order by last_login_time desc
 </select>
 
     <select id="getUserRecycleList" resultType="com.example.user.vo.user.GetUserListVo">
@@ -54,6 +54,6 @@
             or name like concat('%', #{bo.keyword}, '%')
             )
         </if>
-        order by update_time desc
+        order by last_login_time desc
     </select>
 </mapper>

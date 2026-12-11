@@ -267,4 +267,13 @@ public interface UserService {
      * @return R<String>
      */
     R<String> phoneResetPassword(PhoneResetPasswordBo bo);
+
+    /**
+     * @description 踢人下线
+     * @author 黄家力
+     * @date 2026/12/11 14:37
+     * @param username 用户名
+     * @return R<String>
+     */
+    R<String> kickoutUser(String username);
 }
