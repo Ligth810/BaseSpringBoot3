@@ -62,6 +62,16 @@ public class TableController {
         return tableService.getTableColumns(tableName);
     }
 
+    @PostMapping("/getTableColumnsCount")
+    @Operation(summary = "获取数据库表字段数量")
+    @Parameters({
+            @Parameter(name = "tableName", description = "表名称", required = true)
+    })
+    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
+    public R<Integer> getTableColumnsCount(@Valid @NotBlank(message = "表名称不能为空") String tableName) {
+        return tableService.getTableColumnsCount(tableName);
+    }
+
     @PostMapping("/getColumnInfo")
     @Operation(summary = "获取数据库表字段信息")
     @Parameters({

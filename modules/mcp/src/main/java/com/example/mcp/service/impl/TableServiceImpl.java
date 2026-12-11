@@ -85,6 +85,21 @@ public class TableServiceImpl implements TableService {
     }
 
     @Override
+    @Tool(name = "getTableColumnsCount", description = "获取数据库表字段数量")
+    public R<Integer> getTableColumnsCount(String tableName) {
+        try {
+            List<Map<String, Object>> allColumns = fetchColumns(tableName);
+            List<String> columnNames = new ArrayList<>(allColumns.size());
+            for (Map<String, Object> col : allColumns) {
+                columnNames.add((String) col.get("columnName"));
+            }
+            return R.ok(columnNames.size());
+        } catch (SQLException e) {
+            return R.fail("获取表字段列表失败: " + e.getMessage());
+        }
+    }
+
+    @Override
     @Tool(name = "getColumnInfo", description = "获取数据库表字段信息")
     public R<Map<String, Object>> getColumnInfo(String tableName, String columnName) {
         if (columnName == null || columnName.trim().isEmpty()) {

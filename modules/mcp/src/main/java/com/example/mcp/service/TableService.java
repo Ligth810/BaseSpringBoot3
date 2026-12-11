@@ -40,6 +40,15 @@ public interface TableService {
      */
     R<List<String>> getTableColumns(String tableName);
 
+     /**
+     * @description 获取数据库表字段数量
+     * @author 黄家力
+     * @date 2026/12/11 17:43
+     * @param tableName
+     * @return Integer
+     */
+    R<Integer> getTableColumnsCount(String tableName);
+
     /**
      * @description 获取数据库表字段信息
      * @author 黄家力
