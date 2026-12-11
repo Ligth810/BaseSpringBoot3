@@ -641,10 +641,8 @@ public class UserServiceImpl implements UserService {
         if (!code.equals(storedCode)) {
             return R.fail("验证码不正确");
         }
-
-        Date now = new Date();
         LambdaUpdateWrapper<UserEntity> updateWrapper = new LambdaUpdateWrapper<>();
-        updateWrapper.eq(UserEntity::getId, loginUser.getId()).set(UserEntity::getEmail, null).set(UserEntity::getUpdateTime, now);
+        updateWrapper.eq(UserEntity::getId, loginUser.getId()).set(UserEntity::getEmail, null).set(UserEntity::getUpdateTime, DateUtils.getTime());
         userMapper.update(null, updateWrapper);
         loginUser.setEmail(null);
         LoginHelper.setLoginUser(loginUser);

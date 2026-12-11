@@ -24,15 +24,6 @@ import java.util.concurrent.TimeUnit;
 public class DateUtils extends DateUtil {
 
     /**
-     * 获取当前日期和时间
-     *
-     * @return 当前日期和时间的 Date 对象表示
-     */
-    public static Date getNowDate() {
-        return new Date();
-    }
-
-    /**
      * 获取当前日期的字符串表示，格式为YYYY-MM-DD
      *
      * @return 当前日期的字符串表示
