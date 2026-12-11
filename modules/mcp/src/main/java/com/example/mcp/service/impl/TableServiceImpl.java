@@ -36,34 +36,8 @@ public class TableServiceImpl implements TableService {
     @Tool(name = "getTableInfo", description = "获取数据库表结构信息")
     public R<List<Map<String, Object>>> getTableInfo(String tableName) {
         try {
-            // 获取当前连接的数据库名称
-            String databaseName = jdbcTemplate.getDataSource().getConnection().getCatalog();
-            // 使用DatabaseMetaData获取表结构信息
-            DatabaseMetaData metaData = jdbcTemplate.getDataSource().getConnection().getMetaData();
-            ResultSet columns = metaData.getColumns(databaseName, null, tableName, null);
-            List<Map<String, Object>> columnInfoList = new ArrayList<>();
-            while (columns.next()) {
-                Map<String, Object> columnInfo = new LinkedHashMap<>();
-                // 字段名
-                columnInfo.put("columnName", columns.getString("COLUMN_NAME"));
-                // 字段类型
-                columnInfo.put("dataType", columns.getString("DATA_TYPE"));
-                // 字段类型名称
-                columnInfo.put("typeName", columns.getString("TYPE_NAME"));
-                // 字段长度
-                columnInfo.put("columnSize", columns.getInt("COLUMN_SIZE"));
-                // 是否可为空
-                columnInfo.put("isNullable", columns.getString("IS_NULLABLE"));
-                // 默认值
-                columnInfo.put("columnDefault", columns.getString("COLUMN_DEF"));
-                // 备注
-                columnInfo.put("remarks", columns.getString("REMARKS"));
-                // 是否自增
-                columnInfo.put("isAutoIncrement", columns.getString("IS_AUTOINCREMENT"));
-                columnInfoList.add(columnInfo);
-            }
-            JdbcUtils.closeResultSet(columns);
-            return R.ok(columnInfoList);
+            // 复用 fetchColumns（内部 finally 中正确关闭 Connection/ResultSet，避免连接池耗尽）
+            return R.ok(fetchColumns(tableName));
         } catch (SQLException e) {
             return R.fail("获取表结构信息失败: " + e.getMessage());
         }
