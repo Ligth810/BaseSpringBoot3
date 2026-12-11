@@ -2,6 +2,8 @@ package com.example.user.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.StrUtil;
+import com.example.api.service.MessageService;
+import com.example.common.log.enums.LogTypeEnum;
 import com.example.common.mail.utils.EmailTemplateUtil;
 import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -27,6 +29,7 @@ import com.example.user.vo.user.GetUserListVo;
 import com.example.user.vo.user.GetUserByIdVo;
 import com.example.user.service.UserService;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RBloomFilter;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
@@ -37,10 +40,12 @@ import org.springframework.util.StringUtils;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.Executor;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @Transactional
 public class UserServiceImpl implements UserService {
@@ -59,6 +64,12 @@ public class UserServiceImpl implements UserService {
 
     @Resource(name = "taskExecutor")
     private Executor taskExecutor;
+
+    @Resource
+    private MessageService messageService;
+
+    @Resource(name = "scheduledExecutorService")
+    private ScheduledExecutorService scheduledExecutorService;
 
     private final ReentrantLock lock = new ReentrantLock(); //传入true表示公平锁
 
@@ -775,6 +786,9 @@ public class UserServiceImpl implements UserService {
         if (loginUser.getUsername().equals(username)) {
             return R.fail("不能踢当前用户");
         }
+        if (!StpUtil.isLogin(username)){
+            return R.fail("用户未登录");
+        }
         // 检查用户是否存在
         UserEntity user = userMapper.selectOne(new LambdaQueryWrapper<UserEntity>().eq(UserEntity::getUsername, username));
         if (loginUser.getUserTypeDm() <= user.getUserTypeDm()) {
@@ -782,7 +796,11 @@ public class UserServiceImpl implements UserService {
         }
         StpUtil.kickout(username);
         String logStr = "[" + DateUtils.getTime() + "]" + loginUser.getUsername() + "将用户" + username + "踢下线";
-        LogUtil.eventLog(loginUser, logStr, "system", LogRateEnum.WARN.getRate());
+        LogUtil.eventLog(loginUser, LogTypeEnum.SYSTEM.getType(), logStr, LogRateEnum.WARN.getRate());
+        scheduledExecutorService.schedule(() -> {
+            messageService.sendMessage(user.getId(), MsgEnum.KICKOUT_MSG.getMsg());
+            log.info("用户 {} 已被踢下线", user.getName());
+        }, 2, TimeUnit.SECONDS);
         return R.ok("踢人下线成功");
     }
 }
