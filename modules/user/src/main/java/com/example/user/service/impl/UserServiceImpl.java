@@ -2,6 +2,7 @@ package com.example.user.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.StrUtil;
+import com.example.api.domain.bo.PushPayloadDTO;
 import com.example.api.service.MessageService;
 import com.example.common.core.constant.GlobalConstants;
 import com.example.common.log.enums.LogTypeEnum;
@@ -796,10 +797,15 @@ public class UserServiceImpl implements UserService {
         StpUtil.kickout(username);
         String logStr = "[" + DateUtils.getTime() + "]" + loginUser.getUsername() + "将用户" + username + "踢下线";
         LogUtil.eventLog(loginUser, LogTypeEnum.SYSTEM.getType(), logStr, LogRateEnum.WARN.getRate());
-        scheduledExecutorService.schedule(() -> {
-            messageService.sendMessage(user.getId(), MsgEnum.KICKOUT_MSG.getMsg());
-            log.info("用户 {} 已被踢下线", user.getName());
-        }, 2, TimeUnit.SECONDS);
+        messageService.publishMessage(
+                List.of(user.getId()),
+                PushPayloadDTO.of(
+                        PushTypeEnum.MESSAGE,
+                        PushSourceEnum.BACKEND,
+                        user.getName()+MsgEnum.KICKOUT_MSG.getMsg(),
+                        null
+                )
+        );
         return R.ok("踢人下线成功");
     }
 }
