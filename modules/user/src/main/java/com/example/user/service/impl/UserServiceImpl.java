@@ -823,6 +823,8 @@ public class UserServiceImpl implements UserService {
     public R<List<OnlineUserVo>> getOnlineUserList() {
         List<OnlineUserVo> list = new ArrayList<>();
         // 搜索 Redis 中所有登录 token 的 key，格式：satoken:login:token:<tokenValue>
+        // satoken是token-name，在yml中可以修改，不同项目最好用不同的token-name，防止拿到其他项目的token
+        // StpUtil.searchTokenValue可以直接根据本项目的token-name搜索所有属于该token-name下的token-value
         List<String> keys = StpUtil.searchTokenValue("", 0, -1, false);
         for (String key : keys) {
             String tokenValue = key.substring(key.lastIndexOf(":") + 1);
