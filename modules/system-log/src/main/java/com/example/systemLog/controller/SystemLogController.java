@@ -21,7 +21,7 @@ import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotEmpty;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -54,16 +54,13 @@ public class SystemLogController {
         String username = loginUser.getUsername();
         Long userTypeDm = loginUser.getUserTypeDm();
         List<SystemLogVo> data = systemLogMapper.getSystemLogPage(operLog, username, userTypeDm);
-        ExcelUtil.exportExcel(data, "操作日志", SystemLogVo.class, response);
+        ExcelUtil.exportExcel(data, "系统日志", SystemLogVo.class, response);
     }
 
     @PostMapping("/removeSystemLog")
     @Operation(summary = "删除系统日志记录")
     @Log(title = "系统日志", businessType = BusinessType.DELETE,logRate= LogRateEnum.WARN)
-    @Parameters({
-            @Parameter(name = "operIds", description = "要删除的操作日志记录id列表", required = true)
-    })
-    public R<Void> remove(@Valid @NotNull(message = "请选择要删除的操作日志记录") List<Long> operIds) {
+    public R<Void> remove(@Valid @RequestBody @NotEmpty(message = "请选择要删除的系统日志记录") List<Long> operIds) {
         return R.ok(systemLogMapper.deleteByIds(operIds));
     }
 
@@ -71,7 +68,7 @@ public class SystemLogController {
     @Operation(summary = "获取系统日志记录详情")
     @Log(title = "系统日志", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
     @Parameters({
-            @Parameter(name = "id", description = "操作日志记录id", required = true)
+            @Parameter(name = "id", description = "系统日志记录id", required = true)
     })
     public R<SystemLogVo> detail(Long id) {
         return systemLogService.selectLogById(id);
@@ -119,7 +116,7 @@ public class SystemLogController {
         return R.ok(systemLogMapper.getAllRequestMethods());
     }
 
-    @Operation(summary = "获取操作状态列表")
+    @Operation(summary = "获取系统状态列表")
     @GetMapping("/getStatusList")
     public R<List<StatusVo>> getStatusList() {
         List<StatusVo> list = new ArrayList<>();

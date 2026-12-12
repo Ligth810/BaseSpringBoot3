@@ -139,9 +139,6 @@ public class SysNoticeController {
 
     @PostMapping("/removeNoticeByIds")
     @Operation(summary = "批量删除通知公告")
-    @Parameters({
-            @Parameter(name = "noticeIds", description = "通知ID串", required = true)
-    })
     @Log(title = "通知公告", businessType = BusinessType.DELETE)
     public R<Void> remove(@RequestBody List<Long> noticeIds) {
         return R.ok(noticeService.deleteNoticeByIds(noticeIds));
