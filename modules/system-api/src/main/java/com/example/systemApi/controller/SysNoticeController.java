@@ -65,28 +65,30 @@ public class SysNoticeController {
         if (rows <= 0) {
             return R.fail();
         }
-        String type;
-        if(notice.getNoticeType() ==1){
-            type="通知";
-        }else if(notice.getNoticeType() ==2){
-            type="公告";
-        }else{
-            return R.fail("公告类型错误");
+        if(notice.getStatus() == 0) {
+            String type;
+            if(notice.getNoticeType() ==1){
+                type="通知";
+            }else if(notice.getNoticeType() ==2){
+                type="公告";
+            }else{
+                return R.fail("公告类型错误");
+            }
+            Map<String, Object> data = new HashMap<>(4);
+            data.put("noticeType", notice.getNoticeType());
+            data.put("noticeTypeLabel", type);
+            data.put("noticeTitle", notice.getNoticeTitle());
+            data.put("noticeId", notice.getNoticeId());
+            data.put("noticeContent", notice.getNoticeContent());
+            data.put("status", notice.getStatus());
+            messageService.publishAll(PushPayloadDTO.of(
+                PushTypeEnum.NOTICE,
+                PushSourceEnum.NOTICE,
+                "[" + type + "] " + notice.getNoticeTitle(),
+                data,
+                "/notice/addNotice?noticeId=" + notice.getNoticeId()
+            ));
         }
-        Map<String, Object> data = new HashMap<>(4);
-        data.put("noticeType", notice.getNoticeType());
-        data.put("noticeTypeLabel", type);
-        data.put("noticeTitle", notice.getNoticeTitle());
-        data.put("noticeId", notice.getNoticeId());
-        data.put("noticeContent", notice.getNoticeContent());
-        data.put("status", notice.getStatus());
-        messageService.publishAll(PushPayloadDTO.of(
-            PushTypeEnum.NOTICE,
-            PushSourceEnum.NOTICE,
-            "[" + type + "] " + notice.getNoticeTitle(),
-            data,
-            "/notice?noticeId=" + notice.getNoticeId()
-        ));
         return R.ok();
     }
 
@@ -99,28 +101,30 @@ public class SysNoticeController {
         if (rows <= 0) {
             return R.fail();
         }
-        String type;
-        if(notice.getNoticeType() ==1){
-            type="通知";
-        }else if(notice.getNoticeType() ==2){
-            type="公告";
-        }else{
-            return R.fail("公告类型错误");
+        if(notice.getStatus() == 0) {
+            String type;
+            if (notice.getNoticeType() == 1) {
+                type = "通知";
+            } else if (notice.getNoticeType() == 2) {
+                type = "公告";
+            } else {
+                return R.fail("公告类型错误");
+            }
+            Map<String, Object> data = new HashMap<>(4);
+            data.put("noticeType", notice.getNoticeType());
+            data.put("noticeTypeLabel", type);
+            data.put("noticeTitle", notice.getNoticeTitle());
+            data.put("noticeId", notice.getNoticeId());
+            data.put("noticeContent", notice.getNoticeContent());
+            data.put("status", notice.getStatus());
+            messageService.publishAll(PushPayloadDTO.of(
+                    PushTypeEnum.NOTICE,
+                    PushSourceEnum.NOTICE,
+                    "[" + type + "] " + notice.getNoticeTitle(),
+                    data,
+                    "/notice/editNotice?noticeId=" + notice.getNoticeId()
+            ));
         }
-        Map<String, Object> data = new HashMap<>(4);
-        data.put("noticeType", notice.getNoticeType());
-        data.put("noticeTypeLabel", type);
-        data.put("noticeTitle", notice.getNoticeTitle());
-        data.put("noticeId", notice.getNoticeId());
-        data.put("noticeContent", notice.getNoticeContent());
-        data.put("status", notice.getStatus());
-        messageService.publishAll(PushPayloadDTO.of(
-                PushTypeEnum.NOTICE,
-                PushSourceEnum.NOTICE,
-                "[" + type + "] " + notice.getNoticeTitle(),
-                data,
-                "/notice?noticeId=" + notice.getNoticeId()
-        ));
         return R.ok();
     }
 
@@ -140,7 +144,7 @@ public class SysNoticeController {
             @Parameter(name = "noticeIds", description = "通知ID串", required = true)
     })
     @Log(title = "通知公告", businessType = BusinessType.DELETE)
-    public R<Void> remove(List<Long> noticeIds) {
+    public R<Void> remove(@RequestBody List<Long> noticeIds) {
         return R.ok(noticeService.deleteNoticeByIds(noticeIds));
     }
 

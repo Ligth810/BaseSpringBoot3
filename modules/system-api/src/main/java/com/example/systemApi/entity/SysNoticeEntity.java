@@ -1,6 +1,8 @@
 package com.example.systemApi.entity;
 
 import java.time.LocalDateTime;
+
+import com.baomidou.mybatisplus.annotation.IdType;
 import lombok.Data;
 import java.io.Serializable;
 import lombok.AllArgsConstructor;
@@ -22,7 +24,7 @@ public class SysNoticeEntity implements Serializable {
      * 公告ID
      */
     @Schema(description = "公告ID",name="noticeId",implementation = Long.class)
-    @TableId
+    @TableId(value = "notice_id",type = IdType.ASSIGN_ID)
     private Long noticeId;
     /**
      * 公告标题
