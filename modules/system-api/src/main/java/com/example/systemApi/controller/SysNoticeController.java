@@ -9,7 +9,6 @@ import com.example.common.core.enums.PushTypeEnum;
 import com.example.common.idempotent.annotation.RepeatSubmit;
 import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
-import com.example.common.mybatisPlus.page.PageParam;
 import com.example.systemApi.bo.notice.GetNoticeListBo;
 import com.example.systemApi.bo.notice.SysNoticeBo;
 import com.example.systemApi.service.ISysNoticeService;
