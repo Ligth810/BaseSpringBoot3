@@ -11,6 +11,7 @@ import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.systemApi.bo.notice.GetNoticeListBo;
 import com.example.systemApi.bo.notice.SysNoticeBo;
+import com.example.systemApi.mapper.SysNoticeMapper;
 import com.example.systemApi.service.ISysNoticeService;
 import com.example.systemApi.vo.notice.NoticeStatusVo;
 import com.example.systemApi.vo.notice.NoticeTypeVo;
@@ -37,12 +38,13 @@ public class SysNoticeController {
 
     private final ISysNoticeService noticeService;
     private final MessageService messageService;
+    private final SysNoticeMapper noticeMapper;
 
     @PostMapping("/list")
     @Operation(summary = "查询通知公告列表")
     @Log(title = "通知公告", businessType = BusinessType.SELECT, isSaveResponseData = false)
     public R<Page<SysNoticeVo>> list(@Valid @RequestBody GetNoticeListBo bo) {
-        return R.ok(noticeService.selectPageNoticeList(bo));
+        return R.ok(noticeMapper.getNoticeList(bo.build(), bo));
     }
 
     @PostMapping(value = "/getNoticeByNoticeId")
@@ -52,7 +54,7 @@ public class SysNoticeController {
     })
     @Log(title = "通知公告", businessType = BusinessType.SELECT)
     public R<SysNoticeVo> getInfo(Long noticeId) {
-        return R.ok(noticeService.selectNoticeById(noticeId));
+        return R.ok(noticeMapper.getNoticeById(noticeId));
     }
 
     @RepeatSubmit()
@@ -134,14 +136,14 @@ public class SysNoticeController {
     })
     @Log(title = "通知公告", businessType = BusinessType.DELETE)
     public R<Void> remove(Long noticeId) {
-        return R.ok(noticeService.deleteNoticeById(noticeId));
+        return R.ok(noticeMapper.deleteById(noticeId));
     }
 
     @PostMapping("/removeNoticeByIds")
     @Operation(summary = "批量删除通知公告")
     @Log(title = "通知公告", businessType = BusinessType.DELETE)
     public R<Void> remove(@RequestBody List<Long> noticeIds) {
-        return R.ok(noticeService.deleteNoticeByIds(noticeIds));
+        return R.ok(noticeMapper.deleteByIds(noticeIds));
     }
 
     @PostMapping("/getNoticeTypeList")

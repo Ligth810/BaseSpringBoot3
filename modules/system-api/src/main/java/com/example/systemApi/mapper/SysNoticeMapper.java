@@ -19,4 +19,13 @@ public interface SysNoticeMapper extends BaseMapperPlus<SysNoticeMapper, SysNoti
      * @return 分页列表
      */
     Page<SysNoticeVo> getNoticeList(Page<SysNoticeVo> page, GetNoticeListBo bo);
+
+    /**
+     * @description 获取通知公告详情
+     * @author 黄家力
+     * @date 2026/12/12 23:52
+     * @param id
+     * @return SysNoticeVo
+     */
+    SysNoticeVo getNoticeById(Long id);
 }

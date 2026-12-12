@@ -37,4 +37,13 @@
         order by sn.create_time desc
     </select>
 
+    <select id="getNoticeById" resultType="com.example.systemApi.vo.notice.SysNoticeVo">
+        select
+            u.name as createByName,
+            sn.notice_id,sn.notice_title,sn.notice_type,sn.notice_content,sn.status,sn.remark,sn.create_time
+        from sys_notice sn
+        LEFT JOIN user u on sn.create_by = u.id
+        where sn.notice_id = #{id}
+    </select>
+
 </mapper>
