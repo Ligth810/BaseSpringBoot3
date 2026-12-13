@@ -2,7 +2,7 @@ package com.example.systemApi.vo.mail;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 邮件模板视图对象
@@ -39,8 +39,8 @@ public class MailTemplateVo {
     private String remark;
 
     @Schema(description = "创建时间")
-    private Date createTime;
+    private LocalDateTime createTime;
 
     @Schema(description = "更新时间")
-    private Date updateTime;
+    private LocalDateTime updateTime;
 }
