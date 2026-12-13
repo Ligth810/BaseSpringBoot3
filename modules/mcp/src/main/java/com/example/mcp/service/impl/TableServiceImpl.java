@@ -1,5 +1,6 @@
 package com.example.mcp.service.impl;
 
+import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
 import com.example.common.core.domain.R;
 import com.example.mcp.service.TableService;
 import org.springframework.ai.tool.annotation.Tool;
@@ -7,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.JdbcUtils;
 import org.springframework.stereotype.Service;
+import javax.sql.DataSource;
 import java.sql.*;
 import java.util.*;
 
@@ -15,6 +17,17 @@ public class TableServiceImpl implements TableService {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    private DataSource dataSource;
+
+    @Override
+    @Tool(name = "getDataSourceNames", description = "获取数据源名称列表")
+    public R<List<String>> getDataSourceNames() {
+        DynamicRoutingDataSource ds = (DynamicRoutingDataSource) dataSource;
+        // 返回的就是你在 yaml 里配置的所有数据源名称（如 master, slave_1 等）
+        return R.ok(new ArrayList<>(ds.getDataSources().keySet()));
+    }
 
     @Override
     @Tool(name = "getTableNames", description = "获取数据库表名列表")

@@ -28,6 +28,13 @@ public class TableController {
     @Autowired
     private TableService tableService;
 
+    @PostMapping("/getDataSourceNames")
+    @Operation(summary = "获取数据源名称列表")
+    @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
+    public R<List<String>> getDataSourceNames() {
+        return tableService.getDataSourceNames();
+    }
+
     @PostMapping("/getTableNames")
     @Operation(summary = "获取数据库表名称列表")
     @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)

@@ -7,6 +7,14 @@ import java.util.Map;
 public interface TableService {
 
     /**
+     * @description 获取数据源名称列表
+     * @author 黄家力
+     * @date 2026/1/14 15:55
+     * @return List<String>
+     */
+    R<List<String>> getDataSourceNames();
+
+    /**
     *@Description 获取数据库中所有表的名称
     *@author 黄家力
     *@date 2026/1/14 15:55
