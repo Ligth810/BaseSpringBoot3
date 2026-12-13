@@ -8,6 +8,7 @@
     </parent>
     <groupId>com.example.mcp</groupId>
     <artifactId>mcp</artifactId>
+    <description>数据源信息以及MCP服务，目前仅兼容了MySQL和PostgreSQL数据库</description>
 
     <properties>
         <spring-ai.version>1.1.8</spring-ai.version>
