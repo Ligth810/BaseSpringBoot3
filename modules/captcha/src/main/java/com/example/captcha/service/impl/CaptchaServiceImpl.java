@@ -9,6 +9,7 @@ import com.example.common.captcha.properties.CaptchaProperties;
 import com.example.common.core.constant.GlobalConstants;
 import com.example.common.core.domain.R;
 import com.example.common.core.exception.ServiceException;
+import com.example.common.core.utils.regex.RegexValidator;
 import com.example.common.mail.config.properties.MailProperties;
 import com.example.common.mail.utils.MailUtils;
 import com.example.common.core.constant.Constants;
@@ -44,6 +45,9 @@ public class CaptchaServiceImpl implements CaptchaService {
     public R<Void> emailCode(String email) {
         if (!mailProperties.getEnabled()) {
             return R.fail("当前系统没有开启邮箱功能！");
+        }
+        if (!RegexValidator.isEmail(email)) {
+            return R.fail("请输入正确的邮箱地址！");
         }
         String key = GlobalConstants.CAPTCHA_CODE_KEY + email;
         String code = RandomUtil.randomNumbers(4);

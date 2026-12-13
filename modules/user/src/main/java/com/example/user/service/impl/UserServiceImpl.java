@@ -4,6 +4,7 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.StrUtil;
 import com.example.api.domain.bo.PushPayloadDTO;
 import com.example.api.service.MessageService;
+import com.example.common.core.constant.Constants;
 import com.example.common.core.constant.GlobalConstants;
 import com.example.common.log.enums.LogTypeEnum;
 import cn.hutool.crypto.digest.BCrypt;
@@ -796,6 +797,7 @@ public class UserServiceImpl implements UserService {
             return R.fail("您的权限不足");
         }
         StpUtil.kickout(username);
+        RedisUtils.setCacheObject(KeysEnum.KICKOUT_KEY.getKey()+username, username, Duration.ofMinutes(Constants.KICKOUT_WAITTIME));
         String logStr = "[" + DateUtils.getTime() + "]" + loginUser.getUsername() + "将用户" + username + "踢下线";
         LogUtil.eventLog(loginUser, LogTypeEnum.SYSTEM.getType(), logStr, LogRateEnum.WARN.getRate());
         messageService.publishMessage(
@@ -881,6 +883,7 @@ public class UserServiceImpl implements UserService {
             return R.fail("您的权限不足");
         }
         StpUtil.kickoutByTokenValue(tokenValue);
+        RedisUtils.setCacheObject(KeysEnum.KICKOUT_KEY.getKey()+target.getUsername(), target.getUsername(), Duration.ofMinutes(Constants.KICKOUT_WAITTIME));
         String logStr = "[" + DateUtils.getTime() + "]" + current.getUsername() + "将用户" + target.getUsername() + "的会话踢下线";
         LogUtil.eventLog(current, LogTypeEnum.SYSTEM.getType(), logStr, LogRateEnum.WARN.getRate());
         // 会话被踢但 SSE 连接仍在，直接推送通知被踢用户，前端收到后强制返回登录页

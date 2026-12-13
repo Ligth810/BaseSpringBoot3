@@ -7,6 +7,7 @@ import com.example.common.core.constant.RegexConstants;
 import com.example.common.core.exception.ServiceException;
 import com.example.common.core.utils.BeanCopyUtils;
 import com.example.common.core.utils.StringUtils;
+import com.example.common.mail.config.properties.MailProperties;
 import com.example.systemApi.bo.mail.MailSendBo;
 import com.example.systemApi.bo.mail.MailTemplateBo;
 import com.example.systemApi.bo.mail.SendEmailCodeBo;
@@ -38,6 +39,9 @@ import java.util.regex.Pattern;
 public class MailServiceImpl implements MailService {
 
     @Resource
+    private MailProperties mailProperties;
+
+    @Resource
     private SysMailLogUtilService sysMailLogUtilService;
 
     @Resource
@@ -45,9 +49,11 @@ public class MailServiceImpl implements MailService {
 
     @Override
     public R<String> sendVerificationCode(SendEmailCodeBo bo) {
+        if (!mailProperties.getEnabled()) {
+            return R.fail("当前系统没有开启邮箱功能！");
+        }
         String email = bo.getEmail();
         String businessType = StrUtil.isNotBlank(bo.getBusinessType()) ? bo.getBusinessType() : EmailBusinessType.DEFAULT;
-
         String frequencyKey  = GlobalConstants.CAPTCHA_EXPIRATION_KEY + email;
         Boolean hasFrequencyKey = RedisUtils.hasKey(frequencyKey);
         // 检查发送频率 - 如果需要保留，可以基于邮箱限制

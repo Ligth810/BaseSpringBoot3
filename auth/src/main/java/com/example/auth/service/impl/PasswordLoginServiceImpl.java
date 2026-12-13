@@ -54,6 +54,13 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         if (user.getDisable() != 0) {
             return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
         }
+        // 检查是否被踢下线
+        String kickoutKey = KeysEnum.KICKOUT_KEY.getKey() + username;
+        String kickoutValue = RedisUtils.getCacheObject(kickoutKey);
+        if (kickoutValue != null) {
+            long expireTime = RedisUtils.getTimeToLive(kickoutKey);
+            return R.fail("账号已被踢下线，请在" + expireTime + "秒后重试");
+        }
         // 检查是否被锁定
         String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + username;
         // 检查用户是否被锁定
@@ -107,13 +114,20 @@ public class PasswordLoginServiceImpl implements PasswordLoginService {
         if(user == null){
             return R.fail(MsgEnum.NOUSER_ERROR.getMsg());
         }
+        // 检查是否禁用
         Long disable = user.getDisable();
         if (disable != 0) {
             return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
         }
-        // 先检查是否被锁定
-        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + bo.getUsername();
+        // 检查是否被踢下线
+        String kickoutKey = KeysEnum.KICKOUT_KEY.getKey() + bo.getUsername();
+        String kickoutValue = RedisUtils.getCacheObject(kickoutKey);
+        if (kickoutValue != null) {
+            long expireTime = RedisUtils.getTimeToLive(kickoutKey);
+            return R.fail("账号已被踢下线，请在" + expireTime + "秒后重试");
+        }
         // 检查用户是否被锁定
+        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + bo.getUsername();
         String lockValue = RedisUtils.getCacheObject(lockKey);
         if (lockValue != null) {
             long expireTime = RedisUtils.getTimeToLive(lockKey);

@@ -44,15 +44,6 @@ public class SmsLoginServiceImpl implements SmsLoginService {
 
     @Override
     public R<String> login(PhoneLoginBo bo) {
-
-        // 先检查是否被锁定（使用手机号作为锁定key）
-        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + bo.getPhone();
-        // 检查用户是否被锁定
-        String lockValue = RedisUtils.getCacheObject(lockKey);
-        if (lockValue != null) {
-            long expireTime = RedisUtils.getTimeToLive(lockKey);
-            return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
-        }
         // 查询用户
         UserEntity user = userMapper.findByPropertyOne(UserEntity::getPhone, bo.getPhone());
         if (user == null){
@@ -62,6 +53,20 @@ public class SmsLoginServiceImpl implements SmsLoginService {
         Long disable = user.getDisable();
         if (disable != null && disable != 0) {
             return R.fail(SystemEnums.ACCOUNT_EXCEPTION_ERROR.getMsg());
+        }
+        // 检查是否被踢下线
+        String kickoutKey = KeysEnum.KICKOUT_KEY.getKey() + user.getUsername();
+        String kickoutValue = RedisUtils.getCacheObject(kickoutKey);
+        if (kickoutValue != null) {
+            long expireTime = RedisUtils.getTimeToLive(kickoutKey);
+            return R.fail("账号已被踢下线，请在" + expireTime + "秒后重试");
+        }
+        // 检查用户是否被锁定（使用手机号作为锁定key）
+        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + bo.getPhone();
+        String lockValue = RedisUtils.getCacheObject(lockKey);
+        if (lockValue != null) {
+            long expireTime = RedisUtils.getTimeToLive(lockKey);
+            return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
         }
         // 从Redis获取验证码
         String key = KeysEnum.PREFIX_VERIFICATION_CODE.getKey() + bo.getPhone();

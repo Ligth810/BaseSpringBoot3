@@ -1,5 +1,6 @@
 package com.example.captcha.service.impl;
 
+import com.example.common.core.constant.GlobalConstants;
 import com.example.common.core.domain.R;
 import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.ShearCaptcha;
@@ -24,7 +25,7 @@ public class ShearCaptchaServiceImpl implements ShearCaptchaService {
             // 参数：宽200，高100，验证码字符数4，干扰线宽度4
             ShearCaptcha shearCaptcha = CaptchaUtil.createShearCaptcha(200, 100, 4, 4);
             String code = shearCaptcha.getCode();
-            String captchaKey = "captcha_" + UUID.randomUUID();
+            String captchaKey = GlobalConstants.GLOBAL_REDIS_KEY + UUID.randomUUID();
 
             // 存储到Redis，2分钟过期
             RedisUtils.setCacheObject("captcha:" + captchaKey, code, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
@@ -47,7 +48,7 @@ public class ShearCaptchaServiceImpl implements ShearCaptchaService {
             // 生成扭曲干扰的验证码
             ShearCaptcha shearCaptcha = CaptchaUtil.createShearCaptcha(200, 100, 4, 4);
             String code = shearCaptcha.getCode();
-            String captchaKey = "captcha_" + UUID.randomUUID();
+            String captchaKey = GlobalConstants.GLOBAL_REDIS_KEY + UUID.randomUUID();
 
             // 存储到Redis，2分钟过期
             RedisUtils.setCacheObject("captcha:" + captchaKey, code, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));

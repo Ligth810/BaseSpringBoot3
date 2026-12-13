@@ -330,6 +330,7 @@ public class UserController {
     public R<List<OnlineUserVo>> getOnlineUserList() {
         return userService.getOnlineUserList();
     }
+
     @PostMapping("/kickoutByToken")
     @Operation(summary = "根据token会话踢人下线")
     @Log(title = "在线用户", businessType = BusinessType.LOGOUT, logRate = LogRateEnum.WARN)

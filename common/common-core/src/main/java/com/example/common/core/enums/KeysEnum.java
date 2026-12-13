@@ -8,6 +8,8 @@ public enum KeysEnum {
 
     LOGIN_FAIL_KEY("login:fail:","登录失败次数"),
 
+    KICKOUT_KEY("kickout:","踢人下线"),
+
     LOCKED("locked","锁定"),
 
     CAPTCHA("captcha:","验证码"),

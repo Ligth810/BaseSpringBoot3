@@ -10,6 +10,10 @@ import java.time.Duration;
 public class PhoneLoginUtil {
 
     /**
+     * 检查手机号是否被锁定
+     */
+
+    /**
      * 处理手机号登录失败
      */
     public static R<String> handlePhoneLoginFailed(String phone) {

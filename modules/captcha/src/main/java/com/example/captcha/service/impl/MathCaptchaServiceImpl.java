@@ -2,6 +2,7 @@ package com.example.captcha.service.impl;
 
 import com.example.captcha.service.MathCaptchaService;
 import com.example.common.core.constant.Constants;
+import com.example.common.core.constant.GlobalConstants;
 import com.example.common.redis.utils.RedisUtils;
 import com.google.code.kaptcha.Producer;
 import jakarta.annotation.Resource;
@@ -50,7 +51,7 @@ public class MathCaptchaServiceImpl implements MathCaptchaService {
 
             // 3. 生成验证码图片
             BufferedImage image = producer.createImage(num1 + operator + num2 + "=?");
-            String captchaKey = "captcha_" + UUID.randomUUID();
+            String captchaKey = GlobalConstants.GLOBAL_REDIS_KEY + UUID.randomUUID();
 
             // 4. 存储到Redis，2分钟过期
             RedisUtils.setCacheObject("captcha:" + captchaKey, result, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
@@ -88,7 +89,7 @@ public class MathCaptchaServiceImpl implements MathCaptchaService {
 
             // 3. 生成验证码图片
             BufferedImage image = producer.createImage(num1 + "×" + num2 + "=?");
-            String captchaKey = "captcha_" + UUID.randomUUID();
+            String captchaKey = GlobalConstants.GLOBAL_REDIS_KEY + UUID.randomUUID();
 
             // 4. 存储到Redis，2分钟过期
             RedisUtils.setCacheObject("captcha:" + captchaKey, result, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));

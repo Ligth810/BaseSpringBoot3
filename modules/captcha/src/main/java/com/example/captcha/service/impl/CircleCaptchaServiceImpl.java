@@ -3,6 +3,7 @@ package com.example.captcha.service.impl;
 import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.CircleCaptcha;
 import com.example.captcha.service.CircleCaptchaService;
+import com.example.common.core.constant.GlobalConstants;
 import com.example.common.core.domain.R;
 import com.example.common.core.constant.Constants;
 import com.example.common.redis.utils.RedisUtils;
@@ -23,7 +24,7 @@ public class CircleCaptchaServiceImpl implements CircleCaptchaService {
             // 生成圆圈干扰的验证码
             CircleCaptcha circleCaptcha = CaptchaUtil.createCircleCaptcha(200, 100, 4, 20);
             String code = circleCaptcha.getCode();
-            String captchaKey = "captcha_" + UUID.randomUUID();
+            String captchaKey = GlobalConstants.GLOBAL_REDIS_KEY + UUID.randomUUID();
 
             // 存储到Redis，2分钟过期
             RedisUtils.setCacheObject("captcha:" + captchaKey, code, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
@@ -46,7 +47,7 @@ public class CircleCaptchaServiceImpl implements CircleCaptchaService {
             // 生成圆圈干扰的验证码
             CircleCaptcha circleCaptcha = CaptchaUtil.createCircleCaptcha(200, 100, 4, 20);
             String code = circleCaptcha.getCode();
-            String captchaKey = "captcha_" + UUID.randomUUID();
+            String captchaKey = GlobalConstants.GLOBAL_REDIS_KEY + UUID.randomUUID();
 
             // 存储到Redis，2分钟过期
             RedisUtils.setCacheObject("captcha:" + captchaKey, code, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));

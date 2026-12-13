@@ -85,6 +85,11 @@ public interface Constants {
     long LOGINFAIL_LOCKTIME = 15;
 
     /**
+     * 用户被踢下线等待时间 redis key（分钟）
+     */
+    long KICKOUT_WAITTIME = 10;
+
+    /**
      * 登陆失败key过期时间（小时）
      */
     long LOGINFAIL_EXPIRATION = 24;
