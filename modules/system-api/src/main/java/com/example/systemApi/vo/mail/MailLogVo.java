@@ -2,7 +2,7 @@ package com.example.systemApi.vo.mail;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 邮件发送记录视图对象
@@ -48,8 +48,8 @@ public class MailLogVo {
     private String messageId;
 
     @Schema(description = "发送时间")
-    private Date sendTime;
+    private LocalDateTime sendTime;
 
     @Schema(description = "创建时间")
-    private Date createTime;
+    private LocalDateTime createTime;
 }
