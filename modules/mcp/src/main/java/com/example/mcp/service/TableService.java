@@ -20,15 +20,15 @@ public interface TableService {
     *@date 2026/1/14 15:55
     *@return List<String>
     */
-    R<List<String>> getTableNames();
+    R<List<String>> getTableNames(String dsName);
 
-     /**
+    /**
      * @description 获取数据库中所有表的数量
      * @author 黄家力
      * @date 2026/1/14 15:55
      * @return Integer
      */
-    R<Integer> getTableCount();
+    R<Integer> getTableCount(String dsName);
 
     /**
     *@Description 获取数据库表结构信息
@@ -37,7 +37,7 @@ public interface TableService {
     *@date 2026/1/14 15:55
     *@return List<Map<String, Object>>
     */
-    R<List<Map<String, Object>>> getTableInfo(String tableName);
+    R<List<Map<String, Object>>> getTableInfo(String dsName,String tableName);
 
     /**
      * @description 获取数据库表字段列表
@@ -46,7 +46,7 @@ public interface TableService {
      * @param tableName
      * @return List<String>
      */
-    R<List<String>> getTableColumns(String tableName);
+    R<List<String>> getTableColumns(String dsName,String tableName);
 
      /**
      * @description 获取数据库表字段数量
@@ -55,7 +55,7 @@ public interface TableService {
      * @param tableName
      * @return Integer
      */
-    R<Integer> getTableColumnsCount(String tableName);
+    R<Integer> getTableColumnsCount(String dsName,String tableName);
 
     /**
      * @description 获取数据库表字段信息
@@ -65,23 +65,25 @@ public interface TableService {
      * @param columnName
      * @return Map<String, Object>
      */
-    R<Map<String, Object>> getColumnInfo(String tableName, String columnName);
+    R<Map<String, Object>> getColumnInfo(String dsName,String tableName, String columnName);
 
     /**
      *@Description 使用SQL语句直接获取数据
-     *@param sql
+     *@param dsName 数据源名称
+     *@param sql sql语句
      *@author 黄家力
      *@date 2026/1/14 16:00
      *@return Map<String, Object>
      */
-    R<Map<String, Object>> getDataBySql(String sql);
+    R<Map<String, Object>> getDataBySql(String dsName,String sql);
 
     /**
      *@Description 执行SQL更新操作（INSERT/UPDATE/DELETE），返回影响的行数
-     *@param sql
+     *@param dsName 数据源名称
+     *@param sql sql语句
      *@author 黄家力
      *@date 2026/1/14 16:00
      *@return Map<String, Object>
      */
-    R<Map<String, Object>> executeUpdateBySql(String sql);
+    R<Map<String, Object>> executeUpdateBySql(String dsName,String sql);
 }

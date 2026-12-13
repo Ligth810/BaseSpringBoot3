@@ -1,6 +1,7 @@
 package com.example.mcp.service.impl;
 
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
+import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
 import com.example.common.core.domain.R;
 import com.example.mcp.service.TableService;
 import org.springframework.ai.tool.annotation.Tool;
@@ -31,93 +32,141 @@ public class TableServiceImpl implements TableService {
 
     @Override
     @Tool(name = "getTableNames", description = "获取数据库表名列表")
-    public R<List<String>> getTableNames() {
-        // 获取当前连接的数据库名称
-        String sql = "SHOW TABLES";
-        return R.ok(jdbcTemplate.queryForList(sql, String.class));
+    public R<List<String>> getTableNames(String dsName) { // 增加数据源名称参数
+        try {
+            if (dsName == null || dsName.isEmpty() || dsName.equals("master")) {
+                // 获取当前连接的数据库名称
+                String sql = "SHOW TABLES";
+                return R.ok(jdbcTemplate.queryForList(sql, String.class));
+            }
+            // 1. 手动切换到指定数据源
+            // 注意：这里用 push 压栈，配合下面的 poll 出栈，确保线程安全
+            DynamicDataSourceContextHolder.push(dsName);
+            // 2. 执行查询，此时 jdbcTemplate 会从 dsName 对应的连接池获取连接
+            String sql = "SELECT tablename FROM pg_tables WHERE schemaname = 'public'";
+            List<String> tables = jdbcTemplate.queryForList(sql, String.class);
+            return R.ok(tables);
+        } catch (Exception e) {
+            // 处理数据源不存在或查询失败的情况
+            return R.fail("查询表名失败: " + e.getMessage());
+        } finally {
+            // 3. 关键：无论成功失败，都必须清空当前线程的数据源上下文
+            // 否则线程复用会导致后续请求误用这个数据源
+            DynamicDataSourceContextHolder.poll();
+        }
     }
 
     @Override
     @Tool(name = "getTableCount", description = "获取数据库表数量")
-    public R<Integer> getTableCount() {
-        String sql = "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()";
-        Integer count = jdbcTemplate.queryForObject(sql, Integer.class);
-        return R.ok(count == null ? 0 : count);
+    public R<Integer> getTableCount(String dsName) {
+        boolean pushed = false;
+        try {
+            String sql;
+            if (dsName == null || dsName.isEmpty() || dsName.equals("master")) {
+                sql = "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()";
+            } else {
+                DynamicDataSourceContextHolder.push(dsName);
+                pushed = true;
+                sql = "SELECT COUNT(*) FROM information_schema.tables " +
+                        "WHERE table_schema NOT IN ('pg_catalog', 'information_schema') " +
+                        "AND table_type = 'BASE TABLE'";
+            }
+            Integer count = jdbcTemplate.queryForObject(sql, Integer.class);
+            return R.ok(count == null ? 0 : count);
+        } catch (Exception e) {
+            return R.fail("查询表数量失败: " + e.getMessage());
+        } finally {
+            if (pushed) {
+                DynamicDataSourceContextHolder.poll();
+            }
+        }
     }
 
     @Override
     @Tool(name = "getTableInfo", description = "获取数据库表结构信息")
-    public R<List<Map<String, Object>>> getTableInfo(String tableName) {
+    public R<List<Map<String, Object>>> getTableInfo(String dsName, String tableName) {
         try {
-            // 复用 fetchColumns（内部 finally 中正确关闭 Connection/ResultSet，避免连接池耗尽）
-            return R.ok(fetchColumns(tableName));
-        } catch (SQLException e) {
+            return R.ok(withDataSource(dsName, () -> fetchColumns(dsName, tableName)));
+        } catch (Exception e) {
             return R.fail("获取表结构信息失败: " + e.getMessage());
         }
     }
 
     @Override
     @Tool(name = "getTableColumns", description = "获取数据库表字段列表")
-    public R<List<String>> getTableColumns(String tableName) {
+    public R<List<String>> getTableColumns(String dsName, String tableName) {
         try {
-            List<Map<String, Object>> allColumns = fetchColumns(tableName);
+            List<Map<String, Object>> allColumns = withDataSource(dsName, () -> fetchColumns(dsName, tableName));
             List<String> columnNames = new ArrayList<>(allColumns.size());
             for (Map<String, Object> col : allColumns) {
                 columnNames.add((String) col.get("columnName"));
             }
             return R.ok(columnNames);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             return R.fail("获取表字段列表失败: " + e.getMessage());
         }
     }
 
     @Override
     @Tool(name = "getTableColumnsCount", description = "获取数据库表字段数量")
-    public R<Integer> getTableColumnsCount(String tableName) {
+    public R<Integer> getTableColumnsCount(String dsName, String tableName) {
         try {
-            List<Map<String, Object>> allColumns = fetchColumns(tableName);
-            List<String> columnNames = new ArrayList<>(allColumns.size());
-            for (Map<String, Object> col : allColumns) {
-                columnNames.add((String) col.get("columnName"));
-            }
-            return R.ok(columnNames.size());
-        } catch (SQLException e) {
-            return R.fail("获取表字段列表失败: " + e.getMessage());
+            List<Map<String, Object>> allColumns = withDataSource(dsName, () -> fetchColumns(dsName, tableName));
+            return R.ok(allColumns.size());
+        } catch (Exception e) {
+            return R.fail("获取表字段数量失败: " + e.getMessage());
         }
     }
 
     @Override
     @Tool(name = "getColumnInfo", description = "获取数据库表字段信息")
-    public R<Map<String, Object>> getColumnInfo(String tableName, String columnName) {
+    public R<Map<String, Object>> getColumnInfo(String dsName, String tableName, String columnName) {
         if (columnName == null || columnName.trim().isEmpty()) {
             return R.fail("字段名不能为空");
         }
         try {
-            List<Map<String, Object>> allColumns = fetchColumns(tableName);
+            List<Map<String, Object>> allColumns = withDataSource(dsName, () -> fetchColumns(dsName, tableName));
             for (Map<String, Object> col : allColumns) {
-                // 注意：部分数据库字段名大小写敏感，这里用 equalsIgnoreCase 兼容
                 if (columnName.equalsIgnoreCase((String) col.get("columnName"))) {
                     return R.ok(col);
                 }
             }
             return R.fail("表 [" + tableName + "] 中不存在字段 [" + columnName + "]");
-        } catch (SQLException e) {
+        } catch (Exception e) {
             return R.fail("获取字段信息失败: " + e.getMessage());
         }
     }
 
-    /**
-     * 私有方法：获取指定表的全部列元数据
-     */
-    private List<Map<String, Object>> fetchColumns(String tableName) throws SQLException {
+    private <T> T withDataSource(String dsName, java.util.concurrent.Callable<T> action) throws Exception {
+        boolean pushed = false;
+        try {
+            if (!(dsName == null || dsName.isEmpty() || "master".equals(dsName))) {
+                DynamicDataSourceContextHolder.push(dsName);
+                pushed = true;
+            }
+            return action.call();
+        } finally {
+            if (pushed) {
+                DynamicDataSourceContextHolder.poll();
+            }
+        }
+    }
+
+    private List<Map<String, Object>> fetchColumns(String dsName, String tableName) throws SQLException {
         List<Map<String, Object>> columnInfoList = new ArrayList<>();
         Connection conn = null;
         ResultSet columns = null;
         try {
             conn = jdbcTemplate.getDataSource().getConnection();
-            String databaseName = conn.getCatalog();
             DatabaseMetaData metaData = conn.getMetaData();
-            columns = metaData.getColumns(databaseName, null, tableName, null);
+            String catalog = null;
+            String schema = null;
+            if (dsName == null || dsName.isEmpty() || "master".equals(dsName)) {
+                catalog = conn.getCatalog();
+            } else {
+                schema = "public";
+            }
+            columns = metaData.getColumns(catalog, schema, tableName, null);
             while (columns.next()) {
                 Map<String, Object> columnInfo = new LinkedHashMap<>();
                 columnInfo.put("columnName", columns.getString("COLUMN_NAME"));
@@ -138,17 +187,15 @@ public class TableServiceImpl implements TableService {
     }
 
     @Override
-    @Tool(name = "getDataBySql",description = "使用SQL语句直接获取数据")
-    public R<Map<String, Object>> getDataBySql(String sql) {
+    @Tool(name = "getDataBySql", description = "使用SQL语句直接获取数据")
+    public R<Map<String, Object>> getDataBySql(String dsName, String sql) {
         try {
             String upperSql = sql.toUpperCase();
             // 必须是SELECT开头
             if (!upperSql.startsWith("SELECT")) {
                 return R.fail("查询数据失败: SQL语句必须以SELECT开头");
             }
-            // 执行查询
-            List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql);
-            // 获取列信息
+            List<Map<String, Object>> rows = withDataSource(dsName, () -> jdbcTemplate.queryForList(sql));
             List<String> columnNames = new ArrayList<>();
             if (!rows.isEmpty()) {
                 columnNames.addAll(rows.get(0).keySet());
@@ -167,16 +214,15 @@ public class TableServiceImpl implements TableService {
     }
 
     @Override
-    @Tool(name = "executeUpdateBySql",description = "执行SQL（INSERT/UPDATE/DELETE），返回影响的行数")
-    public R<Map<String, Object>> executeUpdateBySql(String sql) {
+    @Tool(name = "executeUpdateBySql", description = "执行SQL（INSERT/UPDATE/DELETE），返回影响的行数")
+    public R<Map<String, Object>> executeUpdateBySql(String dsName, String sql) {
         try {
             String upperSql = sql.toUpperCase();
             // 必须是INSERT、UPDATE、DELETE开头
             if (!upperSql.startsWith("INSERT") && !upperSql.startsWith("UPDATE") && !upperSql.startsWith("DELETE")) {
                 return R.fail("执行更新失败: SQL语句必须以INSERT、UPDATE或DELETE开头");
             }
-            // 执行更新操作
-            int affectedRows = jdbcTemplate.update(sql);
+            int affectedRows = withDataSource(dsName, () -> jdbcTemplate.update(sql));
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("success", true);
             result.put("affectedRows", affectedRows);

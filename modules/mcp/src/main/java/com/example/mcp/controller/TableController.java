@@ -37,77 +37,95 @@ public class TableController {
 
     @PostMapping("/getTableNames")
     @Operation(summary = "获取数据库表名称列表")
+    @Parameters({
+            @Parameter(name = "dsName", description = "数据源名称", required = false)
+    })
     @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
-    public R<List<String>> getTableNames() {
-        return tableService.getTableNames();
+    public R<List<String>> getTableNames(String dsName) {
+        return tableService.getTableNames(dsName);
     }
 
     @PostMapping("/getTableNum")
     @Operation(summary = "获取数据库表数量")
+    @Parameters({
+            @Parameter(name = "dsName", description = "数据源名称", required = false)
+    })
     @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
-    public R<Integer> getTableNum() {
-        return tableService.getTableCount();
+    public R<Integer> getTableNum(String dsName) {
+        return tableService.getTableCount(dsName);
     }
 
     @PostMapping("/getTableInfo")
     @Operation(summary = "获取数据库表结构信息")
     @Parameters({
+            @Parameter(name = "dsName", description = "数据源名称", required = true),
             @Parameter(name = "tableName", description = "表名称", required = true)
     })
     @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
-    public R<List<Map<String, Object>>> getTableInfo(@Valid @NotBlank(message = "表名称不能为空") String tableName) {
-        return tableService.getTableInfo(tableName);
+    public R<List<Map<String, Object>>> getTableInfo(@Valid @NotBlank(message = "数据源名称不能为空") String dsName,
+                                                     @Valid @NotBlank(message = "表名称不能为空") String tableName) {
+        return tableService.getTableInfo(dsName,tableName);
     }
 
     @PostMapping("/getTableColumns")
     @Operation(summary = "获取数据库表字段列表")
     @Parameters({
+            @Parameter(name = "dsName", description = "数据源名称", required = true),
             @Parameter(name = "tableName", description = "表名称", required = true)
     })
     @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
-    public R<List<String>> getTableColumns(@Valid @NotBlank(message = "表名称不能为空") String tableName) {
-        return tableService.getTableColumns(tableName);
+    public R<List<String>> getTableColumns(@Valid @NotBlank(message = "数据源名称不能为空") String dsName,
+                                           @Valid @NotBlank(message = "表名称不能为空") String tableName) {
+        return tableService.getTableColumns(dsName,tableName);
     }
 
     @PostMapping("/getTableColumnsCount")
     @Operation(summary = "获取数据库表字段数量")
     @Parameters({
+            @Parameter(name = "dsName", description = "数据源名称", required = true),
             @Parameter(name = "tableName", description = "表名称", required = true)
     })
     @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
-    public R<Integer> getTableColumnsCount(@Valid @NotBlank(message = "表名称不能为空") String tableName) {
-        return tableService.getTableColumnsCount(tableName);
+    public R<Integer> getTableColumnsCount(@Valid @NotBlank(message = "数据源名称不能为空") String dsName,
+                                           @Valid @NotBlank(message = "表名称不能为空") String tableName) {
+        return tableService.getTableColumnsCount(dsName,tableName);
     }
 
     @PostMapping("/getColumnInfo")
     @Operation(summary = "获取数据库表字段信息")
     @Parameters({
+            @Parameter(name = "dsName", description = "数据源名称", required = true),
             @Parameter(name = "tableName", description = "表名称", required = true),
             @Parameter(name = "columnName", description = "字段名称", required = true)
     })
     @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO)
-    public R<Map<String, Object>> getColumnInfo(@Valid @NotBlank(message = "表名称不能为空") String tableName,
+    public R<Map<String, Object>> getColumnInfo(@Valid @NotBlank(message = "数据源名称不能为空") String dsName,
+                                                @Valid @NotBlank(message = "表名称不能为空") String tableName,
                                                 @Valid @NotBlank(message = "字段名称不能为空") String columnName) {
-        return tableService.getColumnInfo(tableName, columnName);
+        return tableService.getColumnInfo(dsName,tableName, columnName);
     }
 
     @PostMapping("/getDataBySql")
     @Operation(summary = "根据SQL查询数据")
     @Parameters({
+            @Parameter(name = "dsName", description = "数据源名称", required = true),
             @Parameter(name = "sql", description = "SQL语句", required = true)
     })
     @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
-    public R<Map<String, Object>> getDataBySql(@Valid @NotBlank(message = "SQL语句不能为空") String sql) {
-        return tableService.getDataBySql(sql);
+    public R<Map<String, Object>> getDataBySql(@Valid @NotBlank(message = "数据源名称不能为空") String dsName,
+                                               @Valid @NotBlank(message = "SQL语句不能为空") String sql) {
+        return tableService.getDataBySql(dsName,sql);
     }
 
     @PostMapping("/executeUpdateBySql")
     @Operation(summary = "根据SQL执行更新操作")
     @Parameters({
+            @Parameter(name = "dsName", description = "数据源名称", required = true),
             @Parameter(name = "sql", description = "SQL语句", required = true)
     })
     @Log(title = "mcp接口", businessType= BusinessType.OTHER,logRate= LogRateEnum.WARN)
-    public R<Map<String, Object>> executeUpdateBySql(@Valid @NotBlank(message = "SQL语句不能为空") String sql) {
-        return tableService.executeUpdateBySql(sql);
+    public R<Map<String, Object>> executeUpdateBySql(@Valid @NotBlank(message = "数据源名称不能为空") String dsName,
+                                                     @Valid @NotBlank(message = "SQL语句不能为空") String sql) {
+        return tableService.executeUpdateBySql(dsName,sql);
     }
 }
