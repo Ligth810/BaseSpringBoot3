@@ -4,7 +4,6 @@ import com.example.common.log.annotation.Log;
 import com.example.common.log.enums.BusinessType;
 import com.example.common.log.enums.LogRateEnum;
 import com.example.systemApi.service.ChatService;
-import com.example.systemApi.vo.chat.ChatResponse;
 import com.example.common.core.config.properties.DeepSeekProperties;
 import io.github.pigmesh.ai.deepseek.core.DeepSeekClient;
 import io.github.pigmesh.ai.deepseek.core.chat.ChatCompletionRequest;
@@ -40,16 +39,6 @@ public class ChatController {
 
     @Autowired
     private DeepSeekClient deepSeekClient;
-
-    @PostMapping("/Chat")
-    @Operation(summary = "生成Json格式文本")
-    @Parameters({
-            @Parameter(name = "request", description = "请求参数", required = true)
-    })
-    @Log(title = "AI对话接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO,isSaveResponseData = false)
-    public ChatResponse generateJson(@Valid @NotBlank(message = "内容不能为空") String request) {
-        return chatService.generateJson(request);
-    }
 
     @PostMapping("/ChatMD")
     @Operation(summary = "生成Markdown格式文本")
@@ -111,7 +100,7 @@ public class ChatController {
                 .addUserMessage(prompt.trim())
                 .maxTokens(deepSeekProperties.getMaxTokens())
                 .temperature(deepSeekProperties.getTemperature())
-                //                .reasoningEffort("none")  //("none/low/high/max")(none 表示关闭思考模式)
+                //                .reasoningEffort("none")  //("none/low/high/max")(none 表示关闭思考模式,默认为high)
                 .stream(true)
                 .build();
         return deepSeekClient.chatFluxCompletion(request)

@@ -2,9 +2,9 @@ package com.example.systemApi.service.impl;
 
 import com.example.systemApi.bo.chat.ChatRequest;
 import com.example.systemApi.service.ChatService;
-import com.example.systemApi.vo.chat.ChatResponse;
 import com.example.common.core.config.properties.DeepSeekProperties;
 import com.example.common.core.enums.AIChatEnum;
+import com.example.systemApi.vo.chat.ChatResponse;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
@@ -22,30 +22,6 @@ public class ChatServiceImpl implements ChatService {
 
     @Resource(name = "deepseekWebClient")
     private WebClient deepseekWebClient;
-
-    @Override
-    public ChatResponse generateJson(String prompt) {
-        // 构建请求体
-        ChatRequest request = ChatRequest.builder()
-                .model(deepSeekProperties.getModel())
-                .messages(List.of(
-                        ChatRequest.Message.builder().role(AIChatEnum.SYSTEM.getAIType()).content("你是一个友好、专业的AI助手。请用简洁清晰的语言回答用户问题。").build(),
-                        ChatRequest.Message.builder().role(AIChatEnum.USER.getAIType()).content(prompt).build()
-                ))
-                .maxTokens(deepSeekProperties.getMaxTokens())
-                .temperature(deepSeekProperties.getTemperature())
-                .build();
-
-        // 发送请求并返回完整响应
-        ChatResponse response = deepseekWebClient.post()
-                .uri(deepSeekProperties.getChatEndpoint())
-                .header(HttpHeaders.AUTHORIZATION, "Bearer " + deepSeekProperties.getApiKey())
-                .bodyValue(request)
-                .retrieve()
-                .bodyToMono(ChatResponse.class)
-                .block();
-        return response;
-    }
 
     @Override
     public String generateMarkdown(String prompt) {
@@ -67,6 +43,7 @@ public class ChatServiceImpl implements ChatService {
                 .bodyValue(request)
                 .retrieve()
                 .bodyToMono(ChatResponse.class)
+                // 提取Markdown内容。注释.map返回JSON格式
                 .map(res -> res.getChoices().get(0).getMessage().getContent())
                 .block();
     }
