@@ -5,7 +5,6 @@ import com.example.common.log.enums.BusinessType;
 import com.example.common.log.enums.LogRateEnum;
 import com.example.systemApi.service.LocationService;
 import com.example.systemApi.vo.location.LocationFWVo;
-import com.example.systemApi.vo.location.LocationResponse;
 import com.example.systemApi.vo.location.LocationVo;
 import com.example.common.core.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,13 +27,6 @@ public class LocationController {
     @Log(title = "腾讯定位接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
     public R<LocationVo> getIpLocation() {
         return locationService.getIpLocation();
-    }
-
-    @GetMapping("/ipOriginal")
-    @Operation(summary = "获取用户IP地址(原始格式)")
-    @Log(title = "腾讯定位接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
-    public R<LocationResponse> getIpLocationOriginal() {
-        return locationService.getLocationOriginal();
     }
 
     @GetMapping("/ipdw")

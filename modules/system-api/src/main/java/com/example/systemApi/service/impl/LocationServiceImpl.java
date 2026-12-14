@@ -4,7 +4,6 @@ import com.example.common.core.config.properties.LocationProperties;
 import com.example.common.core.enums.LocationMsgEnum;
 import com.example.systemApi.service.LocationService;
 import com.example.systemApi.vo.location.LocationFWVo;
-import com.example.systemApi.vo.location.LocationResponse;
 import com.example.systemApi.vo.location.LocationVo;
 import com.example.common.core.domain.R;
 import com.example.common.core.enums.LocationEnum;
@@ -63,36 +62,6 @@ public class LocationServiceImpl implements LocationService {
                 LocationVo locationVo = objectMapper.treeToValue(resultNode, LocationVo.class);
                 RedisUtils.setCacheObject(LocationEnum.LOCATIONZDY.getKey() + userId, locationVo, Duration.ofHours(1));
                 return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), locationVo);
-            }
-        } catch (Exception e) {
-            return R.fail(LocationMsgEnum.IPDW_ERROR.getMsg(), e.getMessage());
-        }
-    }
-
-    @Override
-    public R<LocationResponse> getLocationOriginal() {
-        try {
-            LoginUserDO loginUserDO = LoginHelper.getLoginUser();
-            Long userId = loginUserDO.getId();
-            LocationResponse vo = RedisUtils.getCacheObject(LocationEnum.LOCATIONORIGINAL.getKey() + userId);
-            if (vo != null) {
-                return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), vo);
-            } else {
-                // 构建请求URL
-                String url = UriComponentsBuilder.fromUriString(locationProperties.getUrl())
-                        .queryParam("key", locationProperties.getKey())
-                        .queryParam("output", "json")
-                        .build()
-                        .toUriString();
-
-                // 发送请求并获取响应（同步阻塞）
-                LocationResponse responseBody = locationWebClient.get()
-                        .uri(url)
-                        .retrieve()
-                        .bodyToMono(LocationResponse.class)
-                        .block();  // 阻塞直到拿到结果
-                RedisUtils.setCacheObject(LocationEnum.LOCATIONORIGINAL.getKey() + userId, responseBody, Duration.ofHours(1));
-                return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), responseBody);
             }
         } catch (Exception e) {
             return R.fail(LocationMsgEnum.IPDW_ERROR.getMsg(), e.getMessage());
