@@ -4,7 +4,6 @@ import com.example.common.core.config.properties.DeepSeekProperties;
 import io.netty.channel.ChannelOption;
 import io.netty.handler.timeout.ReadTimeoutHandler;
 import io.netty.handler.timeout.WriteTimeoutHandler;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,8 +21,7 @@ import java.util.concurrent.TimeUnit;
 @EnableConfigurationProperties(DeepSeekProperties.class)
 public class WebClientConfig {
 
-    @Bean
-    @Qualifier("locationWebClient")
+    @Bean(name = "locationWebClient")
     public WebClient locationWebClient() {
         return WebClient.builder()
                 .baseUrl("https://lbs.qq.com/")
@@ -41,8 +39,7 @@ public class WebClientConfig {
                 .build();
     }
 
-    @Bean
-    @Qualifier("pythonWebClient")
+    @Bean(name = "pythonWebClient")
     public WebClient pythonWebClient() {
         return WebClient.builder()
                 .baseUrl("http://localhost:8000")
@@ -60,8 +57,7 @@ public class WebClientConfig {
                 .build();
     }
 
-    @Bean
-    @Qualifier("deepseekWebClient")
+    @Bean(name = "deepseekWebClient")
     public WebClient deepseekWebClient(DeepSeekProperties deepSeekProperties) {
         ConnectionProvider connectionProvider = ConnectionProvider.builder("deepseek-connection-pool")
                 .maxConnections(50)

@@ -7,7 +7,6 @@ import com.example.common.core.config.properties.DeepSeekProperties;
 import com.example.common.core.enums.AIChatEnum;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -21,8 +20,7 @@ public class ChatServiceImpl implements ChatService {
     @Resource
     private DeepSeekProperties deepSeekProperties;
 
-    @Resource
-    @Qualifier("deepseekWebClient")
+    @Resource(name = "deepseekWebClient")
     private WebClient deepseekWebClient;
 
     @Override

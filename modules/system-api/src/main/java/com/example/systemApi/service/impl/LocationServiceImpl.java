@@ -13,7 +13,6 @@ import com.example.common.satoken.utils.LoginHelper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Resource;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -29,8 +28,7 @@ public class LocationServiceImpl implements LocationService {
     @Resource
     private LocationProperties locationProperties;
 
-    @Resource
-    @Qualifier("locationWebClient")
+    @Resource(name = "locationWebClient")
     private WebClient locationWebClient;
 
     @Override

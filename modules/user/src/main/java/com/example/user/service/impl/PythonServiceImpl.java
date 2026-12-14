@@ -6,7 +6,6 @@ import com.example.user.vo.fastApi.addVo;
 import com.example.user.service.PythonService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -15,8 +14,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 @Service
 public class PythonServiceImpl implements PythonService {
 
-    @Resource
-    @Qualifier("pythonWebClient")
+    @Resource(name = "pythonWebClient")
     private WebClient pythonWebClient;
 
     @Override
