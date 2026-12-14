@@ -13,12 +13,6 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.example.common-security</groupId>
-            <artifactId>common-security</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
             <groupId>com.example.user</groupId>
             <artifactId>user</artifactId>
             <version>0.0.1-SNAPSHOT</version>
