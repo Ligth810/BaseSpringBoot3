@@ -194,7 +194,6 @@ security:
     - /sms/**
     - /email/**
     - /message/**
-    - /tencentDWF/**
     - /passwordLogin/**
     - /smsLogin/**
     - /token/**
