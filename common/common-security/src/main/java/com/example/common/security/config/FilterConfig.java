@@ -1,4 +1,4 @@
-package com.example.system.config;
+package com.example.common.security.config;
 
 import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.filter.SaServletFilter;
@@ -8,18 +8,18 @@ import cn.dev33.satoken.util.SaResult;
 import com.example.common.core.enums.CodeEnum;
 import com.example.common.security.config.properties.SecurityProperties;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * Sa-Token 配置类
+ * 过滤器配置类
  */
-@Configuration
+@AutoConfiguration
 @RequiredArgsConstructor
 @EnableConfigurationProperties(SecurityProperties.class)
-public class SaTokenConfig implements WebMvcConfigurer {
+public class FilterConfig implements WebMvcConfigurer {
 
     private final SecurityProperties securityProperties;
 
