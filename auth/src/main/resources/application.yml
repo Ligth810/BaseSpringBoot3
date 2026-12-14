@@ -70,7 +70,7 @@ springdoc:
     # 标题
     title: '接口文档'
     # 描述
-    description: 'Sa-token项目接口文档'
+    description: 'Base管理系统项目接口文档'
     # 版本
     version: '1.0.0'
     # 服务条款

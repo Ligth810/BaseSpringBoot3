@@ -13,8 +13,6 @@ import java.util.function.Supplier;
 
 /**
  * 基于JavaDoc的SaToken权限解析器
- *
- * @author echo
  */
 @SuppressWarnings("unchecked")
 @Slf4j
