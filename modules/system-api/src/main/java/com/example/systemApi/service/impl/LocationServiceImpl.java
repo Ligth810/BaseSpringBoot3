@@ -19,7 +19,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.util.UriComponentsBuilder;
 import java.time.Duration;
-import java.util.Map;
 
 @Service
 public class LocationServiceImpl implements LocationService {
@@ -142,50 +141,6 @@ public class LocationServiceImpl implements LocationService {
         }
         catch (Exception e) {
             return R.fail(LocationMsgEnum.IPDW_ERROR.getMsg(), e.getMessage());
-        }
-    }
-
-    @Override
-    public R<LocationFWVo> getLocationByMap() {
-        LoginUserDO loginUserDO = LoginHelper.getLoginUser();
-        Long userId = loginUserDO.getId();
-        LocationFWVo vo = RedisUtils.getCacheObject(LocationEnum.LOCATION.getKey() + userId);
-        if (vo != null) {
-            return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), vo);
-        } else {
-            // 构建请求URL
-            String url = UriComponentsBuilder.fromUriString(locationProperties.getUrl())
-                    .queryParam("key", locationProperties.getKey())
-                    .queryParam("output", "json")
-                    .build()
-                    .toUriString();
-
-            // 获取整个响应，使用Map接收
-            Map responseBody = locationWebClient.get()
-                    .uri(url)
-                    .retrieve()
-                    .bodyToMono(Map.class)
-                    .block();  // 阻塞直到拿到结果
-
-            // 提取 result.ad_info
-            Map<String, Object> result = (Map<String, Object>) responseBody.get("result");
-            String ip = (String) result.get("ip");
-            Map<String, Object> location = (Map<String, Object>) result.get("location");
-            Map<String, Object> adInfoMap = (Map<String, Object>) result.get("ad_info");
-
-            // 转换为AdInfo对象
-            LocationFWVo adInfo = new LocationFWVo();
-            adInfo.setIp(ip);
-            adInfo.setLat((Double) location.get("lat"));
-            adInfo.setLng((Double) location.get("lng"));
-            adInfo.setNation((String) adInfoMap.get("nation"));
-            adInfo.setNationCode((Integer) adInfoMap.get("nation_code"));
-            adInfo.setProvince((String) adInfoMap.get("province"));
-            adInfo.setCity((String) adInfoMap.get("city"));
-            adInfo.setDistrict((String) adInfoMap.get("district"));
-            adInfo.setAdcode((Integer) adInfoMap.get("adcode"));
-            RedisUtils.setCacheObject(LocationEnum.LOCATION.getKey() + userId, adInfo, Duration.ofHours(1));
-            return R.ok(LocationMsgEnum.IPDW_OK.getMsg(), adInfo);
         }
     }
 }

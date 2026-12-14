@@ -43,11 +43,4 @@ public class LocationController {
     public R<LocationFWVo> getIpLocationFW() {
         return locationService.getLocation();
     }
-
-    @GetMapping("/ipdwByMap")
-    @Operation(summary = "获取用户IP地址(统一格式)(Map参数)")
-    @Log(title = "腾讯定位接口", businessType = BusinessType.OTHER,logRate= LogRateEnum.INFO)
-    public R<LocationFWVo> getIpLocationFWByMap() {
-        return locationService.getLocationByMap();
-    }
 }

@@ -31,12 +31,4 @@ public interface LocationService {
      * @return R<TencentDWFWVo>
      */
     R<LocationFWVo> getLocation();
-
-    /**
-     * @description 获取IP定位信息
-     * @author 黄家力
-     * @date 2026/7/21 22:38
-     * @return R<TencentDWFWVo>
-     */
-    R<LocationFWVo> getLocationByMap();
 }
