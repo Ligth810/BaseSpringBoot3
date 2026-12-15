@@ -1,5 +1,5 @@
 server:
-  port: 8989
+  port: 8084
 
 spring:
   datasource:
@@ -17,23 +17,23 @@ spring:
         master:
           type: ${spring.datasource.type}
           driver-class-name: com.mysql.cj.jdbc.Driver
-          url: jdbc:mysql://172.20.10.7:3306/bishe?useUnicode=true&characterEncoding=utf-8&useSSL=true&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
-          username: ${DB_UN_UBUNTU_MYSQL:root}
-          password: ${DB_PW_UBUNTU_MYSQL:123456}
+          url: jdbc:mysql://172.20.10.7:3306/basespringboot3?useUnicode=true&characterEncoding=utf-8&useSSL=true&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+          username: ${DB_UN_UBUNTU_MYSQL}
+          password: ${DB_PW_UBUNTU_MYSQL}
 #        # 从库数据源
 #        slave:
 #          lazy: true
 #          type: ${spring.datasource.type}
 #          driverClassName: com.mysql.cj.jdbc.Driver
 #          url: jdbc:mysql://<生产数据库地址>:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
-#          username: ${DB_UN_UBUNTU_MYSQL:root}
-#          password: ${DB_PW_UBUNTU_MYSQL:123456}
+#          username: ${DB_UN_UBUNTU_MYSQL}
+#          password: ${DB_PW_UBUNTU_MYSQL}
         postgres:
           type: ${spring.datasource.type}
           driverClassName: org.postgresql.Driver
-          url: jdbc:postgresql://172.20.10.7:5432/fjycxt?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
-          username: ${DB_UN_UBUNTU_PG:postgres}
-          password: ${DB_PW_UBUNTU_PG:root}
+          url: jdbc:postgresql://172.20.10.5:5432/fjycxt?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+          username: ${DB_UN_UBUNTU_PG}
+          password: ${DB_PW_UBUNTU_PG}
 #        oracle:
 #          type: ${spring.datasource.type}
 #          driverClassName: oracle.jdbc.OracleDriver
@@ -61,7 +61,7 @@ spring:
       # Redis数据库索引（默认为0）
       database: 1
       # Redis服务器地址
-      host: ${REDIS_HOST:172.20.10.7}
+      host: 172.20.10.7
       # Redis服务器连接端口
       port: 6379
       # Redis服务器连接密码（默认为空）
@@ -90,8 +90,8 @@ spring:
     port: 465
     # 验证
     auth: true
-    # 发送协议, 如果配置SSL端口，这里的发送协议改为 smtp
-    protocol: smtp
+    # 发送协议, 如果配置SSL端口，这里的发送协议改为 smtps
+    protocol: smtps
     # 发送方，遵循RFC-822标准
     from: ${MAIL_USERNAME}
     # 发送方的邮箱地址
@@ -124,7 +124,7 @@ knife4j:
 
 rocketmq:
   # NameServer集群地址（必需）
-  name-server: ${ROCKETMQ_NAMESERVER:172.20.10.7:9876}
+  name-server: 172.20.10.7:9876
 
 mybatis-plus:
   configuration:

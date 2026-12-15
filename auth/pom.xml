@@ -65,7 +65,8 @@
     </dependencies>
 
     <build>
-        <finalName>${parent.artifactId}</finalName>
+        <!--<finalName>${parent.artifactId}</finalName>-->
+        <finalName>basespringboot3</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
