@@ -31,7 +31,7 @@ spring:
         postgres:
           type: ${spring.datasource.type}
           driverClassName: org.postgresql.Driver
-          url: jdbc:postgresql://172.20.10.5:5432/fjycxt?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+          url: jdbc:postgresql://172.20.10.7:5432/fjycxt?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
           username: ${DB_UN_UBUNTU_PG}
           password: ${DB_PW_UBUNTU_PG}
 #        oracle:
@@ -65,7 +65,7 @@ spring:
       # Redis服务器连接端口
       port: 6379
       # Redis服务器连接密码（默认为空）
-      password: ${REDIS_PASSWORD:}
+#      password:
       # 连接超时时间
       timeout: 10s
       # 是否开启ssl
