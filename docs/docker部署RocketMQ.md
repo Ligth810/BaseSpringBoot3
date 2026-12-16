@@ -85,8 +85,9 @@ docker run -d \
   apacherocketmq/rocketmq-dashboard:latest
 ```
 
-### 设置容器自启
+### 设置容器是否自启
 
 ```
 docker update --restart=always 容器名
+docker update --restart=no 容器名
 ```

@@ -108,7 +108,7 @@ docker pull nginx
 ```bash
 docker rm -f BaseSpringBoot3Nginx 2>/dev/null
 
-docker run -d --restart=always --name BaseSpringBoot3Nginx \
+docker run -d --name BaseSpringBoot3Nginx \
 -p 8082:82 -p 10000:445 \
 -v /usr/local/nginx/cert:/etc/nginx/cert \
 -v /usr/local/nginx/conf/nginx.conf:/etc/nginx/nginx.conf:ro \
@@ -245,7 +245,7 @@ server {
 ```bash
 docker rm -f BaseSpringBoot3Nginx
 
-docker run -d --restart=always --name BaseSpringBoot3Nginx -p 8082:82 \
+docker run -d --name BaseSpringBoot3Nginx -p 8082:82 \
 -v /usr/local/nginx/cert:/etc/nginx/cert \
 -v /usr/local/nginx/conf/nginx.conf:/etc/nginx/nginx.conf:ro \
 -v /usr/local/nginx/conf/BaseSpringBoot3.conf:/etc/nginx/conf.d/BaseSpringBoot3.conf:ro \
